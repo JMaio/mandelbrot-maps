@@ -12,6 +12,10 @@
 
 Developed by [Joao Maio](https://jmaio.github.io/) in 2019/2020 as part of an Honours Project at The University of Edinburgh, under the supervision of Philip Wadler.
 
+Final Reports:
+- Part 1: [Mandelbrot Maps — WebGL Application for Exploring Fractals](https://github.com/JMaio/mandelbrot-maps/releases/download/v1.0.1/mandelbrot-maps-minf1.pdf)
+- Part 2: [Mandelbrot Maps — Types and Huskies Are a Web App’s Best Friends](https://github.com/JMaio/mandelbrot-maps/releases/download/v1.3.0/mandelbrot-maps-minf2.pdf)
+
 The project was simultaneously undertaken by Freddie Bawden, also under the supervision of Philip Wadler. Freddie's version of the project is available at: [mmaps.freddiejbawden.com](https://mmaps.freddiejbawden.com)
 
 The [original Mandelbrot Maps project](https://homepages.inf.ed.ac.uk/wadler/mandelbrot-maps/index.html) was developed by Iain Parris in 2008 as a Java Applet.
