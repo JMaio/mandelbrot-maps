@@ -110,6 +110,9 @@
   "lint-staged": {
     "./src/**/*.{js,jsx,ts,tsx}": "pretty-quick"
   },
+  "resolutions": {
+    "postcss-safe-parser/postcss": "^8.4.49"
+  },
   "dependenciesMeta": {
     "webpack-dev-server": {
       "unplugged": true
