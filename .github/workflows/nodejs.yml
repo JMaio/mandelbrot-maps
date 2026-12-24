@@ -25,7 +25,7 @@ jobs:
       # so invoke the repo-pinned Yarn release directly.
       # NODE_OPTIONS is scoped to these steps only: job-level env would
       # also apply to the actions' own Node 24 runtime, which rejects
-      # --no-experimental-fetch. CRA 4 / webpack 4 on Node 18 needs
+      # --no-experimental-fetch. CRA 4 / webpack 4 on Node 22 needs
       # both flags (md4 hashing; source-map vs global fetch).
       - name: Install 💿
         run: node .yarn/releases/yarn-2.4.0.cjs install --immutable

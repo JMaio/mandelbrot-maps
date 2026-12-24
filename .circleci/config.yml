@@ -3,10 +3,10 @@ jobs:
   build:
     docker:
       # Keep in sync with .nvmrc
-      - image: cimg/node:18.20.8
+      - image: cimg/node:22.22.0
     working_directory: ~/repo
     environment:
-      # CRA 4 / webpack 4 on Node 18: md4 hashing needs the legacy
+      # CRA 4 / webpack 4 on Node 22: md4 hashing needs the legacy
       # OpenSSL provider, and global fetch breaks the old source-map
       # package ("lib/mappings.wasm" error).
       NODE_OPTIONS: "--openssl-legacy-provider --no-experimental-fetch"
