@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "node .yarn/releases/yarn-2.4.0.cjs install --immutable",
+  "buildCommand": "node .yarn/releases/yarn-2.4.0.cjs build",
+  "build": {
+    "env": {
+      "NODE_OPTIONS": "--openssl-legacy-provider --no-experimental-fetch"
+    }
+  }
+}

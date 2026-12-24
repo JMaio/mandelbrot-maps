@@ -1,40 +1,7 @@
-# # This workflow will do a clean install of node dependencies, build the source code and run tests across different versions of node
-# # For more information see: https://help.github.com/actions/language-and-framework-guides/using-nodejs-with-github-actions
-
-# name: Node.js CI
-
-# on:
-#   push:
-#     branches: [ master ]
-#   pull_request:
-#     branches: [ master ]
-
-# jobs:
-#   build:
-
-#     runs-on: ubuntu-latest
-
-#     strategy:
-#       matrix:
-#         node-version: [14.x, 12.x]
-
-#     steps:
-#     - uses: actions/checkout@v2
-#     - name: Use Node.js ${{ matrix.node-version }}
-#       uses: actions/setup-node@v1
-#       with:
-#         node-version: ${{ matrix.node-version }}
-#     - run: npm ci
-#     - run: npm run build --if-present
-#     - run: npm test
-#       env:
-#         CI: true
-
 name: Yarn CI 🧪
 
 on:
   push:
-    # https://github.community/t/github-actions-on-push-not-master/16026/3
     # don't run on master - only deploy should run on master
     branches:
       - '*'
@@ -45,35 +12,32 @@ jobs:
   build-and-test:
     name: Build + Test
     runs-on: ubuntu-latest
-    # https://docs.github.com/en/free-pro-team@latest/actions/guides/building-and-testing-nodejs
     steps:
       - name: Checkout 🛎️
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
-      # https://github.com/actions/setup-node/#v2
       - name: Use Node.js ✏️
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v4
         with:
-          # It will first check the local cache for a semver match
-          node-version: '14'
+          node-version-file: .nvmrc
 
-      # GitHub-hosted runners have npm and Yarn dependency managers installed.
+      # The runner ships Yarn v1, which ignores .yarnrc.yml/yarnPath,
+      # so invoke the repo-pinned Yarn release directly.
+      # NODE_OPTIONS is scoped to these steps only: job-level env would
+      # also apply to the actions' own Node 24 runtime, which rejects
+      # --no-experimental-fetch. CRA 4 / webpack 4 on Node 22 needs
+      # both flags (md4 hashing; source-map vs global fetch).
       - name: Install 💿
-        run: yarn
+        run: node .yarn/releases/yarn-2.4.0.cjs install --immutable
+        env:
+          NODE_OPTIONS: "--openssl-legacy-provider --no-experimental-fetch"
 
       - name: Build 📐
-        run: yarn build
+        run: node .yarn/releases/yarn-2.4.0.cjs build
+        env:
+          NODE_OPTIONS: "--openssl-legacy-provider --no-experimental-fetch"
 
       - name: Test 🧪
-        run: yarn test
-
-      # - uses: actions/checkout@v2
-      # - uses: borales/actions-yarn@v2.3.0
-      #   with:
-      #     cmd: install # will run `yarn install` command
-      # - uses: borales/actions-yarn@v2.3.0
-      #   with:
-      #     cmd: build # will run `yarn build` command
-      # - uses: borales/actions-yarn@v2.3.0
-      #   with:
-      #     cmd: test # will run `yarn test` command
+        run: node .yarn/releases/yarn-2.4.0.cjs test
+        env:
+          NODE_OPTIONS: "--openssl-legacy-provider --no-experimental-fetch"

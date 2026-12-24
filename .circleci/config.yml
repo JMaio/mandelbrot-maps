@@ -1,37 +1,41 @@
-# JavaScript Node CircleCI 2.0 configuration file
-#
-# Check https://circleci.com/docs/2.0/language-javascript/ for more details
-#
-version: 2
+version: 2.1
 jobs:
   build:
     docker:
-      # specify the version you desire here
-      - image: circleci/node:12.14.0
-
-      # Specify service dependencies here if necessary
-      # CircleCI maintains a library of pre-built images
-      # documented at https://circleci.com/docs/2.0/circleci-images/
-      # - image: circleci/mongo:3.4.4
-
+      # Keep in sync with .nvmrc
+      - image: cimg/node:22.22.0
     working_directory: ~/repo
-
+    environment:
+      # CRA 4 / webpack 4 on Node 22: md4 hashing needs the legacy
+      # OpenSSL provider, and global fetch breaks the old source-map
+      # package ("lib/mappings.wasm" error).
+      NODE_OPTIONS: "--openssl-legacy-provider --no-experimental-fetch"
     steps:
-      - checkout
-
-      # Download and cache dependencies
+      # HTTPS clone instead of the default SSH checkout: the CircleCI
+      # project's SSH key is not authorised on GitHub (publickey
+      # denied), and this is a public repo so HTTPS needs no auth.
+      - run:
+          name: Checkout (HTTPS)
+          command: |
+            git clone https://github.com/JMaio/mandelbrot-maps.git .
+            git checkout "$CIRCLE_SHA1" 
       - restore_cache:
           keys:
-            - v1-dependencies-{{ checksum "package.json" }}
-            # fallback to using the latest cache if no exact match is found
-            - v1-dependencies-
-
-      - run: yarn install
-
+            - v2-dependencies-{{ checksum "yarn.lock" }}
+            - v2-dependencies-
+      # The image ships Yarn v1, which ignores .yarnrc.yml/yarnPath,
+      # so invoke the repo-pinned Yarn release directly.
+      - run:
+          name: Install dependencies
+          command: node .yarn/releases/yarn-2.4.0.cjs install --immutable
       - save_cache:
           paths:
-            - node_modules
-          key: v1-dependencies-{{ checksum "package.json" }}
-
-      # run tests!
-      - run: yarn test
+            - ~/.yarn/berry/cache
+          key: v2-dependencies-{{ checksum "yarn.lock" }}
+      - run:
+          name: Run tests
+          command: node .yarn/releases/yarn-2.4.0.cjs test
+workflows:
+  build:
+    jobs:
+      - build
