@@ -27,14 +27,14 @@ jobs:
       # so invoke the repo-pinned Yarn release directly.
       - run:
           name: Install dependencies
-          command: node .yarn/releases/yarn-2.4.0.cjs install --immutable
+          command: node .yarn/releases/yarn-4.19.0.cjs install --immutable
       - save_cache:
           paths:
             - ~/.yarn/berry/cache
           key: v2-dependencies-{{ checksum "yarn.lock" }}
       - run:
           name: Run tests
-          command: node .yarn/releases/yarn-2.4.0.cjs test
+          command: node .yarn/releases/yarn-4.19.0.cjs test
 workflows:
   build:
     jobs:

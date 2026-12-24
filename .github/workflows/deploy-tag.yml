@@ -30,12 +30,12 @@ jobs:
       # --no-experimental-fetch. CRA 4 / webpack 4 on Node 22 needs
       # both flags (md4 hashing; source-map vs global fetch).
       - name: Install 💿
-        run: node .yarn/releases/yarn-2.4.0.cjs install --immutable
+        run: node .yarn/releases/yarn-4.19.0.cjs install --immutable
         env:
           NODE_OPTIONS: "--openssl-legacy-provider --no-experimental-fetch"
 
       - name: Build 📐
-        run: node .yarn/releases/yarn-2.4.0.cjs build
+        run: node .yarn/releases/yarn-4.19.0.cjs build
         env:
           NODE_OPTIONS: "--openssl-legacy-provider --no-experimental-fetch"
 
