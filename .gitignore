@@ -31,3 +31,5 @@ yarn-error.log*
 !.yarn/sdks
 !.yarn/versions
 .pnp.*
+# vite build output
+dist
