@@ -3,7 +3,7 @@ declare module '*.json' {
   export default value;
 }
 
-declare module '*.md' {
+declare module '*.md?url' {
   const value: string;
   export default value;
 }

@@ -1,6 +1,6 @@
-import mdBasics from './basics.md';
-import mdControls from './controls.md';
-import mdSettings from './settings.md';
+import mdBasics from './basics.md?url';
+import mdControls from './controls.md?url';
+import mdSettings from './settings.md?url';
 
 export const helptext = [mdBasics, mdControls, mdSettings];
 

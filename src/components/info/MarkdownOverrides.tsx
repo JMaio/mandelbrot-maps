@@ -17,7 +17,7 @@ import React, { useEffect, useState } from 'react';
 import { settingsWidgetType } from '../../common/settings';
 //
 // imports for markdown
-import { ReactComponent as ViewerLayoutDiagramSVG } from '../../img/layout-diagram.svg';
+import ViewerLayoutDiagramSVG from '../../img/layout-diagram.svg?react';
 import { verylightBoxShadow } from '../../theme/theme';
 import ViewChanger from '../render/ViewChanger';
 import { SettingsContext } from '../settings/SettingsContext';
