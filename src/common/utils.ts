@@ -22,6 +22,7 @@ import {
 } from './types';
 import { defaultPrecision, springsConfigs } from './values';
 import { pinchTransform } from './pinch';
+import { flingOffset } from './fling';
 
 // https://usehooks.com/useWindowSize/
 export function useWindowSize(): { w: number; h: number } {
@@ -343,19 +344,9 @@ export function genericTouchBind({
         //   // },
         // });
 
-        // Residual velocity, MapLibre/Mapbox defaults (Google values
-        // unpublished): linearity 0.3, maxSpeed 1400px/s,
-        // deceleration 2500px/s^2. duration=speed/(decel*linearity),
-        // offset=velocity*duration/2.
-        let fling: Vector = [0, 0];
-        const speed = Math.hypot(velocity[0], velocity[1]) * 1000; // px/s
-        if (last && speed > 50) {
-          const capped = Math.min(speed * 0.3, 1400);
-          const duration = capped / (2500 * 0.3); // seconds
-          const dist = (capped * duration) / 2; // px
-          const v = vScale((-2 / realZoom) * (dist / speed), [velocity[0] * dx * 1000, velocity[1] * dy * 1000]);
-          fling = [v[0], -v[1]];
-        }
+        // Residual velocity: projected travel px -> fractal units.
+        const [fx, fy] = last ? flingOffset(velocity, [dx, dy]) : [0, 0];
+        const fling: Vector = vScale(-2 / realZoom, [fx, -fy]);
         updateXY({
           xy: memo.xy,
           theta: theta.get(),
