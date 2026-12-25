@@ -2200,13 +2200,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/lodash@npm:^4.14.165":
-  version: 4.14.166
-  resolution: "@types/lodash@npm:4.14.166"
-  checksum: 10/0cf459f7bda20b42da6b67c385a836c9532550de4c0441e4455f9b37b58ee44203b300dc5415a618a4e5c18b682ec2de9b4a289e51c20c3aac5d9b296751efa4
-  languageName: node
-  linkType: hard
-
 "@types/minimatch@npm:^3.0.3":
   version: 3.0.3
   resolution: "@types/minimatch@npm:3.0.3"
@@ -6966,7 +6959,6 @@ __metadata:
     "@material-ui/icons": "npm:^4.11.2"
     "@material-ui/lab": "npm:^4.0.0-alpha.57"
     "@mdi/js": "npm:^5.6.55"
-    "@types/lodash": "npm:^4.14.165"
     "@types/node": "npm:^26"
     "@types/react": "npm:^17.0.0"
     "@types/react-dom": "npm:^17.0.0"
@@ -6988,8 +6980,7 @@ __metadata:
     jsdom: "npm:^31.3.0"
     jshint: "npm:^2.10.2"
     lint-staged: "npm:^10.5.3"
-    lodash: "npm:^4.17.19"
-    markdown-to-jsx: "npm:^7.1.0"
+    markdown-to-jsx: "npm:^9.12.0"
     prettier: "npm:^2.2.1"
     pretty-quick: "npm:^3.0.2"
     react: "npm:^17.0.1"
@@ -7004,7 +6995,6 @@ __metadata:
     serve: "npm:^11.3.2"
     standard-version: "npm:^9.0.0"
     twgl.js: "npm:^4.17.0"
-    typeface-roboto: "npm:^1.1.13"
     typescript: "npm:^6"
     vec-la-fp: "npm:^1.9.0"
     vite: "npm:^8.4.6"
@@ -7012,7 +7002,6 @@ __metadata:
     vite-plugin-svgr: "npm:^5.2.0"
     vitest: "npm:^5.1.2"
     web-vitals: "npm:^1.0.1"
-    wouter: "npm:^2.6.0"
   languageName: unknown
   linkType: soft
 
@@ -7037,12 +7026,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"markdown-to-jsx@npm:^7.1.0":
-  version: 7.1.0
-  resolution: "markdown-to-jsx@npm:7.1.0"
+"markdown-to-jsx@npm:^9.12.0":
+  version: 9.12.0
+  resolution: "markdown-to-jsx@npm:9.12.0"
   peerDependencies:
-    react: ">= 0.14.0"
-  checksum: 10/65fbc7ef8f3bc033925730fd706913b825132642f047d7b29c65b3fd4329145a0f7e6e577f332d5c4c077e361280085deaf0ed24af99dd933a9c3dff8c2dedbf
+    react: ">= 16.0.0"
+    solid-js: ">=1.0.0"
+    vue: ">=3.0.0"
+  peerDependenciesMeta:
+    react:
+      optional: true
+    react-native:
+      optional: true
+    solid-js:
+      optional: true
+    vue:
+      optional: true
+  checksum: 10/ad57f87f2289734c06a1e7c680c41126443b7b3ef4117a77cbcf849527ed7b45e328ec5b7faaa19925f165c4c7f98bf910c7581c4fd60922a2c709ac21ee0e62
   languageName: node
   linkType: hard
 
@@ -10194,13 +10194,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typeface-roboto@npm:^1.1.13":
-  version: 1.1.13
-  resolution: "typeface-roboto@npm:1.1.13"
-  checksum: 10/04371862bb979c51e4ef9ebf407491068f9c8a862e77a4ba3826a11f06d462f647560d10e5e8bcca1267e866153c9e3b8d8102d23f07192fb758f7ea1f7f4be5
-  languageName: node
-  linkType: hard
-
 "typescript@npm:^6":
   version: 6.0.3
   resolution: "typescript@npm:6.0.3"
@@ -10931,15 +10924,6 @@ __metadata:
     "@types/trusted-types": "npm:^2.0.2"
     workbox-core: "npm:7.4.1"
   checksum: 10/a7ada2fe012f3b9079257905844d3d84579eefc70d693fce8ca4d86a1431f93d9f69e1217402308763118c7627c7aa56bf2543578e105bf5c91db1b02c3af6f5
-  languageName: node
-  linkType: hard
-
-"wouter@npm:^2.6.0":
-  version: 2.7.0
-  resolution: "wouter@npm:2.7.0"
-  peerDependencies:
-    react: ">=16.8.0"
-  checksum: 10/2c6ca5c2986999ec2d6274ee3bdbda4976536825b18b62559b145534cf50cfba82b09649030ed49aa45dfe0868b478205833d51f80351cd570de7cf85ebfc5a1
   languageName: node
   linkType: hard
 

@@ -11,7 +11,7 @@ import {
 import { Variant } from '@material-ui/core/styles/createTypography';
 import { ChevronRightSharp } from '@material-ui/icons';
 import Alert from '@material-ui/lab/Alert';
-import { noop } from 'lodash';
+const noop = (): void => {};
 import Markdown, { MarkdownToJSX } from 'markdown-to-jsx';
 import React, { useEffect, useState } from 'react';
 import { settingsWidgetType } from '../../common/settings';
@@ -288,16 +288,12 @@ const mdOverrides: MarkdownToJSX.Overrides = {
 
 export const MarkdownFromFile = ({
   f,
-  style,
 }: {
   // Raw markdown text, imported with Vite's ?raw suffix
   f: string;
-  style?: React.CSSProperties;
 }): JSX.Element => {
   return (
-    <Markdown options={{ wrapper: React.Fragment, overrides: mdOverrides }} {...style}>
-      {f}
-    </Markdown>
+    <Markdown options={{ wrapper: React.Fragment, overrides: mdOverrides }}>{f}</Markdown>
   );
 };
 

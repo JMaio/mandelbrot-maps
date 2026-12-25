@@ -1,5 +1,7 @@
-import _ from 'lodash';
 import { RefObject, useCallback, useEffect, useState } from 'react';
+
+const clamp = (n: number, min: number, max: number): number =>
+  Math.min(Math.max(n, min), max);
 import { RgbColor } from 'react-colorful';
 import { addV, subV } from 'react-use-gesture';
 import {
@@ -192,13 +194,13 @@ export function genericTouchBind({
         // const newZ =
         //   memo.z * (1 + Math.sign(md) * 1e-2 * Math.abs(md) ** (md <= 0 ? 1 / em : em)); //(1 - zdelta * Math.abs(zdelta));
         const newZ =
-          _.clamp(memo.z + md * 1e-2, 0.5, maxZoom.getValue()) ** (1 + md * 1e-3); //(1 - zdelta * Math.abs(zdelta));
+          clamp(memo.z + md * 1e-2, 0.5, maxZoom.getValue()) ** (1 + md * 1e-3); //(1 - zdelta * Math.abs(zdelta));
         // console.log(Math.abs(md * 1e-2));
         // console.log(
         //   md.toFixed(2) + ' => ' + 1e-2 * Math.abs(md) ** (md <= 0 ? 0.8 : 1.1),
         // );
         // console.log(newZ);
-        const newZclamp = _.clamp(newZ, minZoom.getValue(), maxZoom.getValue());
+        const newZclamp = clamp(newZ, minZoom.getValue(), maxZoom.getValue());
 
         const realZoom = getRealZoom(newZclamp);
 
@@ -259,13 +261,13 @@ export function genericTouchBind({
           const newZ = memo.zoom * (1 - my * (my < 0 ? zoomMult.in : zoomMult.out));
 
           // setControlZoom({
-          //   z: _.clamp(newZ, minZoom.getValue(), maxZoom.getValue()),
+          //   z: clamp(newZ, minZoom.getValue(), maxZoom.getValue()),
           //   config: active ? springsConfigs.user.zoom : springsConfigs.default.zoom,
           //   // reset immediate value from warp function
           //   immediate: false,
           // });
           updateZ({
-            z: _.clamp(newZ, minZoom.getValue(), maxZoom.getValue()),
+            z: clamp(newZ, minZoom.getValue(), maxZoom.getValue()),
             down: active,
           });
         }
@@ -403,13 +405,13 @@ export function synchronisedZoomTouchBind({
         // const em = 1.33;
         // const newZ =
         //   memo.z * (1 + Math.sign(md) * 1e-2 * Math.abs(md) ** (md <= 0 ? 1 / em : em)); //(1 - zdelta * Math.abs(zdelta));
-        const newZ = _.clamp(memo.z + md * 1e-2, 0.5, 100_000) ** (1 + md * 1e-3); //(1 - zdelta * Math.abs(zdelta));
+        const newZ = clamp(memo.z + md * 1e-2, 0.5, 100_000) ** (1 + md * 1e-3); //(1 - zdelta * Math.abs(zdelta));
         // console.log(Math.abs(md * 1e-2));
         // console.log(
         //   md.toFixed(2) + ' => ' + 1e-2 * Math.abs(md) ** (md <= 0 ? 0.8 : 1.1),
         // );
         // console.log(newZ);
-        const newZclamp = _.clamp(newZ, minZoom.getValue(), maxZoom.getValue());
+        const newZclamp = clamp(newZ, minZoom.getValue(), maxZoom.getValue());
 
         updateZ({ z: newZclamp, down: down });
 
@@ -433,7 +435,7 @@ export function synchronisedZoomTouchBind({
           const newZ = memo.zoom * (1 - my * (my < 0 ? zoomMult.in : zoomMult.out));
 
           updateZ({
-            z: _.clamp(newZ, minZoom.getValue(), maxZoom.getValue()),
+            z: clamp(newZ, minZoom.getValue(), maxZoom.getValue()),
             down: active,
           });
         }
