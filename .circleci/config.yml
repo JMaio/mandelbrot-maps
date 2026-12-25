@@ -3,7 +3,7 @@ jobs:
   build:
     docker:
       # Keep in sync with .nvmrc
-      - image: cimg/node:22.22.0
+      - image: cimg/node:26.15.1
     working_directory: ~/repo
     steps:
       # HTTPS clone instead of the default SSH checkout: the CircleCI
