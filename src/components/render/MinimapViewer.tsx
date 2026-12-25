@@ -11,7 +11,7 @@ const MinimapViewer = ({
   show,
   controls,
   ...props
-}: MinimapViewerProps): JSX.Element => {
+}: MinimapViewerProps): React.JSX.Element => {
   const {
     zoomCtrl: [, setZoom],
     rotCtrl: [theta, setTheta],

@@ -8,7 +8,7 @@ import { defaultMandelbrotStart } from '../../common/values';
 const ChangeCoordinatesCard = ({
   precision,
   ...props
-}: ChangeCoordinatesCardProps): JSX.Element => {
+}: ChangeCoordinatesCardProps): React.JSX.Element => {
   const [xy, setXY] = useState(defaultMandelbrotStart.xy);
   const [x, y] = xy;
   const [zoom, setZoom] = useState(defaultMandelbrotStart.z);

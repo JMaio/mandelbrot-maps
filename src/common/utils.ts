@@ -59,7 +59,7 @@ export function useWindowSize(): { w: number; h: number } {
 }
 
 export interface GenericTouchBindParams {
-  domTarget: RefObject<HTMLCanvasElement>;
+  domTarget: RefObject<HTMLCanvasElement | null>;
   controls: ViewerControlSprings;
   // screenScaleMultiplier: number;
   // gl: any,

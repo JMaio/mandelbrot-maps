@@ -5,7 +5,7 @@ import SimilarityAnimationStepper from './SimilarityAnimationStepper';
 import SimilarityAnimationButtons from './SimilarityAnimationButtons';
 import { warpToPoint } from '../../common/utils';
 
-const TansTheoremProgressCard = (props: TansTheoremProgressCardProps): JSX.Element => {
+const TansTheoremProgressCard = (props: TansTheoremProgressCardProps): React.JSX.Element => {
   return (
     <Card
       style={{

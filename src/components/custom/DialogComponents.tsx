@@ -60,10 +60,10 @@ export const DialogActions = styled(MuiDialogActions)(({ theme }) => ({
   padding: theme.spacing(1),
 }));
 
-export const DialogDivider = (): JSX.Element => (
+export const DialogDivider = (): React.JSX.Element => (
   <Divider style={{ marginTop: 20, marginBottom: 20 }} />
 );
 
-export const Alert = (props: AlertProps): JSX.Element => (
+export const Alert = (props: AlertProps): React.JSX.Element => (
   <MuiAlert elevation={6} variant="filled" {...props} />
 );

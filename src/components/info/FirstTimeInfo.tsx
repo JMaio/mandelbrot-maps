@@ -23,7 +23,7 @@ import { MarkdownFromFile } from './MarkdownOverrides';
  */
 export default function FirstTimeInfo({
   ctrl: [open, setOpen],
-}: FirstTimeInfoProps): JSX.Element {
+}: FirstTimeInfoProps): React.JSX.Element {
   // const classes = useStyles();
   const returningUserKey = 'returningUser';
 
@@ -60,7 +60,7 @@ export default function FirstTimeInfo({
     setActiveStep((prev) => mod(prev - 1, steps));
   };
 
-  const contentRef = useRef<HTMLElement>();
+  const contentRef = useRef<HTMLElement>(null);
   // scroll to top of Markdown if page changes
   useEffect(() => {
     contentRef.current?.scrollTo({ top: 0 });

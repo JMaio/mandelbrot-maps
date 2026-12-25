@@ -2,7 +2,7 @@ import { Card, Button } from '@mui/material';
 import React from 'react';
 import { NearestMisiurewiczCardProps } from '../../common/tans';
 
-const NearestMisiurewiczCard = (props: NearestMisiurewiczCardProps): JSX.Element => {
+const NearestMisiurewiczCard = (props: NearestMisiurewiczCardProps): React.JSX.Element => {
   return (
     <Card>
       <Button color="primary" onClick={props.onClick} style={{ width: '100%' }}>

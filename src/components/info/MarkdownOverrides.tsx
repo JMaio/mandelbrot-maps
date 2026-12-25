@@ -35,7 +35,7 @@ function wrapMdOverrideTypographyHOC(variant?: TypographyVariant | 'inherit') {
   }: React.DetailedHTMLProps<
     React.HTMLAttributes<HTMLParagraphElement>,
     HTMLParagraphElement
-  >): JSX.Element {
+  >): React.JSX.Element {
     return (
       <Typography variant={variant} component="p" sx={{ marginBottom: 2 }}>
         {children}
@@ -52,7 +52,7 @@ const MdOverrideLink = ({
 React.DetailedHTMLProps<
   React.AnchorHTMLAttributes<HTMLAnchorElement>,
   HTMLAnchorElement
->): JSX.Element => (
+>): React.JSX.Element => (
   <Link title={title} href={href} target="_blank">
     {children}
   </Link>
@@ -63,7 +63,7 @@ function SettingsInstructionBlock({
 }: React.DetailedHTMLProps<
   React.HTMLAttributes<HTMLParagraphElement>,
   HTMLParagraphElement
->): JSX.Element {
+>): React.JSX.Element {
   return (
     <Typography
       variant="body2"
@@ -291,7 +291,7 @@ export const MarkdownFromFile = ({
 }: {
   // Raw markdown text, imported with Vite's ?raw suffix
   f: string;
-}): JSX.Element => {
+}): React.JSX.Element => {
   return (
     <Markdown options={{ wrapper: React.Fragment, overrides: mdOverrides }}>{f}</Markdown>
   );

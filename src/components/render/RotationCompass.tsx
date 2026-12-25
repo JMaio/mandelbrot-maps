@@ -8,7 +8,7 @@ import { radToDeg } from '../../common/utils';
 // also makes it look far sharper
 const compassDiameter = 29;
 
-const RotationCompass = ({ theta, onClick }: RotationCompassProps): JSX.Element => {
+const RotationCompass = ({ theta, onClick }: RotationCompassProps): React.JSX.Element => {
   const theme = useTheme();
 
   return (

@@ -9,7 +9,7 @@ export const CoordinateInterface = ({
   precision,
   precisionFormatter,
   show,
-}: CoordinateInterfaceProps): JSX.Element => {
+}: CoordinateInterfaceProps): React.JSX.Element => {
   const {
     // props.mandelbrot.xyCtrl[0].xy,
     xyCtrl: [{ xy }],

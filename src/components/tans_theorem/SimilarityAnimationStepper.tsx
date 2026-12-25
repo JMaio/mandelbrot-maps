@@ -29,12 +29,12 @@ interface SimpleDialogProps {
   onClose: (value: string) => void;
 }
 
-const SimilarityAnimationStepper = (props: SimilarityAnimationProps): JSX.Element => {
+const SimilarityAnimationStepper = (props: SimilarityAnimationProps): React.JSX.Element => {
   function getSteps(
     c: PreperiodicPoint,
     cj: PreperiodicPoint,
     animationState: AnimationStatus,
-  ): [string, JSX.Element | string][] {
+  ): [string, React.JSX.Element | string][] {
     if (
       animationState === AnimationStatus.SELECT_MANDELBROT_POINT ||
       animationState === AnimationStatus.INTRO

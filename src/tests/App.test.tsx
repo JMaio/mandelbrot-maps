@@ -1,5 +1,5 @@
-import React from 'react';
-import ReactDOM from 'react-dom';
+import React, { act } from 'react';
+import { createRoot } from 'react-dom/client';
 import { vi } from 'vitest';
 import App from '../App';
 import { defaultSettings } from '../common/settings';
@@ -11,6 +11,7 @@ vi.mock('../components/render/JuliaRenderer', () => ({ default: () => <div /> })
 
 it('App: renders without crashing', () => {
   const div = document.createElement('div');
-  ReactDOM.render(<App settings={defaultSettings} />, div);
-  ReactDOM.unmountComponentAtNode(div);
+  const root = createRoot(div);
+  act(() => root.render(<App settings={defaultSettings} />));
+  act(() => root.unmount());
 });

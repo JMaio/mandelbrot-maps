@@ -28,12 +28,12 @@ const WebGLCanvasDeep = React.forwardRef<HTMLCanvasElement, WebGLCanvasProps>(
     const maxI = u.maxI;
     const squareRadius = 3e5;
 
-    const canvasRef = refAny as React.MutableRefObject<HTMLCanvasElement>;
+    const canvasRef = refAny as { current: HTMLCanvasElement };
 
-    const gl = useRef<WebGLRenderingContext>();
-    const renderRequestRef = useRef<number>();
-    const bufferInfo = useRef<twgl.BufferInfo>();
-    const programInfo = useRef<twgl.ProgramInfo>();
+    const gl = useRef<WebGLRenderingContext>(null);
+    const renderRequestRef = useRef<number>(null);
+    const bufferInfo = useRef<twgl.BufferInfo>(null);
+    const programInfo = useRef<twgl.ProgramInfo>(null);
 
     // const u = props.u;
     // const setFps = props.fps;

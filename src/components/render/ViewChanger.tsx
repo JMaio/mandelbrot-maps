@@ -10,7 +10,7 @@ export default function ViewChanger({
   vertical,
   changeFunc,
   displayOnly = false,
-}: ViewChangerProps): JSX.Element {
+}: ViewChangerProps): React.JSX.Element {
   // const { vertical, changeFunc, debug, percentFlex } = props;
 
   const mButton = (

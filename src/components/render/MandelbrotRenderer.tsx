@@ -22,7 +22,7 @@ import { AnimationStatus } from '../tans_theorem/AnimationFinalCard';
 export default function MandelbrotRenderer({
   precision,
   ...props
-}: MandelbrotRendererProps): JSX.Element {
+}: MandelbrotRendererProps): React.JSX.Element {
   // variables to hold canvas and webgl information
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const miniCanvasRef = useRef<HTMLCanvasElement>(null);

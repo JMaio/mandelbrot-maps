@@ -19,12 +19,12 @@ const WebGLCanvas = React.forwardRef<HTMLCanvasElement, WebGLCanvasProps>(
     // ref
     // glRef
 
-    const canvasRef = refAny as React.MutableRefObject<HTMLCanvasElement>;
+    const canvasRef = refAny as { current: HTMLCanvasElement };
 
-    const gl = useRef<WebGLRenderingContext | null>();
-    const renderRequestRef = useRef<number>();
-    const bufferInfo = useRef<twgl.BufferInfo>();
-    const programInfo = useRef<twgl.ProgramInfo>();
+    const gl = useRef<WebGLRenderingContext | null>(null);
+    const renderRequestRef = useRef<number>(null);
+    const bufferInfo = useRef<twgl.BufferInfo>(null);
+    const programInfo = useRef<twgl.ProgramInfo>(null);
 
     // have a zoom callback
     // keeps minimaps at a fixed zoom level

@@ -1,7 +1,7 @@
 import { Box } from '@mui/material';
 import React, { ReactNode } from 'react';
 
-export const CodeBlock = ({ children }: { children?: ReactNode }): JSX.Element => {
+export const CodeBlock = ({ children }: { children?: ReactNode }): React.JSX.Element => {
   return (
     <Box
       component="pre"

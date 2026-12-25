@@ -27,13 +27,13 @@ import { contrastBoxShadow } from '../../theme/theme';
 import { SettingsContext } from './SettingsContext';
 import { getSettingsWidgetsGrouping } from './SettingsDefinitions';
 
-export const GroupDivider = (): JSX.Element => (
+export const GroupDivider = (): React.JSX.Element => (
   <Divider style={{ marginTop: 6, marginBottom: 8 }} />
 );
 export const GroupTitle = (props: {
   title: string;
   icon: SvgIconComponent;
-}): JSX.Element => (
+}): React.JSX.Element => (
   <Grid container alignItems="center" justifyContent="center" spacing={1}>
     {/* remove margin to center based only on text and not icon (not ideal) */}
     <Grid item style={{ marginLeft: -24 }}>
@@ -53,7 +53,7 @@ export const SettingsMenuButton = ({
 }: {
   onClick: (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
   displayOnly?: boolean;
-}): JSX.Element => {
+}): React.JSX.Element => {
 
   return (
     <Fab
@@ -73,13 +73,13 @@ export const SettingsHelpButton = ({
   onClick,
 }: {
   onClick: (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
-}): JSX.Element => (
+}): React.JSX.Element => (
   <Button size="small" color="primary" startIcon={<HelpOutlined />} onClick={onClick}>
     Help
   </Button>
 );
 
-export default function SettingsMenu(props: SettingsMenuProps): JSX.Element {
+export default function SettingsMenu(props: SettingsMenuProps): React.JSX.Element {
   const [helpOpen, setHelpOpen] = props.helpState;
 
   const [anchorEl, setAnchorEl] = useState<EventTarget & HTMLButtonElement>();

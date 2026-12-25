@@ -7,7 +7,7 @@ import {} from '../../common/values';
 const CoordinatesCard = ({
   mandelbrot,
   precisionFormatter,
-}: CoordinatesCardProps): JSX.Element => {
+}: CoordinatesCardProps): React.JSX.Element => {
   return (
     <Card
       style={{

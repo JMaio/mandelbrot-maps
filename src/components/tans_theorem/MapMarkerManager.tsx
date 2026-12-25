@@ -41,7 +41,7 @@ export const generateMarkers = (
   aspectRatio: number,
   onClick: (x: PreperiodicPoint) => void,
   points: PreperiodicPoint[],
-): JSX.Element[] => {
+): React.JSX.Element[] => {
   const mapMarkers = [];
 
   const boxCentre = viewerControls.xyCtrl[0].xy.get();
@@ -82,7 +82,7 @@ export const generateMarkers = (
   return mapMarkers;
 };
 
-const MapMarkerManager = (props: MarkerManagerProps): JSX.Element => {
+const MapMarkerManager = (props: MarkerManagerProps): React.JSX.Element => {
   const [markers, setMarkers] = useState([<div key={0} />]);
 
   useEffect(() => {

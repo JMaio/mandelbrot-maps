@@ -30,7 +30,7 @@ const complexToWindow = (
   ];
 };
 
-const ComplexNumberMarker = (props: ComplexNumberMarkerProps): JSX.Element => {
+const ComplexNumberMarker = (props: ComplexNumberMarkerProps): React.JSX.Element => {
   const [{ z }] = props.viewerControl.zoomCtrl;
   const [{ theta }] = props.viewerControl.rotCtrl;
 

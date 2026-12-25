@@ -15,7 +15,7 @@ export enum AnimationStatus {
   PLAY = 6,
 }
 
-const AnimationFinalCard = (props: AnimationFinalCardProps): JSX.Element => {
+const AnimationFinalCard = (props: AnimationFinalCardProps): React.JSX.Element => {
   return (
     <>
       {props.show ? (

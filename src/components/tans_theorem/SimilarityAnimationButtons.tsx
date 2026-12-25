@@ -20,7 +20,7 @@ const ActionText = {
   6: 'null',
 };
 
-const SimilarityAnimationButtons = (props: ZoomCardProps): JSX.Element => {
+const SimilarityAnimationButtons = (props: ZoomCardProps): React.JSX.Element => {
   const zoomM: ZoomType = props.focusedPointMandelbrot.factorMagnitude * INITIAL_ZOOM;
   const zoomJ: ZoomType = props.focusedPointJulia.factorMagnitude * INITIAL_ZOOM;
   const thetaM: ThetaType = -props.focusedPointMandelbrot.factorAngle;

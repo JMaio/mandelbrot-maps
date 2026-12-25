@@ -36,7 +36,7 @@ const GITSHA = __GIT_SHA__;
 
 export default function InfoDialog({
   ctrl: [open, setOpen],
-}: InfoDialogProps): JSX.Element {
+}: InfoDialogProps): React.JSX.Element {
   const [snackBarOpen, setSnackBarOpen] = useState(false);
 
   const handleClose = () => setOpen(false);

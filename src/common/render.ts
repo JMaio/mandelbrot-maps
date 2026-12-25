@@ -61,7 +61,7 @@ export interface JuliaRendererProps extends RendererProps {
 }
 
 export interface MinimapViewerProps extends WebGLCanvasProps {
-  canvasRef: React.RefObject<HTMLCanvasElement>;
+  canvasRef: React.RefObject<HTMLCanvasElement | null>;
   show: boolean;
   id?: string;
 
@@ -72,7 +72,7 @@ export interface MinimapViewerProps extends WebGLCanvasProps {
   //   u: MandelbrotMapsWebGLUniforms;
 
   //   fragShader: any;
-  //   glRef: React.MutableRefObject<HTMLCanvasElement>;
+  //   glRef: React.MutableRefObject<HTMLCanvasElement | null>;
 }
 
 export interface ViewChangerProps {
