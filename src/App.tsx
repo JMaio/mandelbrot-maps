@@ -390,12 +390,12 @@ function App({ settings }: { settings: settingsDefinitionsType }): React.JSX.Ele
             position: 'absolute',
           }}
         >
-          <AtStage stage={LoadStage.Idle} current={stage}><CoordinateInterface
+          <React.Suspense fallback={null}><CoordinateInterface
             show={settings.showCoordinates}
             mandelbrot={mandelbrotControls}
             precision={precision}
             precisionFormatter={precisionFormatter}
-          /></AtStage>
+          /></React.Suspense>
           {showTan ? (
             <div
               style={{
@@ -405,13 +405,13 @@ function App({ settings }: { settings: settingsDefinitionsType }): React.JSX.Ele
                 top: 0,
               }}
             >
-              <AtStage stage={LoadStage.Idle} current={stage}><IntroDialog
+              <React.Suspense fallback={null}><IntroDialog
                 show={animationState === AnimationStatus.INTRO}
                 handleGo={() => {
                   setAnimationState(AnimationStatus.SELECT_MANDELBROT_POINT);
                 }}
                 handleQuit={handleQuit}
-              /></AtStage>
+              /></React.Suspense>
               {[
                 AnimationStatus.SELECT_MANDELBROT_POINT,
                 AnimationStatus.SELECT_JULIA_POINT,
@@ -420,7 +420,7 @@ function App({ settings }: { settings: settingsDefinitionsType }): React.JSX.Ele
                 AnimationStatus.ROTATE_M,
                 AnimationStatus.ROTATE_J,
               ].includes(animationState) ? (
-                <AtStage stage={LoadStage.Idle} current={stage}><TansTheoremProgressCard
+                <React.Suspense fallback={null}><TansTheoremProgressCard
                   handleQuit={handleQuit}
                   mandelbrotControls={mandelbrotControls}
                   juliaControls={juliaControls}
@@ -439,9 +439,9 @@ function App({ settings }: { settings: settingsDefinitionsType }): React.JSX.Ele
                     });
                   }}
                   handlePointSelectionJulia={handleSimilarPointSelection}
-                /></AtStage>
+                /></React.Suspense>
               ) : null}
-              <AtStage stage={LoadStage.Idle} current={stage}><AnimationFinalCard
+              <React.Suspense fallback={null}><AnimationFinalCard
                 focusedPointMandelbrot={focusedPointMandelbrot}
                 magnification={magnification}
                 rotateWhileZooming={settings.rotateWhileZooming}
@@ -450,14 +450,14 @@ function App({ settings }: { settings: settingsDefinitionsType }): React.JSX.Ele
                 handleGo={() => {
                   return;
                 }}
-              /></AtStage>
+              /></React.Suspense>
               {settings.shadeMisiurewiczDomains &&
               animationState === AnimationStatus.SELECT_MANDELBROT_POINT ? (
-                <AtStage stage={LoadStage.Idle} current={stage}><NearestMisiurewiczCard
+                <React.Suspense fallback={null}><NearestMisiurewiczCard
                   onClick={() =>
                     handleNearest(mandelbrotControls.xyCtrl[0].xy.get())
                   }
-                /></AtStage>
+                /></React.Suspense>
               ) : null}
             </div>
           ) : null}
@@ -545,10 +545,10 @@ function App({ settings }: { settings: settingsDefinitionsType }): React.JSX.Ele
           /></AtStage>
         </Grid>
       </Grid>
-      <AtStage stage={LoadStage.Idle} current={stage}><InfoDialog ctrl={[showInfo, setShowInfo]} /></AtStage>
+      <React.Suspense fallback={null}><InfoDialog ctrl={[showInfo, setShowInfo]} /></React.Suspense>
 
       {/* FirstTimeInfo requires access to settings */}
-      <AtStage stage={LoadStage.Idle} current={stage}><FirstTimeInfo ctrl={[openHelp, toggleHelp]} /></AtStage>
+      <React.Suspense fallback={null}><FirstTimeInfo ctrl={[openHelp, toggleHelp]} /></React.Suspense>
     </>
   );
 }
