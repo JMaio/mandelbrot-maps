@@ -22,7 +22,7 @@ import {
 } from './types';
 import { defaultPrecision, springsConfigs } from './values';
 import { pinchTransform } from './pinch';
-import { flingOffset, projectRate } from './fling';
+import { flingOffset, projectedPinchZoom, projectedRotationDelta } from './fling';
 
 // https://usehooks.com/useWindowSize/
 export function useWindowSize(): { w: number; h: number } {
@@ -131,12 +131,17 @@ export function genericTouchBind({
       immediate: false,
     });
   };
-  /** Re-usable logic for zooming */
-  const updateZ = ({ z, down }: { z: number; down: boolean }) => {
+  /** Re-usable logic for zooming. Coast (after pinch release)
+   * uses the pan decay profile so xy/zoom/rotation settle together. */
+  const updateZ = ({ z, down, coast }: { z: number; down: boolean; coast?: boolean }) => {
     setControlZoom({
       z: z,
       config: {
-        ...(down ? conf.user.zoomCtrl : conf.default.zoomCtrl),
+        ...(coast
+          ? conf.default.xyCtrl
+          : down
+          ? conf.user.zoomCtrl
+          : conf.default.zoomCtrl),
         // settle relative to zoom level: same feel at z=4 and z=1e12
         precision: Math.max(z * 1e-4, 1e-12),
       },
@@ -145,13 +150,17 @@ export function genericTouchBind({
     });
   };
 
-  /** Re-usable logic for rotating */
-  const updateT = ({ t, down }: { t: number; down: boolean }) => {
+  /** Re-usable logic for rotating. Coast decay matches pan, as above. */
+  const updateT = ({ t, down, coast }: { t: number; down: boolean; coast?: boolean }) => {
     setControlRot({
       theta: t,
       // reset immediate value from warp function
       immediate: false,
-      config: down ? conf.user.rotCtrl : conf.default.rotCtrl,
+      config: coast
+        ? conf.default.xyCtrl
+        : down
+        ? conf.user.rotCtrl
+        : conf.default.rotCtrl,
     });
   };
 
@@ -233,22 +242,32 @@ export function genericTouchBind({
           dTheta,
           z1: newZclamp,
         });
-        // Residual velocity by projection: on release, project
-        // log-zoom and rotation forward ~250ms, capped, then let
-        // springs animate to projected targets anchored at midpoint.
+        // Residual velocity by projection (see fling.ts worked
+        // examples): on release, project log-zoom and rotation
+        // forward from gesture velocity, capped, then let springs
+        // animate to the targets anchored at the midpoint.
         let projZ = newZclamp;
         let projTheta = dTheta;
         if (last) {
-          projZ = clamp(newZclamp * Math.exp(projectRate(((vDist * dirDist) / Math.max(d, 1)) * 30)), minZoom.get(), maxZoom.get());
-          projTheta = dTheta + projectRate(degToRad(vAngle * dirAngle) * 4, 0.25, 1);
+          projZ = clamp(
+            projectedPinchZoom(newZclamp, d, vDist * dirDist),
+            minZoom.get(),
+            maxZoom.get(),
+          );
+          projTheta = dTheta + projectedRotationDelta(vAngle * dirAngle);
         }
         const target = last
           ? pinchTransform({
-              xy0: memo.xy, z0: memo.z, t0: memo.t,
-              mid0: memo.o, mid1: origin, centre,
+              xy0: memo.xy,
+              z0: memo.z,
+              t0: memo.t,
+              mid0: memo.o,
+              mid1: origin,
+              centre,
               height: rect?.height || 100,
               scaleRatio: scale / memo.s,
-              dTheta: projTheta, z1: projZ,
+              dTheta: projTheta,
+              z1: projZ,
             })
           : out;
         setControlXY({
@@ -256,8 +275,8 @@ export function genericTouchBind({
           config: down ? conf.user.xyCtrl : conf.default.xyCtrl,
           immediate: false,
         });
-        updateZ({ z: projZ, down: down });
-        updateT({ t: memo.t + projTheta, down: down });
+        updateZ({ z: projZ, down: down, coast: last });
+        updateT({ t: memo.t + projTheta, down: down, coast: last });
 
         // Persist memo for next event in this gesture.
         return memo;
@@ -398,7 +417,8 @@ export function synchronisedZoomTouchBind({
 
   const zoomMult = { in: 3e-3, out: 1e-3 };
 
-  /** Re-usable logic for zooming */
+  /** Re-usable logic for zooming. Coast (after pinch release)
+   * uses the pan decay profile so xy/zoom/rotation settle together. */
   const updateZ = ({ z }: { z: number; down: boolean }) => {
     align(z);
     return null;

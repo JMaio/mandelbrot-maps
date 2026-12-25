@@ -47,13 +47,60 @@ export function flingOffset(
 }
 
 /**
- * Project a scalar rate forward with friction decay.
+ * Project a scalar rate forward with exponential friction decay:
+ * v(t) = v0 * exp(-t/tau); total travel = v0 * tau.
  * @param rate units per second at release
- * @param seconds projection horizon
+ * @param tau decay time constant, seconds
  * @param cap maximum absolute rate
- * @returns projected change in units
+ * @returns total projected change in units
  */
-export function projectRate(rate: number, seconds = 0.25, cap = 2): number {
+export function projectRate(rate: number, tau = 0.3, cap = 4): number {
   const capped = Math.max(-cap, Math.min(cap, rate));
-  return capped * seconds;
+  return capped * tau;
+}
+
+/**
+ * Projected zoom after a pinch is released while still moving.
+ *
+ * Worked example: fingers 200 px apart separating at 0.2 px/ms
+ * (200 px/s) have relative rate 200/200 = 1/s. With 50% velocity
+ * carry-over and tau 0.375, log-zoom travel is 1 * 0.4 * 0.375
+ * = 0.1875, so z = 4 coasts to 4 * exp(0.1875) = 4.825.
+ *
+ * @param z zoom at release
+ * @param distancePx finger distance at release, px
+ * @param signedVelocityPxPerMs separation velocity, signed, px/ms
+ * @returns projected zoom target (caller clamps to zoom range)
+ */
+export function projectedPinchZoom(
+  z: number,
+  distancePx: number,
+  signedVelocityPxPerMs: number,
+): number {
+  // Relative separation rate, per second: scale-free, so the same
+  // gesture multiplies zoom by the same factor at any depth.
+  const relativeRate = (signedVelocityPxPerMs / Math.max(distancePx, 1)) * 1000;
+
+  // Exponential friction: travel = carry-over rate * tau, capped.
+  const logTravel = projectRate(relativeRate * 0.5, 0.375, 4);
+
+  return z * Math.exp(logTravel);
+}
+
+/**
+ * Projected extra rotation after a twist is released while moving.
+ *
+ * Worked example: twisting at 0.18 deg/ms (180 deg/s) with 5%
+ * velocity carry-over and tau 1.5 coasts a further
+ * 180 * 0.05 * 1.5 = 13.5 degrees (0.2356 rad).
+ *
+ * @param signedVelocityDegPerMs angular velocity, signed, deg/ms
+ * @returns projected extra rotation, radians, signed
+ */
+export function projectedRotationDelta(signedVelocityDegPerMs: number): number {
+  // Angular velocity, rad/s.
+  const omega = signedVelocityDegPerMs * 1000 * (Math.PI / 180);
+
+  // Exponential friction: travel = carry-over rate * tau, capped.
+  return projectRate(omega * 0.05, 1.5, 8);
 }
