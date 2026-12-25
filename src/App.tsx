@@ -7,7 +7,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { useSpring } from 'react-spring';
+import { useSpring } from '@react-spring/web';
 import './App.css';
 import {
   currentLocation,
@@ -443,7 +443,7 @@ function App({ settings }: { settings: settingsDefinitionsType }): JSX.Element {
               animationState === AnimationStatus.SELECT_MANDELBROT_POINT ? (
                 <NearestMisiurewiczCard
                   onClick={() =>
-                    handleNearest(mandelbrotControls.xyCtrl[0].xy.getValue())
+                    handleNearest(mandelbrotControls.xyCtrl[0].xy.get())
                   }
                 />
               ) : null}

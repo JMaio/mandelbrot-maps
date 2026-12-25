@@ -1,6 +1,6 @@
 import { Card, Grow } from '@material-ui/core';
 import React from 'react';
-import { animated } from 'react-spring';
+import { animated } from '@react-spring/web';
 import { FPSCardProps } from '../../common/info';
 
 const FPSCard = (props: FPSCardProps): JSX.Element => (

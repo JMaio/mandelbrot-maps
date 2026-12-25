@@ -1,6 +1,6 @@
 import { Card, Typography } from '@material-ui/core';
 import React from 'react';
-import { animated } from 'react-spring';
+import { animated } from '@react-spring/web';
 import { CoordinatesCardProps } from '../../common/info';
 import {} from '../../common/values';
 
@@ -24,14 +24,12 @@ const CoordinatesCard = ({
         {/* https://www.typescriptlang.org/docs/handbook/2/objects.html#tuple-types */}
         <animated.span>
           {mandelbrot.xy.interpolate(
-            // @ts-expect-error: Function call broken in TS, waiting till react-spring v9 to fix
             (x, y) => `${precisionFormatter.toFloatDisplayFixed(x)} : x`,
           )}
         </animated.span>
         <br />
         <animated.span>
           {mandelbrot.xy.interpolate(
-            // @ts-expect-error: Function call broken in TS, waiting till react-spring v9 to fix
             (x, y) => `${precisionFormatter.toFloatDisplayFixed(y)} : y`,
           )}
         </animated.span>
@@ -72,14 +70,12 @@ export default CoordinatesCard;
 //     {/* https://www.typescriptlang.org/docs/handbook/2/objects.html#tuple-types */}
 //     <animated.span>
 //       {mandelbrotControls.xyCtrl[0].xy.interpolate(
-//         // @ts-expect-error: Function call broken in TS, waiting till react-spring v9 to fix
 //         (x, y) => `${(x * screenScaleMultiplier).toFixed(7)} : x`,
 //       )}
 //     </animated.span>
 //     <br />
 //     <animated.span>
 //       {mandelbrotControls.xyCtrl[0].xy.interpolate(
-//         // @ts-expect-error: Function call broken in TS, waiting till react-spring v9 to fix
 //         (x, y) => `${(y * screenScaleMultiplier).toFixed(7)} : y`,
 //       )}
 //     </animated.span>

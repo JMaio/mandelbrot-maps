@@ -1,6 +1,6 @@
 import { ButtonBase, makeStyles, useTheme } from '@material-ui/core';
 import React from 'react';
-import { animated } from 'react-spring';
+import { animated } from '@react-spring/web';
 import { RotationCompassProps } from '../../common/render';
 import { radToDeg } from '../../common/utils';
 
