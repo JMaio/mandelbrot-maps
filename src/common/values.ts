@@ -73,13 +73,13 @@ export const springsConfigs = (
   /** used when the values are animated to a point, includes decay */
   default: {
     xyCtrl: { mass: 1, tension: 500, friction: 75, precision: precision.default },
-    zoomCtrl: { mass: 1, tension: 300, friction: 40 },
+    zoomCtrl: { mass: 1, tension: 300, friction: 42 },
     rotCtrl: { mass: 1, tension: 400, friction: 75 },
   },
   /** used when a user is interacting with the view */
   user: {
     xyCtrl: { mass: 1, tension: 2000, friction: 75, precision: precision.default },
-    zoomCtrl: { mass: 1, tension: 1200, friction: 75 },
+    zoomCtrl: { mass: 1, tension: 1200, friction: 80 },
     rotCtrl: { mass: 1, tension: 1200, friction: 75 },
   },
   // default and decay are merged to give them single "non-user" values

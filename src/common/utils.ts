@@ -10,7 +10,6 @@ import { RgbColor } from 'react-colorful';
 import {
   FullGestureState,
   UserHandlers,
-  
   UserGestureConfig,
   Vector2,
 } from '@use-gesture/react';
@@ -22,6 +21,8 @@ import {
   ViewerLocation,
 } from './types';
 import { defaultPrecision, springsConfigs } from './values';
+import { pinchTransform } from './pinch';
+import { flingOffset, projectedPinchZoom, projectedRotationDelta } from './fling';
 
 // https://usehooks.com/useWindowSize/
 export function useWindowSize(): { w: number; h: number } {
@@ -130,23 +131,36 @@ export function genericTouchBind({
       immediate: false,
     });
   };
-  /** Re-usable logic for zooming */
-  const updateZ = ({ z, down }: { z: number; down: boolean }) => {
+  /** Re-usable logic for zooming. Coast (after pinch release)
+   * uses the pan decay profile so xy/zoom/rotation settle together. */
+  const updateZ = ({ z, down, coast }: { z: number; down: boolean; coast?: boolean }) => {
     setControlZoom({
       z: z,
-      config: down ? conf.user.zoomCtrl : conf.default.zoomCtrl,
+      config: {
+        ...(coast
+          ? conf.default.xyCtrl
+          : down
+          ? conf.user.zoomCtrl
+          : conf.default.zoomCtrl),
+        // settle relative to zoom level: same feel at z=4 and z=1e12
+        precision: Math.max(z * 1e-4, 1e-12),
+      },
       // reset immediate value from warp function
       immediate: false,
     });
   };
 
-  /** Re-usable logic for rotating */
-  const updateT = ({ t, down }: { t: number; down: boolean }) => {
+  /** Re-usable logic for rotating. Coast decay matches pan, as above. */
+  const updateT = ({ t, down, coast }: { t: number; down: boolean; coast?: boolean }) => {
     setControlRot({
       theta: t,
       // reset immediate value from warp function
       immediate: false,
-      config: down ? conf.user.rotCtrl : conf.default.rotCtrl,
+      config: coast
+        ? conf.default.xyCtrl
+        : down
+        ? conf.user.rotCtrl
+        : conf.default.rotCtrl,
     });
   };
 
@@ -162,79 +176,109 @@ export function genericTouchBind({
       //   event?.preventDefault(),
 
       onPinch: ({
+        // Raw browser event; preventDefault stops browser pinch-zoom.
         event,
+        // [distance px, angle deg] between the two pointers right now.
         da: [d, a],
+        // True while at least one pointer is down.
         down,
+        // [distance change, angle change deg] since gesture start.
         movement: [md, ma],
+        // Change since previous event (unused).
         delta: [dd, da],
+        // Cumulative pinch scale across ALL gestures (never resets),
+        // so it must be normalised by the value at this gesture start.
+        offset: [scale],
+        velocity: [vDist, vAngle],
+        direction: [dirDist, dirAngle],
+        last,
+        // True on first event of this gesture.
         first,
-        // initial, // initial [d, a]
+        // Midpoint between pointers, client px.
         origin,
+        // State captured on first event, reused for whole gesture:
+        // xy/z/t = view at gesture start, s = scale at gesture start,
+        // o = pinch midpoint at gesture start.
         memo = {
           xy: xy.get(),
           z: z.get(),
           t: theta.get(),
           a: 0,
+          s: scale,
           o: [0, 0] as Vector2,
         },
       }: FullGestureState<'pinch'>) => {
-        // disable native browser events
         event && event.preventDefault();
 
         if (first) {
-          // remember the angle, location at which the pinch gesture starts
-          // memo.a = a;
+          // Remember where the pinch started; anchor maths uses this.
           memo.o = origin;
         }
 
-        // new zoom is the product of initial zoom and a function of the delta since the pinch
-        //   (initial zoom) exponentially changed by md, with linear and exponential multipliers
-        //     linear multiplier:
-        //     exponential multiplier: scale faster as pinch becomes more distant
-        //     if decreasing, scale must decrease more slowly
-        // const em = 1.33;
-        // const newZ =
-        //   memo.z * (1 + Math.sign(md) * 1e-2 * Math.abs(md) ** (md <= 0 ? 1 / em : em)); //(1 - zdelta * Math.abs(zdelta));
-        const newZ =
-          clamp(memo.z + md * 1e-2, 0.5, maxZoom.get()) ** (1 + md * 1e-3); //(1 - zdelta * Math.abs(zdelta));
-        // console.log(Math.abs(md * 1e-2));
-        // console.log(
-        //   md.toFixed(2) + ' => ' + 1e-2 * Math.abs(md) ** (md <= 0 ? 0.8 : 1.1),
-        // );
-        // console.log(newZ);
+        // Zoom: fingers twice as far apart as at start => zoom x2.
+        // scale/memo.s is this gesture's distance ratio.
+        const newZ = memo.z * (scale / memo.s);
+        // Clamp to allowed zoom range for this viewer.
         const newZclamp = clamp(newZ, minZoom.get(), maxZoom.get());
-
+        // Pixels-per-fractal-unit at new zoom (canvas height * z).
         const realZoom = getRealZoom(newZclamp);
 
-        // get movement of pointer origin for panning
-        const [px, py]: Vector2 = vScale(-2 / realZoom, subV(origin, memo.o));
-        const relMove: Vector2 = [px, -py];
-
-        // setControlXY({
-        //   //
-        //   xy: addV(memo.xy, vRotate(theta.get(), relMove)),
-        //   immediate: false,
-        // });
-        // updateZ({});
-        updateXY({
-          xy: memo.xy,
-          theta: theta.get(),
-          relMove: relMove,
-          down: down,
+        // Anchor maths in pinch.ts, unit-tested: midpoint fractal
+        // point stays fixed under zoom+rotate+pan.
+        const rect = domTarget.current?.getBoundingClientRect();
+        const centre: Vector2 = rect
+          ? [rect.left + rect.width / 2, rect.top + rect.height / 2]
+          : memo.o;
+        const dTheta = degToRad(ma);
+        const out = pinchTransform({
+          xy0: memo.xy,
+          z0: memo.z,
+          t0: memo.t,
+          mid0: memo.o,
+          mid1: origin,
+          centre,
+          height: rect?.height || 100,
+          scaleRatio: scale / memo.s,
+          dTheta,
+          z1: newZclamp,
         });
-
-        // setControlZoom({
-        //   z: newZclamp,
-        //   immediate: false,
-        //   config: down ? springsConfigs.user.zoom : springsConfigs.default.zoom,
-        // });
-        updateZ({ z: newZclamp, down: down });
-
-        updateT({
-          t: memo.t + degToRad(ma),
-          down: down,
+        // Residual velocity by projection (see fling.ts worked
+        // examples): on release, project log-zoom and rotation
+        // forward from gesture velocity, capped, then let springs
+        // animate to the targets anchored at the midpoint.
+        let projZ = newZclamp;
+        let projTheta = dTheta;
+        if (last) {
+          projZ = clamp(
+            projectedPinchZoom(newZclamp, d, vDist * dirDist),
+            minZoom.get(),
+            maxZoom.get(),
+          );
+          projTheta = dTheta + projectedRotationDelta(vAngle * dirAngle);
+        }
+        const target = last
+          ? pinchTransform({
+              xy0: memo.xy,
+              z0: memo.z,
+              t0: memo.t,
+              mid0: memo.o,
+              mid1: origin,
+              centre,
+              height: rect?.height || 100,
+              scaleRatio: scale / memo.s,
+              dTheta: projTheta,
+              z1: projZ,
+            })
+          : out;
+        setControlXY({
+          xy: target.xy,
+          config: down ? conf.user.xyCtrl : conf.default.xyCtrl,
+          immediate: false,
         });
+        updateZ({ z: projZ, down: down, coast: last });
+        updateT({ t: memo.t + projTheta, down: down, coast: last });
 
+        // Persist memo for next event in this gesture.
         return memo;
       },
 
@@ -260,7 +304,7 @@ export function genericTouchBind({
           // set different multipliers based on zoom direction
           // mouse movement negative = move up the page = zoom in
           //                                   zoom        in           out
-          const newZ = memo.zoom * (1 - my * (my < 0 ? zoomMult.in : zoomMult.out));
+          const newZ = memo.zoom * Math.exp(-my * zoomMult.in);
 
           // setControlZoom({
           //   z: clamp(newZ, minZoom.get(), maxZoom.get()),
@@ -332,10 +376,13 @@ export function genericTouchBind({
         //   // },
         // });
 
+        // Residual velocity: projected travel px -> fractal units.
+        const [fx, fy] = last ? flingOffset(velocity, [dx, dy]) : [0, 0];
+        const fling: Vector = vScale(-2 / realZoom, [fx, -fy]);
         updateXY({
           xy: memo.xy,
           theta: theta.get(),
-          relMove: relMove,
+          relMove: [relMove[0] + fling[0], relMove[1] + fling[1]],
           down: down,
         });
 
@@ -370,7 +417,8 @@ export function synchronisedZoomTouchBind({
 
   const zoomMult = { in: 3e-3, out: 1e-3 };
 
-  /** Re-usable logic for zooming */
+  /** Re-usable logic for zooming. Coast (after pinch release)
+   * uses the pan decay profile so xy/zoom/rotation settle together. */
   const updateZ = ({ z }: { z: number; down: boolean }) => {
     align(z);
     return null;
@@ -384,6 +432,7 @@ export function synchronisedZoomTouchBind({
         down,
         movement: [md, ma],
         delta: [dd, da],
+        offset: [scale],
         first,
         // initial, // initial [d, a]
         origin,
@@ -392,6 +441,7 @@ export function synchronisedZoomTouchBind({
           z: z.get(),
           t: theta.get(),
           a: 0,
+          s: scale,
           o: [0, 0] as Vector2,
         },
       }: FullGestureState<'pinch'>) => {
@@ -406,7 +456,7 @@ export function synchronisedZoomTouchBind({
         // const em = 1.33;
         // const newZ =
         //   memo.z * (1 + Math.sign(md) * 1e-2 * Math.abs(md) ** (md <= 0 ? 1 / em : em)); //(1 - zdelta * Math.abs(zdelta));
-        const newZ = clamp(memo.z + md * 1e-2, 0.5, 100_000) ** (1 + md * 1e-3); //(1 - zdelta * Math.abs(zdelta));
+        const newZ = memo.z * (scale / memo.s); //(1 - zdelta * Math.abs(zdelta));
         // console.log(Math.abs(md * 1e-2));
         // console.log(
         //   md.toFixed(2) + ' => ' + 1e-2 * Math.abs(md) ** (md <= 0 ? 0.8 : 1.1),
@@ -433,7 +483,7 @@ export function synchronisedZoomTouchBind({
           // set different multipliers based on zoom direction
           // mouse movement negative = move up the page = zoom in
           //                                   zoom        in           out
-          const newZ = memo.zoom * (1 - my * (my < 0 ? zoomMult.in : zoomMult.out));
+          const newZ = memo.zoom * Math.exp(-my * zoomMult.in);
 
           updateZ({
             z: clamp(newZ, minZoom.get(), maxZoom.get()),
@@ -487,11 +537,13 @@ export function frozenTouchBind({
         da: [d, a],
         movement: [md, ma],
         delta: [dd, da],
+        offset: [scale],
         memo = {
           xy: xy.get(),
           z: z.get(),
           t: theta.get(),
           a: 0,
+          s: scale,
           o: [0, 0] as Vector2,
         },
       }: FullGestureState<'pinch'>) => {
