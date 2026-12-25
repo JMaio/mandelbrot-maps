@@ -18,7 +18,7 @@
     "double.js": "^1.0.15",
     "gl-matrix": "^3.1.0",
     "lint-staged": "^10.5.3",
-    "lodash": "^4.17.19",
+    "lodash": "^4.18.1",
     "markdown-to-jsx": "^7.1.0",
     "react": "^17.0.1",
     "react-colorful": "^5.9.0",
