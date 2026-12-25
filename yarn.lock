@@ -2498,6 +2498,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/stats.js@npm:^0.17.4":
+  version: 0.17.4
+  resolution: "@types/stats.js@npm:0.17.4"
+  checksum: 10/6f1a20e09da0c0b371b3c095b2787a91a9397944679aa506a0886160faf0ad185b911a34b4ec325f146810c5be969f085e81264e2dbe39fd57eb8ff98347b5f4
+  languageName: node
+  linkType: hard
+
 "@types/trusted-types@npm:^2.0.2":
   version: 2.0.7
   resolution: "@types/trusted-types@npm:2.0.7"
@@ -7077,6 +7084,7 @@ __metadata:
     "@types/node": "npm:^26"
     "@types/react": "npm:^19"
     "@types/react-dom": "npm:^19"
+    "@types/stats.js": "npm:^0.17.4"
     "@typescript-eslint/eslint-plugin": "npm:4.9.0"
     "@typescript-eslint/parser": "npm:4.9.0"
     "@use-gesture/react": "npm:^10.3.1"
@@ -7102,6 +7110,7 @@ __metadata:
     react-refresh: "npm:^0.9.0"
     serve: "npm:^11.3.2"
     standard-version: "npm:^9.0.0"
+    stats.js: "npm:^0.17.0"
     twgl.js: "npm:^4.17.0"
     typescript: "npm:^6"
     vec-la-fp: "npm:^1.9.0"
@@ -9481,6 +9490,13 @@ __metadata:
   bin:
     standard-version: bin/cli.js
   checksum: 10/6ccabaad930e3ed74013178d80c5bb307ca05495157b53ccf18593b8324a8dc6739830d626b42a426483017462381b211167891cc2c58d299e5396973fd04110
+  languageName: node
+  linkType: hard
+
+"stats.js@npm:^0.17.0":
+  version: 0.17.0
+  resolution: "stats.js@npm:0.17.0"
+  checksum: 10/c1be2253d57244cd45fcd61ff9d32599b36e3a15bb8b0e6d284dfc0997bc52fdf33266c112cc964689e903ba9c63d4b9eb06bdfa59066b5065e23d152deb749a
   languageName: node
   linkType: hard
 
