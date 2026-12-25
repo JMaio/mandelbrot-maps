@@ -45,13 +45,11 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
-            { name: 'mui', test: /node_modules\/@mui\// },
             { name: 'react', test: /node_modules\/(react|react-dom|scheduler)\// },
             {
               name: 'spring',
               test: /node_modules\/(@react-spring|@use-gesture)\//,
             },
-            { name: 'vendor', test: /node_modules\// },
           ],
         },
       },

@@ -50,6 +50,8 @@ import {
 import MapMarkerManager from './components/tans_theorem/MapMarkerManager';
 import { misiurewiczPairs } from './components/tans_theorem/MPoints';
 
+import { AtStage, LoadStage, preloadOnIdle, useLoadStage } from './common/loadOrder';
+
 const CoordinateInterface = React.lazy(() => import('./components/info/CoordinateInterface'));
 const FirstTimeInfo = React.lazy(() => import('./components/info/FirstTimeInfo'));
 const InfoDialog = React.lazy(() => import('./components/info/InfoDialog'));
@@ -58,6 +60,11 @@ const NearestMisiurewiczCard = React.lazy(() => import('./components/tans_theore
 const IntroDialog = React.lazy(() => import('./components/tans_theorem/IntroDialog'));
 const TansTheoremProgressCard = React.lazy(() => import('./components/tans_theorem/TansTheoremProgressCard'));
 const AnimationFinalCard = React.lazy(() => import('./components/tans_theorem/AnimationFinalCard'));
+// idle preload, clicks-to-reach order (docs/load-order.md)
+preloadOnIdle(() => import('./components/settings/SettingsMenu'));
+preloadOnIdle(() => import('./components/info/InfoDialog'));
+preloadOnIdle(() => import('./components/info/FirstTimeInfo'));
+preloadOnIdle(() => import('./components/tans_theorem/IntroDialog'));
 
 const MISIUREWICZ_POINTS: PreperiodicPoint[] = misiurewiczPairs
   .slice(0, 200)
@@ -94,21 +101,7 @@ function useInterval(callback: () => void, delay: number | null) {
 }
 
 function App({ settings }: { settings: settingsDefinitionsType }): React.JSX.Element {
-  // staged load: 0 fractals, 1 settings button, 2 minimaps, 3 idle preload
-  // (docs/load-order.md)
-  const [stage, setStage] = useState(0);
-  useEffect(() => {
-    const raf = requestAnimationFrame(() => setStage(1));
-    const t = setTimeout(() => setStage(2), 350);
-    const idle = window.requestIdleCallback?.(() => {
-      setStage(3);
-      void import('./components/settings/SettingsMenu');
-      void import('./components/info/InfoDialog');
-      void import('./components/info/FirstTimeInfo');
-      void import('./components/tans_theorem/IntroDialog');
-    }, { timeout: 2000 });
-    return () => { cancelAnimationFrame(raf); clearTimeout(t); if (idle) window.cancelIdleCallback?.(idle); };
-  }, []);
+  const stage = useLoadStage();
   const size = useWindowSize();
   const vertical = size.w < size.h;
 
@@ -397,12 +390,12 @@ function App({ settings }: { settings: settingsDefinitionsType }): React.JSX.Ele
             position: 'absolute',
           }}
         >
-          <React.Suspense fallback={null}><CoordinateInterface
+          <AtStage stage={LoadStage.Idle} current={stage}><CoordinateInterface
             show={settings.showCoordinates}
             mandelbrot={mandelbrotControls}
             precision={precision}
             precisionFormatter={precisionFormatter}
-          /></React.Suspense>
+          /></AtStage>
           {showTan ? (
             <div
               style={{
@@ -412,13 +405,13 @@ function App({ settings }: { settings: settingsDefinitionsType }): React.JSX.Ele
                 top: 0,
               }}
             >
-              <React.Suspense fallback={null}><IntroDialog
+              <AtStage stage={LoadStage.Idle} current={stage}><IntroDialog
                 show={animationState === AnimationStatus.INTRO}
                 handleGo={() => {
                   setAnimationState(AnimationStatus.SELECT_MANDELBROT_POINT);
                 }}
                 handleQuit={handleQuit}
-              /></React.Suspense>
+              /></AtStage>
               {[
                 AnimationStatus.SELECT_MANDELBROT_POINT,
                 AnimationStatus.SELECT_JULIA_POINT,
@@ -427,7 +420,7 @@ function App({ settings }: { settings: settingsDefinitionsType }): React.JSX.Ele
                 AnimationStatus.ROTATE_M,
                 AnimationStatus.ROTATE_J,
               ].includes(animationState) ? (
-                <React.Suspense fallback={null}><TansTheoremProgressCard
+                <AtStage stage={LoadStage.Idle} current={stage}><TansTheoremProgressCard
                   handleQuit={handleQuit}
                   mandelbrotControls={mandelbrotControls}
                   juliaControls={juliaControls}
@@ -446,9 +439,9 @@ function App({ settings }: { settings: settingsDefinitionsType }): React.JSX.Ele
                     });
                   }}
                   handlePointSelectionJulia={handleSimilarPointSelection}
-                /></React.Suspense>
+                /></AtStage>
               ) : null}
-              <React.Suspense fallback={null}><AnimationFinalCard
+              <AtStage stage={LoadStage.Idle} current={stage}><AnimationFinalCard
                 focusedPointMandelbrot={focusedPointMandelbrot}
                 magnification={magnification}
                 rotateWhileZooming={settings.rotateWhileZooming}
@@ -457,14 +450,14 @@ function App({ settings }: { settings: settingsDefinitionsType }): React.JSX.Ele
                 handleGo={() => {
                   return;
                 }}
-              /></React.Suspense>
+              /></AtStage>
               {settings.shadeMisiurewiczDomains &&
               animationState === AnimationStatus.SELECT_MANDELBROT_POINT ? (
-                <React.Suspense fallback={null}><NearestMisiurewiczCard
+                <AtStage stage={LoadStage.Idle} current={stage}><NearestMisiurewiczCard
                   onClick={() =>
                     handleNearest(mandelbrotControls.xyCtrl[0].xy.get())
                   }
-                /></React.Suspense>
+                /></AtStage>
               ) : null}
             </div>
           ) : null}
@@ -544,18 +537,18 @@ function App({ settings }: { settings: settingsDefinitionsType }): React.JSX.Ele
           </Grid>
 
           {/* Settings menu uses SettingsContext so must be within provider */}
-          {stage >= 1 && (<div className="fade-in"><React.Suspense fallback={null}><SettingsMenu
+          <AtStage stage={LoadStage.SettingsButton} current={stage}><SettingsMenu
             reset={reset}
             toggleInfo={toggleInfo}
             toggleTan={toggleTan}
             helpState={[openHelp, toggleHelp]}
-          /></React.Suspense></div>)}
+          /></AtStage>
         </Grid>
       </Grid>
-      <React.Suspense fallback={null}><InfoDialog ctrl={[showInfo, setShowInfo]} /></React.Suspense>
+      <AtStage stage={LoadStage.Idle} current={stage}><InfoDialog ctrl={[showInfo, setShowInfo]} /></AtStage>
 
       {/* FirstTimeInfo requires access to settings */}
-      <React.Suspense fallback={null}><FirstTimeInfo ctrl={[openHelp, toggleHelp]} /></React.Suspense>
+      <AtStage stage={LoadStage.Idle} current={stage}><FirstTimeInfo ctrl={[openHelp, toggleHelp]} /></AtStage>
     </>
   );
 }
