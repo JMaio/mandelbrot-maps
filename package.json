@@ -11,7 +11,6 @@
     "@material-ui/icons": "^4.11.2",
     "@material-ui/lab": "^4.0.0-alpha.57",
     "@mdi/js": "^5.6.55",
-    "@types/jest": "^26.0.16",
     "@types/lodash": "^4.14.165",
     "@types/node": "^14.14.10",
     "@types/react": "^17.0.0",
@@ -24,7 +23,6 @@
     "react": "^17.0.1",
     "react-colorful": "^4.4.3",
     "react-dom": "^17.0.1",
-    "react-scripts": "4.0.1",
     "react-spring": "^8.0.27",
     "react-swipeable-views": "^0.13.9",
     "react-swipeable-views-core": "^0.14.0-alpha.0",
@@ -34,31 +32,17 @@
     "typeface-roboto": "^1.1.13",
     "typescript": "^4.1.2",
     "vec-la-fp": "^1.9.0",
-    "workbox-background-sync": "^5.1.3",
-    "workbox-broadcast-update": "^5.1.3",
-    "workbox-cacheable-response": "^5.1.3",
-    "workbox-core": "^5.1.3",
-    "workbox-expiration": "^5.1.3",
-    "workbox-google-analytics": "^5.1.3",
-    "workbox-navigation-preload": "^5.1.3",
-    "workbox-precaching": "^5.1.3",
-    "workbox-range-requests": "^5.1.3",
-    "workbox-routing": "^5.1.3",
-    "workbox-strategies": "^5.1.3",
-    "workbox-streams": "^5.1.3",
     "wouter": "^2.6.0"
   },
   "devDependencies": {
     "@commitlint/cli": "^11.0.0",
     "@commitlint/config-conventional": "^11.0.0",
-    "@types/preval.macro": "^3.0.0",
     "@types/react-swipeable-views": "^0",
     "@types/react-swipeable-views-core": "^0",
     "@types/react-swipeable-views-utils": "^0",
     "@typescript-eslint/eslint-plugin": "4.9.0",
     "@typescript-eslint/parser": "4.9.0",
     "@vitejs/plugin-react": "^6.4.0",
-    "cross-env": "^7.0.3",
     "eslint-config-prettier": "^6.11.0",
     "eslint-config-react-app": "^6.0.0",
     "eslint-plugin-prettier": "^3.2.0",
@@ -66,13 +50,10 @@
     "eslint-plugin-react-hooks": "^4.1.2",
     "gh-pages": "^5.0.0",
     "husky": "^4.3.6",
-    "jest-canvas-mock": "^2.2.0",
-    "jest-webgl-canvas-mock": "^0.2.3",
     "jsdom": "^31.3.0",
     "jshint": "^2.10.2",
     "prettier": "^2.2.1",
     "pretty-quick": "^3.0.2",
-    "preval.macro": "^5.0.0",
     "react-refresh": "^0.9.0",
     "serve": "^11.3.2",
     "standard-version": "^9.0.0",
@@ -88,9 +69,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "eject": "react-scripts eject",
     "predeploy": "yarn run build",
-    "deploy": "yarn predeploy && gh-pages -d build",
+    "deploy": "yarn predeploy && gh-pages -d dist",
     "lint": "eslint \"./src/**.{js,jsx,ts,tsx}\"",
     "lint:fix": "eslint \"./src/**/*.{js,jsx,ts,tsx}\" --fix",
     "release": "standard-version",
@@ -113,13 +93,5 @@
   },
   "lint-staged": {
     "./src/**/*.{js,jsx,ts,tsx}": "pretty-quick"
-  },
-  "resolutions": {
-    "postcss-safe-parser/postcss": "^8.4.49"
-  },
-  "dependenciesMeta": {
-    "webpack-dev-server": {
-      "unplugged": true
-    }
   }
 }
