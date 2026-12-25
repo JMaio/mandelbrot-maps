@@ -19,3 +19,7 @@ Rules:
   so by the time the user clicks, they are already local.
 - New UI: place it by clicks-to-reach; visible chrome before popovers,
   popovers before dialogs.
+
+## Baseline (prod, 25 Dec 2026, before staged load)
+Lighthouse mobile: Performance 80, FCP 2.8s, LCP 3.5s, Speed Index 6.0s,
+unused JS ~103KiB. Re-run after merge; expect FCP/LCP/SI improvement.
