@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { useGesture } from 'react-use-gesture';
+import { useGesture } from '@use-gesture/react';
 import { JuliaRendererProps } from '../../common/render';
 import { MandelbrotMapsWebGLUniforms } from '../../common/types';
 import {
@@ -10,14 +10,14 @@ import {
 } from '../../common/utils';
 import newSmoothJuliaShader from '../../shaders/newSmoothJuliaShader';
 import { SettingsContext } from '../settings/SettingsContext';
-import { AnimationStatus } from '../tans_theorem/AnimationFinalCard';
+import { AnimationStatus } from '../../common/tans';
 import MinimapViewer from './MinimapViewer';
 import WebGLCanvas from './WebGLCanvas';
 
 export default function JuliaRenderer({
   precision,
   ...props
-}: JuliaRendererProps): JSX.Element {
+}: JuliaRendererProps): React.JSX.Element {
   // variables to hold canvas and webgl information
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const miniCanvasRef = useRef<HTMLCanvasElement>(null);

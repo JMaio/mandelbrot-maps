@@ -1,31 +1,27 @@
-import { Box, ButtonBase, Grow, makeStyles } from '@material-ui/core';
-import React from 'react';
+import { Box, ButtonBase, Grow } from '@mui/material';
+import React, { useEffect, useState } from 'react';
 import { MinimapViewerProps } from '../../common/render';
 import { simpleBoxShadow } from '../../theme/theme';
 import RotationCompass from './RotationCompass';
 import WebGLCanvas from './WebGLCanvas';
 
 const miniSize = 100;
-const useStyles = makeStyles((theme) => ({
-  root: {
-    borderRadius: theme.shape.borderRadius,
-  },
-}));
-
 const MinimapViewer = ({
   canvasRef,
   show,
   controls,
   ...props
-}: MinimapViewerProps): JSX.Element => {
-  const classes = useStyles();
+}: MinimapViewerProps): React.JSX.Element => {
   const {
     zoomCtrl: [, setZoom],
     rotCtrl: [theta, setTheta],
   } = controls;
 
+  // stage 2 of load order: fade in after fractals + settings button
+  const [ready, setReady] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setReady(true), 350); return () => clearTimeout(t); }, []);
   return (
-    <Grow in={show}>
+    <Grow in={show && ready}>
       <Box
         style={{
           position: 'absolute',
@@ -52,7 +48,7 @@ const MinimapViewer = ({
             // display: zoom.interpolate((z) => (_.clamp(z - 1, 0, 1) === 0 ? 'none' : 'block')),
           }}
           onClick={() => setZoom({ z: 1 })}
-          className={classes.root}
+          sx={{ borderRadius: '12px' }}
         >
           <WebGLCanvas
             mini={true}

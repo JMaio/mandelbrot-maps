@@ -1,13 +1,4 @@
-import { CSSProperties } from 'react';
-import {
-  AnimatedValue,
-  OpaqueInterpolation,
-  SetUpdateFn,
-  SpringConfig,
-} from 'react-spring';
-
-// from react-spring
-export type OverwriteKeys<A, B> = { [K in keyof A]: K extends keyof B ? B[K] : A[K] };
+import { SpringConfig, SpringValue } from '@react-spring/web';
 
 export interface SpringControl {
   config?: SpringConfig;
@@ -72,12 +63,20 @@ export interface ViewerControls {
   rot: ViewerRotationControl;
 }
 
-// AnimatedValue<Pick<OverwriteKeys<ViewerXYControl, CSSProperties>, "xy">>, SetUpdateFn<OverwriteKeys<ViewerXYControl, CSSProperties>>]
-export type SpringAnimatedValueOverwrite<T> = OverwriteKeys<T, CSSProperties>;
-export type SpringAnimatedValueWithSetter<T> = [
-  AnimatedValue<Pick<SpringAnimatedValueOverwrite<T>, keyof T>>,
-  SetUpdateFn<SpringAnimatedValueOverwrite<T>>,
-];
+// useSpring factory form: [values, api]. Values are SpringValues;
+// api.start / the setter function accepts partial props + config.
+export type SpringValues<T> = { [K in keyof T]: SpringValue<T[K]> };
+export type SpringSetter<T> = (
+  props: Partial<T> &
+    SpringControl & {
+      immediate?: boolean;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onRest?: (...args: any[]) => void;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      onChange?: (...args: any[]) => void;
+    }
+) => void;
+export type SpringAnimatedValueWithSetter<T> = [SpringValues<T>, SpringSetter<T>];
 
 export type ViewerXYControlSpring = SpringAnimatedValueWithSetter<ViewerXYControl>;
 export type ViewerZoomControlSpring = SpringAnimatedValueWithSetter<ViewerZoomControl>;
@@ -94,11 +93,11 @@ export interface ViewerControlSprings extends GenericViewerControlSprings {
 }
 
 export interface MandelbrotMapsWebGLUniforms {
-  xy: OpaqueInterpolation<XYType>;
-  zoom: OpaqueInterpolation<ZoomType>;
+  xy: SpringValue<XYType>;
+  zoom: SpringValue<ZoomType>;
   maxI: number;
-  c?: { getValue: () => XYType };
-  theta: OpaqueInterpolation<ThetaType>;
+  c?: SpringValue<XYType>;
+  theta: SpringValue<ThetaType>;
   colour: RgbFloatColour;
 }
 

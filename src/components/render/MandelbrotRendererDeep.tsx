@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { useGesture } from 'react-use-gesture';
+import { useGesture } from '@use-gesture/react';
 import { MandelbrotRendererProps } from '../../common/render';
 import { MandelbrotMapsWebGLUniforms } from '../../common/types';
 import {
@@ -17,7 +17,7 @@ import FPSCard from '../info/FPSCard';
 import { SettingsContext } from '../settings/SettingsContext';
 import MinimapViewer from './MinimapViewer';
 import WebGLCanvasDeep from './WebGLCanvasDeep';
-import { AnimationStatus } from '../tans_theorem/AnimationFinalCard';
+import { AnimationStatus } from '../../common/tans';
 
 export default function MandelbrotRendererDeep({
   controls,
@@ -30,7 +30,7 @@ export default function MandelbrotRendererDeep({
   precision,
   animationState,
   align,
-}: MandelbrotRendererProps): JSX.Element {
+}: MandelbrotRendererProps): React.JSX.Element {
   // variables to hold canvas and webgl information
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const miniCanvasRef = useRef<HTMLCanvasElement>(null);

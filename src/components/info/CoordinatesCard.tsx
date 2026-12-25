@@ -1,17 +1,17 @@
-import { Card, Typography } from '@material-ui/core';
+import { Card, Typography } from '@mui/material';
 import React from 'react';
-import { animated } from 'react-spring';
+import { animated } from '@react-spring/web';
 import { CoordinatesCardProps } from '../../common/info';
 import {} from '../../common/values';
 
 const CoordinatesCard = ({
   mandelbrot,
   precisionFormatter,
-}: CoordinatesCardProps): JSX.Element => {
+}: CoordinatesCardProps): React.JSX.Element => {
   return (
     <Card
       style={{
-        width: 'auto',
+        width: 180,
         zIndex: 1300,
         position: 'relative',
         padding: '6px 12px',
@@ -24,14 +24,12 @@ const CoordinatesCard = ({
         {/* https://www.typescriptlang.org/docs/handbook/2/objects.html#tuple-types */}
         <animated.span>
           {mandelbrot.xy.interpolate(
-            // @ts-expect-error: Function call broken in TS, waiting till react-spring v9 to fix
             (x, y) => `${precisionFormatter.toFloatDisplayFixed(x)} : x`,
           )}
         </animated.span>
         <br />
         <animated.span>
           {mandelbrot.xy.interpolate(
-            // @ts-expect-error: Function call broken in TS, waiting till react-spring v9 to fix
             (x, y) => `${precisionFormatter.toFloatDisplayFixed(y)} : y`,
           )}
         </animated.span>
@@ -56,7 +54,7 @@ export default CoordinatesCard;
 
 // <Card
 //   style={{
-//     width: 'auto',
+//     width: 180,
 //     position: 'absolute',
 //     zIndex: 2,
 //     right: 0,
@@ -72,14 +70,12 @@ export default CoordinatesCard;
 //     {/* https://www.typescriptlang.org/docs/handbook/2/objects.html#tuple-types */}
 //     <animated.span>
 //       {mandelbrotControls.xyCtrl[0].xy.interpolate(
-//         // @ts-expect-error: Function call broken in TS, waiting till react-spring v9 to fix
 //         (x, y) => `${(x * screenScaleMultiplier).toFixed(7)} : x`,
 //       )}
 //     </animated.span>
 //     <br />
 //     <animated.span>
 //       {mandelbrotControls.xyCtrl[0].xy.interpolate(
-//         // @ts-expect-error: Function call broken in TS, waiting till react-spring v9 to fix
 //         (x, y) => `${(y * screenScaleMultiplier).toFixed(7)} : y`,
 //       )}
 //     </animated.span>

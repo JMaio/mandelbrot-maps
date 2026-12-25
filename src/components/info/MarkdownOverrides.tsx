@@ -1,23 +1,23 @@
+import Grid from '../custom/Grid';
 import {
   darken,
   FormControlLabel,
   FormGroup,
-  Grid,
   lighten,
   Link,
   Typography,
   useTheme,
-} from '@material-ui/core';
-import { Variant } from '@material-ui/core/styles/createTypography';
-import { ChevronRightSharp } from '@material-ui/icons';
-import Alert from '@material-ui/lab/Alert';
-import { noop } from 'lodash';
+} from '@mui/material';
+import { TypographyVariant } from '@mui/material';
+import { ChevronRightSharp } from '@mui/icons-material';
+import Alert from '@mui/material/Alert';
+const noop = (): void => {};
 import Markdown, { MarkdownToJSX } from 'markdown-to-jsx';
 import React, { useEffect, useState } from 'react';
 import { settingsWidgetType } from '../../common/settings';
 //
 // imports for markdown
-import { ReactComponent as ViewerLayoutDiagramSVG } from '../../img/layout-diagram.svg';
+import ViewerLayoutDiagramSVG from '../../img/layout-diagram.svg?react';
 import { verylightBoxShadow } from '../../theme/theme';
 import ViewChanger from '../render/ViewChanger';
 import { SettingsContext } from '../settings/SettingsContext';
@@ -29,15 +29,15 @@ import {
 } from '../settings/SettingsMenu';
 
 // higher-order-component for variable typography "variants"
-function wrapMdOverrideTypographyHOC(variant?: Variant | 'inherit') {
+function wrapMdOverrideTypographyHOC(variant?: TypographyVariant | 'inherit') {
   return function variableMdOverrideTypographyHOC({
     children,
   }: React.DetailedHTMLProps<
     React.HTMLAttributes<HTMLParagraphElement>,
     HTMLParagraphElement
-  >): JSX.Element {
+  >): React.JSX.Element {
     return (
-      <Typography variant={variant} paragraph>
+      <Typography variant={variant} component="p" sx={{ marginBottom: 2 }}>
         {children}
       </Typography>
     );
@@ -52,7 +52,7 @@ const MdOverrideLink = ({
 React.DetailedHTMLProps<
   React.AnchorHTMLAttributes<HTMLAnchorElement>,
   HTMLAnchorElement
->): JSX.Element => (
+>): React.JSX.Element => (
   <Link title={title} href={href} target="_blank">
     {children}
   </Link>
@@ -63,7 +63,7 @@ function SettingsInstructionBlock({
 }: React.DetailedHTMLProps<
   React.HTMLAttributes<HTMLParagraphElement>,
   HTMLParagraphElement
->): JSX.Element {
+>): React.JSX.Element {
   return (
     <Typography
       variant="body2"
@@ -91,7 +91,7 @@ const mdOverrides: MarkdownToJSX.Overrides = {
   ...baseMdOverrides,
   ViewerLayoutDiagram: function ViewerLayoutDiagram() {
     return (
-      <Grid container justify="center" style={{ padding: '12px 0' }}>
+      <Grid container justifyContent="center" style={{ padding: '12px 0' }}>
         <Grid item xs={12} sm={9}>
           <ViewerLayoutDiagramSVG style={{ width: '100%' }} />
         </Grid>
@@ -101,7 +101,7 @@ const mdOverrides: MarkdownToJSX.Overrides = {
 
   ViewChangerDisplay: function ViewChangerDisplay() {
     return (
-      <Grid container justify="space-evenly">
+      <Grid container justifyContent="space-evenly">
         <Grid item>
           <Grid container direction="column">
             <Grid item>
@@ -132,7 +132,7 @@ const mdOverrides: MarkdownToJSX.Overrides = {
 
   HelpBreadcrumbs: function HelpBreadcrumbs() {
     return (
-      <Grid container justify="center" alignItems="center">
+      <Grid container justifyContent="center" alignItems="center">
         <Grid item>
           <SettingsMenuButton onClick={noop} displayOnly />
         </Grid>
@@ -149,7 +149,7 @@ const mdOverrides: MarkdownToJSX.Overrides = {
 
   SettingsMenuButton: function SettingsMenuButtonDisplay() {
     return (
-      <Grid container justify="center">
+      <Grid container justifyContent="center">
         <Grid item style={{ marginBottom: 12 }}>
           <SettingsMenuButton onClick={noop} />
         </Grid>
@@ -179,7 +179,7 @@ const mdOverrides: MarkdownToJSX.Overrides = {
                   <Grid
                     container
                     direction="row"
-                    justify="space-between"
+                    justifyContent="space-between"
                     // align center shrinks to content
                     // alignItems="center"
                     key={k}
@@ -288,30 +288,12 @@ const mdOverrides: MarkdownToJSX.Overrides = {
 
 export const MarkdownFromFile = ({
   f,
-  style,
 }: {
+  // Raw markdown text, imported with Vite's ?raw suffix
   f: string;
-  style?: React.CSSProperties;
-}): JSX.Element => {
-  const [infoMdText, setInfoMdText] = useState('');
-
-  // https://github.com/facebook/create-react-app/issues/2961#issuecomment-322916352
-  useEffect(() => {
-    console.log(`loaded md: ${f}`);
-    fetch(f)
-      .then((response) => response.text())
-      .then((text) => {
-        // Logs a string of Markdown content.
-        // Now you could use e.g. <rexxars/react-markdown> to render it.
-        // console.log(text);
-        setInfoMdText(text);
-      });
-  }, [f]);
-
+}): React.JSX.Element => {
   return (
-    <Markdown options={{ wrapper: React.Fragment, overrides: mdOverrides }} {...style}>
-      {infoMdText}
-    </Markdown>
+    <Markdown options={{ wrapper: React.Fragment, overrides: mdOverrides }}>{f}</Markdown>
   );
 };
 

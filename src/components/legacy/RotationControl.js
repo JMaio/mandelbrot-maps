@@ -1,5 +1,5 @@
 import React from 'react';
-import { Paper, Typography, Fab } from '@material-ui/core';
+import { Paper, Typography, Fab } from '@mui/material';
 import { animated } from 'react-spring';
 import { useDrag } from 'react-use-gesture';
 

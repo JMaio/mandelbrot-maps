@@ -1,4 +1,4 @@
-import { Grid } from '@material-ui/core';
+import Grid from './components/custom/Grid';
 import React, {
   RefObject,
   useCallback,
@@ -7,7 +7,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { useSpring } from 'react-spring';
+import { useSpring } from '@react-spring/web';
 import './App.css';
 import {
   currentLocation,
@@ -35,18 +35,12 @@ import {
   springsConfigs,
   viewerOrigin,
 } from './common/values';
-import CoordinateInterface from './components/info/CoordinateInterface';
-import FirstTimeInfo from './components/info/FirstTimeInfo';
-import InfoDialog from './components/info/InfoDialog';
-import AnimationFinalCard, {
-  AnimationStatus,
-} from './components/tans_theorem/AnimationFinalCard';
+import { AnimationStatus } from './common/tans';
 import JuliaRenderer from './components/render/JuliaRenderer';
 // import 'typeface-roboto';
 import MandelbrotRenderer from './components/render/MandelbrotRenderer';
 import MandelbrotRendererDeep from './components/render/MandelbrotRendererDeep';
 import ViewChanger from './components/render/ViewChanger';
-import SettingsMenu from './components/settings/SettingsMenu';
 import {
   alignSets,
   findNearestMisiurewiczPoint,
@@ -54,10 +48,23 @@ import {
   similarPoints,
 } from './components/tans_theorem/tansTheoremUtils';
 import MapMarkerManager from './components/tans_theorem/MapMarkerManager';
-import NearestMisiurewiczCard from './components/tans_theorem/NearestMisiurewiczCard';
-import IntroDialog from './components/tans_theorem/IntroDialog';
-import TansTheoremProgressCard from './components/tans_theorem/TansTheoremProgressCard';
 import { misiurewiczPairs } from './components/tans_theorem/MPoints';
+
+import { AtStage, LoadStage, preloadOnIdle, useLoadStage } from './common/loadOrder';
+
+const CoordinateInterface = React.lazy(() => import('./components/info/CoordinateInterface'));
+const FirstTimeInfo = React.lazy(() => import('./components/info/FirstTimeInfo'));
+const InfoDialog = React.lazy(() => import('./components/info/InfoDialog'));
+const SettingsMenu = React.lazy(() => import('./components/settings/SettingsMenu'));
+const NearestMisiurewiczCard = React.lazy(() => import('./components/tans_theorem/NearestMisiurewiczCard'));
+const IntroDialog = React.lazy(() => import('./components/tans_theorem/IntroDialog'));
+const TansTheoremProgressCard = React.lazy(() => import('./components/tans_theorem/TansTheoremProgressCard'));
+const AnimationFinalCard = React.lazy(() => import('./components/tans_theorem/AnimationFinalCard'));
+// idle preload, clicks-to-reach order (docs/load-order.md)
+preloadOnIdle(() => import('./components/settings/SettingsMenu'));
+preloadOnIdle(() => import('./components/info/InfoDialog'));
+preloadOnIdle(() => import('./components/info/FirstTimeInfo'));
+preloadOnIdle(() => import('./components/tans_theorem/IntroDialog'));
 
 const MISIUREWICZ_POINTS: PreperiodicPoint[] = misiurewiczPairs
   .slice(0, 200)
@@ -71,7 +78,7 @@ const normaliseZoom = (z: number, point: PreperiodicPoint) => {
 };
 
 function useInterval(callback: () => void, delay: number | null) {
-  const savedCallback = useRef<() => void | null>();
+  const savedCallback = useRef<(() => void) | null>(null);
 
   // Remember the latest callback.
   useEffect(() => {
@@ -82,7 +89,7 @@ function useInterval(callback: () => void, delay: number | null) {
   useEffect(() => {
     function tick() {
       if (typeof savedCallback?.current !== 'undefined') {
-        savedCallback?.current();
+        savedCallback.current?.();
       }
     }
 
@@ -93,7 +100,8 @@ function useInterval(callback: () => void, delay: number | null) {
   }, [delay]);
 }
 
-function App({ settings }: { settings: settingsDefinitionsType }): JSX.Element {
+function App({ settings }: { settings: settingsDefinitionsType }): React.JSX.Element {
+  const stage = useLoadStage();
   const size = useWindowSize();
   const vertical = size.w < size.h;
 
@@ -140,12 +148,16 @@ function App({ settings }: { settings: settingsDefinitionsType }): JSX.Element {
   // The 'updateM' function makes the dependencies of useEffect Hook (at line 127) change on
   // every render. To fix this, wrap the definition of 'updateM' in its own useCallback() Hook
   // callbacks for springs to update url when animation stops
-  const updateM = useCallback((v: Partial<ViewerLocation>) => updateHash('m', v), [
-    updateHash,
-  ]);
-  const updateJ = useCallback((v: Partial<ViewerLocation>) => updateHash('j', v), [
-    updateHash,
-  ]);
+  // @react-spring/web onRest receives an AnimationResult, values in .value
+  // (react-spring 8 passed the values directly)
+  const updateM = useCallback(
+    (result: { value: Partial<ViewerLocation> }) => updateHash('m', result.value),
+    [updateHash],
+  );
+  const updateJ = useCallback(
+    (result: { value: Partial<ViewerLocation> }) => updateHash('j', result.value),
+    [updateHash],
+  );
 
   const mandelbrotControls: ViewerControlSprings = {
     xyCtrl: useSpring<ViewerXYControl>(() => ({
@@ -281,7 +293,7 @@ function App({ settings }: { settings: settingsDefinitionsType }): JSX.Element {
   const [focusedPointJulia, setFocusedPointJulia] = useState(juliaPoints[0]);
 
   const [aspectRatio, setAspectRatio] = useState(1);
-  const rendererRef: RefObject<HTMLDivElement> = useRef<HTMLDivElement>(null);
+  const rendererRef: RefObject<HTMLDivElement | null> = useRef<HTMLDivElement>(null);
 
   const align = (z: number) => {
     setMagnification(z);
@@ -372,18 +384,18 @@ function App({ settings }: { settings: settingsDefinitionsType }): JSX.Element {
           container
           direction={vertical ? 'column-reverse' : 'row'}
           alignItems={vertical ? 'flex-end' : 'flex-start'}
-          justify="center"
+          justifyContent="center"
           className="fullSize"
           style={{
             position: 'absolute',
           }}
         >
-          <CoordinateInterface
+          <React.Suspense fallback={null}><CoordinateInterface
             show={settings.showCoordinates}
             mandelbrot={mandelbrotControls}
             precision={precision}
             precisionFormatter={precisionFormatter}
-          />
+          /></React.Suspense>
           {showTan ? (
             <div
               style={{
@@ -393,13 +405,13 @@ function App({ settings }: { settings: settingsDefinitionsType }): JSX.Element {
                 top: 0,
               }}
             >
-              <IntroDialog
+              <React.Suspense fallback={null}><IntroDialog
                 show={animationState === AnimationStatus.INTRO}
                 handleGo={() => {
                   setAnimationState(AnimationStatus.SELECT_MANDELBROT_POINT);
                 }}
                 handleQuit={handleQuit}
-              />
+              /></React.Suspense>
               {[
                 AnimationStatus.SELECT_MANDELBROT_POINT,
                 AnimationStatus.SELECT_JULIA_POINT,
@@ -408,7 +420,7 @@ function App({ settings }: { settings: settingsDefinitionsType }): JSX.Element {
                 AnimationStatus.ROTATE_M,
                 AnimationStatus.ROTATE_J,
               ].includes(animationState) ? (
-                <TansTheoremProgressCard
+                <React.Suspense fallback={null}><TansTheoremProgressCard
                   handleQuit={handleQuit}
                   mandelbrotControls={mandelbrotControls}
                   juliaControls={juliaControls}
@@ -427,9 +439,9 @@ function App({ settings }: { settings: settingsDefinitionsType }): JSX.Element {
                     });
                   }}
                   handlePointSelectionJulia={handleSimilarPointSelection}
-                />
+                /></React.Suspense>
               ) : null}
-              <AnimationFinalCard
+              <React.Suspense fallback={null}><AnimationFinalCard
                 focusedPointMandelbrot={focusedPointMandelbrot}
                 magnification={magnification}
                 rotateWhileZooming={settings.rotateWhileZooming}
@@ -438,14 +450,14 @@ function App({ settings }: { settings: settingsDefinitionsType }): JSX.Element {
                 handleGo={() => {
                   return;
                 }}
-              />
+              /></React.Suspense>
               {settings.shadeMisiurewiczDomains &&
               animationState === AnimationStatus.SELECT_MANDELBROT_POINT ? (
-                <NearestMisiurewiczCard
+                <React.Suspense fallback={null}><NearestMisiurewiczCard
                   onClick={() =>
-                    handleNearest(mandelbrotControls.xyCtrl[0].xy.getValue())
+                    handleNearest(mandelbrotControls.xyCtrl[0].xy.get())
                   }
-                />
+                /></React.Suspense>
               ) : null}
             </div>
           ) : null}
@@ -525,18 +537,18 @@ function App({ settings }: { settings: settingsDefinitionsType }): JSX.Element {
           </Grid>
 
           {/* Settings menu uses SettingsContext so must be within provider */}
-          <SettingsMenu
+          <AtStage stage={LoadStage.SettingsButton} current={stage}><SettingsMenu
             reset={reset}
             toggleInfo={toggleInfo}
             toggleTan={toggleTan}
             helpState={[openHelp, toggleHelp]}
-          />
+          /></AtStage>
         </Grid>
       </Grid>
-      <InfoDialog ctrl={[showInfo, setShowInfo]} />
+      <React.Suspense fallback={null}><InfoDialog ctrl={[showInfo, setShowInfo]} /></React.Suspense>
 
       {/* FirstTimeInfo requires access to settings */}
-      <FirstTimeInfo ctrl={[openHelp, toggleHelp]} />
+      <React.Suspense fallback={null}><FirstTimeInfo ctrl={[openHelp, toggleHelp]} /></React.Suspense>
     </>
   );
 }

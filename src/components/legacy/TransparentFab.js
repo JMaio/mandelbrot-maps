@@ -1,5 +1,5 @@
 import React from 'react';
-import { Fab } from '@material-ui/core';
+import { Fab } from '@mui/material';
 
 export default function TransparentFab(props) {
   const { children, ...p } = props;

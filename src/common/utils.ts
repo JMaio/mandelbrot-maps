@@ -1,14 +1,19 @@
-import _ from 'lodash';
 import { RefObject, useCallback, useEffect, useState } from 'react';
+
+const clamp = (n: number, min: number, max: number): number =>
+  Math.min(Math.max(n, min), max);
+
+const addV = (a: Vector2, b: Vector2): Vector2 => [a[0] + b[0], a[1] + b[1]];
+const subV = (a: Vector2, b: Vector2): Vector2 => [a[0] - b[0], a[1] - b[1]];
 import { RgbColor } from 'react-colorful';
-import { addV, subV } from 'react-use-gesture';
+
 import {
   FullGestureState,
-  Handlers,
-  StateKey,
-  UseGestureConfig,
+  UserHandlers,
+  
+  UserGestureConfig,
   Vector2,
-} from 'react-use-gesture/dist/types';
+} from '@use-gesture/react';
 import { Vector, vRotate, vScale } from 'vec-la-fp';
 import {
   precisionSpecifier,
@@ -54,7 +59,7 @@ export function useWindowSize(): { w: number; h: number } {
 }
 
 export interface GenericTouchBindParams {
-  domTarget: RefObject<HTMLCanvasElement>;
+  domTarget: RefObject<HTMLCanvasElement | null>;
   controls: ViewerControlSprings;
   // screenScaleMultiplier: number;
   // gl: any,
@@ -68,8 +73,8 @@ export interface FrozenTouchBindParams extends GenericTouchBindParams {
 }
 
 export interface GenericTouchBindReturn {
-  handlers: Handlers;
-  config: UseGestureConfig;
+  handlers: Partial<UserHandlers>;
+  config: UserGestureConfig;
 }
 
 // --------------------------------------------------------------------------
@@ -149,17 +154,16 @@ export function genericTouchBind({
     handlers: {
       // prevent some browser events such as swipe-based navigation or
       // pinch-based zoom and instead redirect them to this handler
-      // onDragStart: ({ event }: FullGestureState<StateKey<'drag'>>) =>
+      // onDragStart: ({ event }: FullGestureState<'drag'>) =>
       //   event?.preventDefault(),
-      // onPinchStart: ({ event }: FullGestureState<StateKey<'pinch'>>) =>
+      // onPinchStart: ({ event }: FullGestureState<'pinch'>) =>
       //   event?.preventDefault(),
-      // onWheelStart: ({ event }: FullGestureState<StateKey<'wheel'>>) =>
+      // onWheelStart: ({ event }: FullGestureState<'wheel'>) =>
       //   event?.preventDefault(),
 
       onPinch: ({
         event,
         da: [d, a],
-        vdva: [vd, va],
         down,
         movement: [md, ma],
         delta: [dd, da],
@@ -167,13 +171,13 @@ export function genericTouchBind({
         // initial, // initial [d, a]
         origin,
         memo = {
-          xy: xy.getValue(),
-          z: z.getValue(),
-          t: theta.getValue(),
+          xy: xy.get(),
+          z: z.get(),
+          t: theta.get(),
           a: 0,
           o: [0, 0] as Vector2,
         },
-      }: FullGestureState<StateKey<'pinch'>>) => {
+      }: FullGestureState<'pinch'>) => {
         // disable native browser events
         event && event.preventDefault();
 
@@ -192,13 +196,13 @@ export function genericTouchBind({
         // const newZ =
         //   memo.z * (1 + Math.sign(md) * 1e-2 * Math.abs(md) ** (md <= 0 ? 1 / em : em)); //(1 - zdelta * Math.abs(zdelta));
         const newZ =
-          _.clamp(memo.z + md * 1e-2, 0.5, maxZoom.getValue()) ** (1 + md * 1e-3); //(1 - zdelta * Math.abs(zdelta));
+          clamp(memo.z + md * 1e-2, 0.5, maxZoom.get()) ** (1 + md * 1e-3); //(1 - zdelta * Math.abs(zdelta));
         // console.log(Math.abs(md * 1e-2));
         // console.log(
         //   md.toFixed(2) + ' => ' + 1e-2 * Math.abs(md) ** (md <= 0 ? 0.8 : 1.1),
         // );
         // console.log(newZ);
-        const newZclamp = _.clamp(newZ, minZoom.getValue(), maxZoom.getValue());
+        const newZclamp = clamp(newZ, minZoom.get(), maxZoom.get());
 
         const realZoom = getRealZoom(newZclamp);
 
@@ -208,13 +212,13 @@ export function genericTouchBind({
 
         // setControlXY({
         //   //
-        //   xy: addV(memo.xy, vRotate(theta.getValue(), relMove)),
+        //   xy: addV(memo.xy, vRotate(theta.get(), relMove)),
         //   immediate: false,
         // });
         // updateZ({});
         updateXY({
           xy: memo.xy,
-          theta: theta.getValue(),
+          theta: theta.get(),
           relMove: relMove,
           down: down,
         });
@@ -239,8 +243,8 @@ export function genericTouchBind({
         movement: [, my],
         active,
         shiftKey,
-        memo = { zoom: z.getValue(), t: theta.getValue() },
-      }: FullGestureState<StateKey<'wheel'>>) => {
+        memo = { zoom: z.get(), t: theta.get() },
+      }: FullGestureState<'wheel'>) => {
         // disable native browser events
         event && event.preventDefault();
 
@@ -259,13 +263,13 @@ export function genericTouchBind({
           const newZ = memo.zoom * (1 - my * (my < 0 ? zoomMult.in : zoomMult.out));
 
           // setControlZoom({
-          //   z: _.clamp(newZ, minZoom.getValue(), maxZoom.getValue()),
+          //   z: clamp(newZ, minZoom.get(), maxZoom.get()),
           //   config: active ? springsConfigs.user.zoom : springsConfigs.default.zoom,
           //   // reset immediate value from warp function
           //   immediate: false,
           // });
           updateZ({
-            z: _.clamp(newZ, minZoom.getValue(), maxZoom.getValue()),
+            z: clamp(newZ, minZoom.get(), maxZoom.get()),
             down: active,
           });
         }
@@ -281,8 +285,8 @@ export function genericTouchBind({
         pinching,
         last,
         cancel,
-        memo = { xy: xy.getValue(), theta: theta.getValue() },
-      }: FullGestureState<StateKey<'drag'>>) => {
+        memo = { xy: xy.get(), theta: theta.get() },
+      }: FullGestureState<'drag'>) => {
         // disable native browser events
         event && event.preventDefault();
 
@@ -293,7 +297,7 @@ export function genericTouchBind({
         // divide by canvas size to scale appropriately
         // multiply by 2 to correct scaling on viewport (?)
         // use screen multiplier for more granularity
-        const realZoom = getRealZoom(z.getValue());
+        const realZoom = getRealZoom(z.get());
 
         const [px, py]: Vector = vScale(-2 / realZoom, movement);
         // const relMove: Vector = vScale(2 / realZoom, movement);
@@ -301,7 +305,7 @@ export function genericTouchBind({
         const relMove: Vector = [px, -py];
         // const relDir: Vector = [dx, -dy];
 
-        // const t = theta.getValue();
+        // const t = theta.get();
 
         // const vecXY = addV(memo.xy, vRotate(t, relMove)); // add the displacement to the starting position
         // const velXY = vScale(velocity, vNorm(vecXY))
@@ -330,7 +334,7 @@ export function genericTouchBind({
 
         updateXY({
           xy: memo.xy,
-          theta: theta.getValue(),
+          theta: theta.get(),
           relMove: relMove,
           down: down,
         });
@@ -343,7 +347,7 @@ export function genericTouchBind({
     },
     config: {
       eventOptions: { passive: false, capture: false },
-      domTarget: domTarget,
+      target: domTarget,
       // The config object passed to useGesture has drag, wheel, scroll, pinch and move keys
       // for specific gesture options. See here for more details.
       // drag: {
@@ -377,7 +381,6 @@ export function synchronisedZoomTouchBind({
       onPinch: ({
         event,
         da: [d, a],
-        vdva: [vd, va],
         down,
         movement: [md, ma],
         delta: [dd, da],
@@ -385,13 +388,13 @@ export function synchronisedZoomTouchBind({
         // initial, // initial [d, a]
         origin,
         memo = {
-          xy: xy.getValue(),
-          z: z.getValue(),
-          t: theta.getValue(),
+          xy: xy.get(),
+          z: z.get(),
+          t: theta.get(),
           a: 0,
           o: [0, 0] as Vector2,
         },
-      }: FullGestureState<StateKey<'pinch'>>) => {
+      }: FullGestureState<'pinch'>) => {
         // disable native browser events
         event && event.preventDefault();
 
@@ -403,13 +406,13 @@ export function synchronisedZoomTouchBind({
         // const em = 1.33;
         // const newZ =
         //   memo.z * (1 + Math.sign(md) * 1e-2 * Math.abs(md) ** (md <= 0 ? 1 / em : em)); //(1 - zdelta * Math.abs(zdelta));
-        const newZ = _.clamp(memo.z + md * 1e-2, 0.5, 100_000) ** (1 + md * 1e-3); //(1 - zdelta * Math.abs(zdelta));
+        const newZ = clamp(memo.z + md * 1e-2, 0.5, 100_000) ** (1 + md * 1e-3); //(1 - zdelta * Math.abs(zdelta));
         // console.log(Math.abs(md * 1e-2));
         // console.log(
         //   md.toFixed(2) + ' => ' + 1e-2 * Math.abs(md) ** (md <= 0 ? 0.8 : 1.1),
         // );
         // console.log(newZ);
-        const newZclamp = _.clamp(newZ, minZoom.getValue(), maxZoom.getValue());
+        const newZclamp = clamp(newZ, minZoom.get(), maxZoom.get());
 
         updateZ({ z: newZclamp, down: down });
 
@@ -421,8 +424,8 @@ export function synchronisedZoomTouchBind({
         movement: [, my],
         active,
         shiftKey,
-        memo = { zoom: z.getValue(), t: theta.getValue() },
-      }: FullGestureState<StateKey<'wheel'>>) => {
+        memo = { zoom: z.get(), t: theta.get() },
+      }: FullGestureState<'wheel'>) => {
         // disable native browser events
         event && event.preventDefault();
 
@@ -433,7 +436,7 @@ export function synchronisedZoomTouchBind({
           const newZ = memo.zoom * (1 - my * (my < 0 ? zoomMult.in : zoomMult.out));
 
           updateZ({
-            z: _.clamp(newZ, minZoom.getValue(), maxZoom.getValue()),
+            z: clamp(newZ, minZoom.get(), maxZoom.get()),
             down: active,
           });
         }
@@ -449,8 +452,8 @@ export function synchronisedZoomTouchBind({
         pinching,
         last,
         cancel,
-        memo = { xy: xy.getValue(), theta: theta.getValue() },
-      }: FullGestureState<StateKey<'drag'>>) => {
+        memo = { xy: xy.get(), theta: theta.get() },
+      }: FullGestureState<'drag'>) => {
         // disable native browser events
         event && event.preventDefault();
 
@@ -464,7 +467,7 @@ export function synchronisedZoomTouchBind({
     },
     config: {
       eventOptions: { passive: false, capture: false },
-      domTarget: domTarget,
+      target: domTarget,
     },
   };
 }
@@ -482,17 +485,16 @@ export function frozenTouchBind({
       onPinch: ({
         event,
         da: [d, a],
-        vdva: [vd, va],
         movement: [md, ma],
         delta: [dd, da],
         memo = {
-          xy: xy.getValue(),
-          z: z.getValue(),
-          t: theta.getValue(),
+          xy: xy.get(),
+          z: z.get(),
+          t: theta.get(),
           a: 0,
           o: [0, 0] as Vector2,
         },
-      }: FullGestureState<StateKey<'pinch'>>) => {
+      }: FullGestureState<'pinch'>) => {
         // disable native browser events
         event && event.preventDefault();
 
@@ -502,8 +504,8 @@ export function frozenTouchBind({
       onWheel: ({
         event,
         movement: [, my],
-        memo = { zoom: z.getValue(), t: theta.getValue() },
-      }: FullGestureState<StateKey<'wheel'>>) => {
+        memo = { zoom: z.get(), t: theta.get() },
+      }: FullGestureState<'wheel'>) => {
         // disable native browser events
         event && event.preventDefault();
 
@@ -513,8 +515,8 @@ export function frozenTouchBind({
       onDrag: ({
         event,
         direction: [dx, dy],
-        memo = { xy: xy.getValue(), theta: theta.getValue() },
-      }: FullGestureState<StateKey<'drag'>>) => {
+        memo = { xy: xy.get(), theta: theta.get() },
+      }: FullGestureState<'drag'>) => {
         // disable native browser events
         event && event.preventDefault();
 
@@ -523,7 +525,7 @@ export function frozenTouchBind({
     },
     config: {
       eventOptions: { passive: false, capture: false },
-      domTarget: domTarget,
+      target: domTarget,
     },
   };
 }

@@ -1,37 +1,39 @@
-# JavaScript Node CircleCI 2.0 configuration file
-#
-# Check https://circleci.com/docs/2.0/language-javascript/ for more details
-#
-version: 2
+version: 2.1
 jobs:
   build:
     docker:
-      # specify the version you desire here
-      - image: circleci/node:12.14.0
-
-      # Specify service dependencies here if necessary
-      # CircleCI maintains a library of pre-built images
-      # documented at https://circleci.com/docs/2.0/circleci-images/
-      # - image: circleci/mongo:3.4.4
-
+      # Keep in sync with .nvmrc
+      - image: cimg/node:26.15.1
     working_directory: ~/repo
-
     steps:
-      - checkout
-
-      # Download and cache dependencies
+      # HTTPS clone instead of the default SSH checkout: the CircleCI
+      # project's SSH key is not authorised on GitHub (publickey
+      # denied), and this is a public repo so HTTPS needs no auth.
+      - run:
+          name: Checkout (HTTPS)
+          command: |
+            git clone https://github.com/JMaio/mandelbrot-maps.git .
+            git checkout "$CIRCLE_SHA1" 
       - restore_cache:
           keys:
-            - v1-dependencies-{{ checksum "package.json" }}
-            # fallback to using the latest cache if no exact match is found
-            - v1-dependencies-
-
-      - run: yarn install
-
+            - v2-dependencies-{{ checksum "yarn.lock" }}
+            - v2-dependencies-
+      # Corepack resolves plain `yarn` to the packageManager pin.
+      # Node 26 no longer bundles Corepack.
+      - run:
+          name: Enable Corepack
+          command: npm install -g --force corepack && corepack enable
+      - run:
+          name: Install dependencies
+          command: yarn install --immutable
       - save_cache:
           paths:
-            - node_modules
-          key: v1-dependencies-{{ checksum "package.json" }}
-
-      # run tests!
-      - run: yarn test
+            - ~/.yarn/berry/cache
+          key: v2-dependencies-{{ checksum "yarn.lock" }}
+      - run:
+          name: Run tests
+          command: yarn test
+workflows:
+  build:
+    jobs:
+      - build

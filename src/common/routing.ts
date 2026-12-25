@@ -121,7 +121,7 @@ export const useHashNavigator = (): ((to: string) => void) =>
   useCallback((to) => window.history.replaceState(null, document.title, to), []);
 
 // https://github.com/molefrog/wouter#customizing-the-location-hook
-export const useHashLocation = (): ReactUseStateType<string> => {
+export const useHashLocation = (): [string, (to: string) => void] => {
   const [loc, setLoc] = useState(currentLocation());
 
   useEffect(() => {
@@ -135,7 +135,7 @@ export const useHashLocation = (): ReactUseStateType<string> => {
 
   // remember to wrap your function with `useCallback` hook
   // a tiny but important optimization
-  const navigate = useCallback((to) => (window.location.hash = to), []);
+  const navigate = useCallback((to: string) => (window.location.hash = to), []);
 
   return [loc, navigate];
 };

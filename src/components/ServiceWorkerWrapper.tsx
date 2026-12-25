@@ -1,39 +1,28 @@
-// https://felixgerschau.com/create-a-pwa-update-notification-with-create-react-app/
-
-import { Button, Snackbar } from '@material-ui/core';
-import Alert from '@material-ui/lab/Alert';
-import React, { FC, useEffect } from 'react';
-import * as serviceWorker from '../serviceWorkerRegistration';
-// service worker config has been removed from CRA / react-scripts 4.0
-// https://github.com/facebook/create-react-app/issues/9776#issuecomment-728945921
-// files sourced from https://github.com/cra-template/pwa/tree/master/packages/cra-template-pwa-typescript
+import { Button, Snackbar } from '@mui/material';
+import Alert from '@mui/material/Alert';
+import React, { FC } from 'react';
+import { useRegisterSW } from 'virtual:pwa-register/react';
 
 const ServiceWorkerWrapper: FC = () => {
-  const [showReload, setShowReload] = React.useState(false);
-  const [waitingWorker, setWaitingWorker] = React.useState<ServiceWorker | null>(null);
-
-  const onSWUpdate = (registration: ServiceWorkerRegistration) => {
-    console.log('Out of date version detected! Triggering snackbar.');
-    setShowReload(true);
-    setWaitingWorker(registration.waiting);
-  };
-
-  useEffect(() => {
-    console.log('Registering Service Worker for update detection...');
-    serviceWorker.register({ onUpdate: onSWUpdate });
-  }, []);
+  const {
+    needRefresh: [needRefresh, setNeedRefresh],
+    updateServiceWorker,
+  } = useRegisterSW({
+    onRegisteredSW(swUrl, registration) {
+      console.log('Service worker registered:', swUrl, registration);
+    },
+    onRegisterError(error) {
+      console.error('Service worker registration failed:', error);
+    },
+  });
 
   const reloadPage = () => {
-    // optional chaining was not working here...
-    // https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html
-    waitingWorker && waitingWorker.postMessage({ type: 'SKIP_WAITING' });
-    setShowReload(false);
-    // reload(b: Boolean) is deprecated
-    window.location.reload();
+    setNeedRefresh(false);
+    updateServiceWorker(true);
   };
 
   return (
-    <Snackbar open={showReload} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
+    <Snackbar open={needRefresh} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
       <Alert
         severity="info"
         action={

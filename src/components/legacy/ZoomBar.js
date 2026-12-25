@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Paper, Fab, Typography } from '@material-ui/core';
+import { Paper, Fab, Typography } from '@mui/material';
 import { ReactComponent as PlusIcon } from '../plus-icon.svg';
 import { ReactComponent as MinusIcon } from '../minus-icon.svg';
 import TransparentFab from './TransparentFab';

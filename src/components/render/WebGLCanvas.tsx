@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef } from 'react';
-import { animated } from 'react-spring';
+import { animated } from '@react-spring/web';
 import * as twgl from 'twgl.js';
 import { WebGLCanvasProps } from '../../common/render';
 import { fullscreenVertexArray, fullVertexShader } from '../../shaders/fullVertexShader';
@@ -19,16 +19,16 @@ const WebGLCanvas = React.forwardRef<HTMLCanvasElement, WebGLCanvasProps>(
     // ref
     // glRef
 
-    const canvasRef = refAny as React.MutableRefObject<HTMLCanvasElement>;
+    const canvasRef = refAny as { current: HTMLCanvasElement };
 
-    const gl = useRef<WebGLRenderingContext | null>();
-    const renderRequestRef = useRef<number>();
-    const bufferInfo = useRef<twgl.BufferInfo>();
-    const programInfo = useRef<twgl.ProgramInfo>();
+    const gl = useRef<WebGLRenderingContext | null>(null);
+    const renderRequestRef = useRef<number>(null);
+    const bufferInfo = useRef<twgl.BufferInfo>(null);
+    const programInfo = useRef<twgl.ProgramInfo>(null);
 
     // have a zoom callback
     // keeps minimaps at a fixed zoom level
-    const zoom = useCallback(() => (mini ? 0.95 : u.zoom.getValue()), [mini, u.zoom]);
+    const zoom = useCallback(() => (mini ? 0.95 : u.zoom.get()), [mini, u.zoom]);
 
     // const DPR = props.useDPR ? props.DPR : 1;
 
@@ -85,7 +85,7 @@ const WebGLCanvas = React.forwardRef<HTMLCanvasElement, WebGLCanvasProps>(
 
     // the main render function for WebGL
     const render = useCallback(
-      (time) => {
+      (time: number) => {
         const ctx = gl.current as WebGLRenderingContext;
         const prog = programInfo.current as twgl.ProgramInfo;
         const buff = bufferInfo.current as twgl.BufferInfo;
@@ -97,10 +97,10 @@ const WebGLCanvas = React.forwardRef<HTMLCanvasElement, WebGLCanvasProps>(
         const uniforms = {
           resolution: [canvasRef.current.width, canvasRef.current.height],
           u_zoom: zoom(),
-          u_c: u.c === undefined ? 0 : u.c.getValue(),
-          u_xy: u.xy.getValue(),
+          u_c: u.c === undefined ? 0 : u.c.get(),
+          u_xy: u.xy.get(),
           u_maxI: u.maxI,
-          u_theta: u.theta.getValue(),
+          u_theta: u.theta.get(),
           u_colour: u.colour,
         };
 

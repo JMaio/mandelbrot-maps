@@ -1,6 +1,6 @@
 import Double from 'double.js';
 import React, { useCallback, useEffect, useRef } from 'react';
-import { animated } from 'react-spring';
+import { animated } from '@react-spring/web';
 import * as twgl from 'twgl.js';
 import { vScale } from 'vec-la-fp';
 import { WebGLCanvasProps } from '../../common/render';
@@ -28,19 +28,19 @@ const WebGLCanvasDeep = React.forwardRef<HTMLCanvasElement, WebGLCanvasProps>(
     const maxI = u.maxI;
     const squareRadius = 3e5;
 
-    const canvasRef = refAny as React.MutableRefObject<HTMLCanvasElement>;
+    const canvasRef = refAny as { current: HTMLCanvasElement };
 
-    const gl = useRef<WebGLRenderingContext>();
-    const renderRequestRef = useRef<number>();
-    const bufferInfo = useRef<twgl.BufferInfo>();
-    const programInfo = useRef<twgl.ProgramInfo>();
+    const gl = useRef<WebGLRenderingContext>(null);
+    const renderRequestRef = useRef<number>(null);
+    const bufferInfo = useRef<twgl.BufferInfo>(null);
+    const programInfo = useRef<twgl.ProgramInfo>(null);
 
     // const u = props.u;
     // const setFps = props.fps;
 
     // have a zoom callback
     // keeps minimaps at a fixed zoom level
-    const zoom = useCallback(() => (mini ? 0.95 : u.zoom.getValue()), [mini, u.zoom]);
+    const zoom = useCallback(() => (mini ? 0.95 : u.zoom.get()), [mini, u.zoom]);
 
     // const DPR = props.useDPR ? props.DPR : 1;
 
@@ -215,7 +215,7 @@ const WebGLCanvasDeep = React.forwardRef<HTMLCanvasElement, WebGLCanvasProps>(
 
     // the main render function for WebGL
     const render = useCallback(
-      (time) => {
+      (time: number) => {
         const ctx = gl.current as WebGLRenderingContext;
         const prog = programInfo.current as twgl.ProgramInfo;
         const buff = bufferInfo.current as twgl.BufferInfo;
@@ -224,7 +224,7 @@ const WebGLCanvasDeep = React.forwardRef<HTMLCanvasElement, WebGLCanvasProps>(
         // scale the viewport to the canvas size
         ctx.viewport(0, 0, ctx.canvas.width, ctx.canvas.height);
 
-        const [x, y] = u.xy.getValue();
+        const [x, y] = u.xy.get();
         // const ratio = ctx.canvas.width / ctx.canvas.height;
 
         // console.log(ratio);
@@ -252,7 +252,7 @@ const WebGLCanvasDeep = React.forwardRef<HTMLCanvasElement, WebGLCanvasProps>(
           // looks like a way to get the screen size ratio?
           hx: new Double(hx),
           hy: new Double(hy),
-          phi: u.theta,
+          phi: u.theta.get(),
         };
 
         const origin = searchOrigin(aim);
@@ -278,10 +278,10 @@ const WebGLCanvasDeep = React.forwardRef<HTMLCanvasElement, WebGLCanvasProps>(
         const uniforms = {
           resolution: [ctx.canvas.width, ctx.canvas.height],
           u_zoom: zoom(),
-          u_c: u.c === undefined ? 0 : u.c.getValue(),
+          u_c: u.c === undefined ? 0 : u.c.get(),
           u_xy: [x, y],
           u_maxI: u.maxI,
-          u_theta: u.theta.getValue(),
+          u_theta: u.theta.get(),
           u_colour: u.colour,
 
           orbittex: orbittex,

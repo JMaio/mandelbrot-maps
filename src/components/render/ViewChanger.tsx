@@ -1,31 +1,21 @@
-import { Button, ButtonGroup, makeStyles } from '@material-ui/core';
-import KeyboardArrowDownIcon from '@material-ui/icons/KeyboardArrowDown';
-import KeyboardArrowLeftIcon from '@material-ui/icons/KeyboardArrowLeft';
-import KeyboardArrowRightIcon from '@material-ui/icons/KeyboardArrowRight';
-import KeyboardArrowUpIcon from '@material-ui/icons/KeyboardArrowUp';
+import { Button, ButtonGroup } from '@mui/material';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
+import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
+import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import React from 'react';
 import { ViewChangerProps } from '../../common/render';
-
-const useStyles = makeStyles((theme) => ({
-  // root: {
-  //   transform: 'translateX(-50%) translateY(-50%)',
-  // },
-  changeViewButton: {
-    padding: 4,
-  },
-}));
 
 export default function ViewChanger({
   vertical,
   changeFunc,
   displayOnly = false,
-}: ViewChangerProps): JSX.Element {
+}: ViewChangerProps): React.JSX.Element {
   // const { vertical, changeFunc, debug, percentFlex } = props;
-  const classes = useStyles();
 
   const mButton = (
     <Button
-      className={classes.changeViewButton}
+      sx={{ padding: '4px' }}
       onClick={() => {
         // console.log('julia (up / right)');
         // always show mandelbrot
@@ -40,7 +30,7 @@ export default function ViewChanger({
   );
   const jButton = (
     <Button
-      className={classes.changeViewButton}
+      sx={{ padding: '4px' }}
       onClick={() => {
         // console.log('mandelbrot (down / left)');
         // [true, true] => [false, true]

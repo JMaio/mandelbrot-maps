@@ -1,4 +1,4 @@
-import { FormControlLabelProps, SvgIcon } from '@material-ui/core';
+import { FormControlLabelProps, SvgIcon } from '@mui/material';
 import React from 'react';
 import { RgbColor } from 'react-colorful';
 import { defaultShadingColour } from './values';

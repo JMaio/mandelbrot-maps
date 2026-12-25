@@ -1,5 +1,5 @@
 import { RgbColor } from 'react-colorful';
-import { SpringConfig } from 'react-spring';
+import { SpringConfig } from '@react-spring/web';
 import {
   precisionFormatterInterface,
   precisionSpecifier,

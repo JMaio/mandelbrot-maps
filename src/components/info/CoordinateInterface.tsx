@@ -1,4 +1,4 @@
-import { Grow } from '@material-ui/core';
+import { Grow } from '@mui/material';
 import React from 'react';
 import { CoordinateInterfaceProps } from '../../common/info';
 import ChangeCoordinatesCard from './ChangeCoordinatesCard';
@@ -9,7 +9,7 @@ export const CoordinateInterface = ({
   precision,
   precisionFormatter,
   show,
-}: CoordinateInterfaceProps): JSX.Element => {
+}: CoordinateInterfaceProps): React.JSX.Element => {
   const {
     // props.mandelbrot.xyCtrl[0].xy,
     xyCtrl: [{ xy }],
