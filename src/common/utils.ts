@@ -22,7 +22,7 @@ import {
 } from './types';
 import { defaultPrecision, springsConfigs } from './values';
 import { pinchTransform } from './pinch';
-import { flingOffset } from './fling';
+import { flingOffset, projectRate } from './fling';
 
 // https://usehooks.com/useWindowSize/
 export function useWindowSize(): { w: number; h: number } {
@@ -180,6 +180,9 @@ export function genericTouchBind({
         // Cumulative pinch scale across ALL gestures (never resets),
         // so it must be normalised by the value at this gesture start.
         offset: [scale],
+        velocity: [vDist, vAngle],
+        direction: [dirDist, dirAngle],
+        last,
         // True on first event of this gesture.
         first,
         // Midpoint between pointers, client px.
@@ -230,21 +233,31 @@ export function genericTouchBind({
           dTheta,
           z1: newZclamp,
         });
-        const relMove = subV(out.xy, memo.xy);
-
-        // Apply xy = start xy + R(theta)*relMove (spring-animated).
+        // Residual velocity by projection: on release, project
+        // log-zoom and rotation forward ~250ms, capped, then let
+        // springs animate to projected targets anchored at midpoint.
+        let projZ = newZclamp;
+        let projTheta = dTheta;
+        if (last) {
+          projZ = clamp(newZclamp * Math.exp(projectRate(((vDist * dirDist) / Math.max(d, 1)) * 30)), minZoom.get(), maxZoom.get());
+          projTheta = dTheta + projectRate(degToRad(vAngle * dirAngle) * 4, 0.25, 1);
+        }
+        const target = last
+          ? pinchTransform({
+              xy0: memo.xy, z0: memo.z, t0: memo.t,
+              mid0: memo.o, mid1: origin, centre,
+              height: rect?.height || 100,
+              scaleRatio: scale / memo.s,
+              dTheta: projTheta, z1: projZ,
+            })
+          : out;
         setControlXY({
-          xy: addV(memo.xy, relMove),
+          xy: target.xy,
           config: down ? conf.user.xyCtrl : conf.default.xyCtrl,
           immediate: false,
         });
-        // Apply new zoom (spring-animated, relative precision).
-        updateZ({ z: newZclamp, down: down });
-        // Apply rotation = start theta + gesture angle change.
-        updateT({
-          t: memo.t + dTheta,
-          down: down,
-        });
+        updateZ({ z: projZ, down: down });
+        updateT({ t: memo.t + projTheta, down: down });
 
         // Persist memo for next event in this gesture.
         return memo;

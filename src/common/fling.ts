@@ -45,3 +45,15 @@ export function flingOffset(
 
   return [vx * k, vy * k];
 }
+
+/**
+ * Project a scalar rate forward with friction decay.
+ * @param rate units per second at release
+ * @param seconds projection horizon
+ * @param cap maximum absolute rate
+ * @returns projected change in units
+ */
+export function projectRate(rate: number, seconds = 0.25, cap = 2): number {
+  const capped = Math.max(-cap, Math.min(cap, rate));
+  return capped * seconds;
+}
