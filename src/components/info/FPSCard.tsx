@@ -1,9 +1,9 @@
-import { Card, Grow } from '@material-ui/core';
+import { Card, Grow } from '@mui/material';
 import React from 'react';
-import { animated } from 'react-spring';
+import { animated } from '@react-spring/web';
 import { FPSCardProps } from '../../common/info';
 
-const FPSCard = (props: FPSCardProps): JSX.Element => (
+const FPSCard = (props: FPSCardProps): React.JSX.Element => (
   <Grow in={props.show}>
     <Card
       style={{

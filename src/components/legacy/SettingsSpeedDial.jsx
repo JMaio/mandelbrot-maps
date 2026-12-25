@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { makeStyles } from '@material-ui/core/styles';
-import SpeedDial from '@material-ui/lab/SpeedDial';
-import SettingsIcon from '@material-ui/icons/Settings';
-import SpeedDialAction from '@material-ui/lab/SpeedDialAction';
-import BlurLinearIcon from '@material-ui/icons/BlurLinear';
-import TimelineIcon from '@material-ui/icons/Timeline';
-import InfoIcon from '@material-ui/icons/Info';
-import SwapHorizIcon from '@material-ui/icons/SwapHoriz';
+import makeStyles from '@mui/styles/makeStyles';
+import SpeedDial from '@mui/material/SpeedDial';
+import SettingsIcon from '@mui/icons-material/Settings';
+import SpeedDialAction from '@mui/material/SpeedDialAction';
+import BlurLinearIcon from '@mui/icons-material/BlurLinear';
+import TimelineIcon from '@mui/icons-material/Timeline';
+import InfoIcon from '@mui/icons-material/Info';
+import SwapHorizIcon from '@mui/icons-material/SwapHoriz';
 
 const useStyles = makeStyles((theme) => ({
   root: {

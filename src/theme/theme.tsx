@@ -1,33 +1,30 @@
-import { colors, createMuiTheme, responsiveFontSizes } from '@material-ui/core';
+import { colors, createTheme, responsiveFontSizes } from '@mui/material';
 
-let theme = createMuiTheme({
-  props: {
-    // Name of the component ⚛️
+let theme = createTheme({
+  components: {
     MuiSwitch: {
-      // The default props to change
-      color: 'primary', // x, on the whole application 💣!
+      defaultProps: {
+        color: 'primary',
+      },
     },
     MuiButton: {
-      variant: 'outlined',
-      // style: {
-      //   borderRadius: 24,
-      // },
+      defaultProps: {
+        variant: 'outlined',
+      },
     },
     MuiDialog: {
-      // maxWidth: 'sm',
-      // fullWidth: true,
-      style: {
-        // fill more of the screen with this dialog
-        margin: 0,
-      },
-      PaperProps: {
-        style: {
+      styleOverrides: {
+        root: {
+          // fill more of the screen with this dialog
+          margin: 0,
+        },
+        paper: {
           // fill more of the screen with this dialog
           margin: 12,
           // don't expand past 1000px
           maxHeight: 1000,
           // don't go outside window bounds
-          height: 'calc(100% - 24px)', // = 16px top + bottom margin
+          height: 'calc(100% - 24px)',
           // sm is 600px, go slightly beyond that
           maxWidth: 680,
           // always try to maximize width (`fullWidth={true}`)

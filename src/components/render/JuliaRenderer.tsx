@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { useGesture } from 'react-use-gesture';
+import { useGesture } from '@use-gesture/react';
 import { JuliaRendererProps } from '../../common/render';
 import { MandelbrotMapsWebGLUniforms } from '../../common/types';
 import {
@@ -17,7 +17,7 @@ import WebGLCanvas from './WebGLCanvas';
 export default function JuliaRenderer({
   precision,
   ...props
-}: JuliaRendererProps): JSX.Element {
+}: JuliaRendererProps): React.JSX.Element {
   // variables to hold canvas and webgl information
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const miniCanvasRef = useRef<HTMLCanvasElement>(null);

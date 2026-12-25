@@ -6,7 +6,7 @@ interface ToggleableFadeProps {
   duration?: number;
 }
 
-const ToggleableFade = (props: ToggleableFadeProps): JSX.Element => {
+const ToggleableFade = (props: ToggleableFadeProps): React.JSX.Element => {
   // set 100ms as default animation time
   const t = props.duration || 200;
   return (

@@ -1,11 +1,11 @@
-import { Card } from '@material-ui/core';
+import { Card } from '@mui/material';
 import React from 'react';
 import { TansTheoremProgressCardProps } from '../../common/tans';
 import SimilarityAnimationStepper from './SimilarityAnimationStepper';
 import SimilarityAnimationButtons from './SimilarityAnimationButtons';
 import { warpToPoint } from '../../common/utils';
 
-const TansTheoremProgressCard = (props: TansTheoremProgressCardProps): JSX.Element => {
+const TansTheoremProgressCard = (props: TansTheoremProgressCardProps): React.JSX.Element => {
   return (
     <Card
       style={{

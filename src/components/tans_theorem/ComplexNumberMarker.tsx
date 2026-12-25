@@ -1,7 +1,7 @@
 import React from 'react';
-import { Tooltip } from '@material-ui/core';
-import RoomIcon from '@material-ui/icons/Room';
-import IconButton from '@material-ui/core/IconButton';
+import { Tooltip } from '@mui/material';
+import RoomIcon from '@mui/icons-material/Room';
+import IconButton from '@mui/material/IconButton';
 import { ComplexNumberMarkerProps } from '../../common/tans';
 import { XYType } from '../../common/types';
 
@@ -30,14 +30,14 @@ const complexToWindow = (
   ];
 };
 
-const ComplexNumberMarker = (props: ComplexNumberMarkerProps): JSX.Element => {
+const ComplexNumberMarker = (props: ComplexNumberMarkerProps): React.JSX.Element => {
   const [{ z }] = props.viewerControl.zoomCtrl;
   const [{ theta }] = props.viewerControl.rotCtrl;
 
   const coord = complexToWindow(
-    props.viewerControl.xyCtrl[0].xy.getValue(),
-    -theta.getValue(),
-    z.getValue(),
+    props.viewerControl.xyCtrl[0].xy.get(),
+    -theta.get(),
+    z.get(),
     props.aspectRatio,
     props.m.point,
   );
@@ -62,7 +62,7 @@ const ComplexNumberMarker = (props: ComplexNumberMarkerProps): JSX.Element => {
           onClick={() => {
             props.onClick();
           }}
-        >
+          size="large">
           <RoomIcon style={{ width: BUTTON_SIZE, height: BUTTON_SIZE }} />
         </IconButton>
       </Tooltip>

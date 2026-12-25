@@ -1,9 +1,9 @@
-import { Typography, Box, Dialog } from '@material-ui/core';
+import { Typography, Box, Dialog } from '@mui/material';
 import React from 'react';
 import { SelectMenuProps } from '../../common/tans';
 import { DialogContent, DialogTitle } from '../custom/DialogComponents';
 
-const IntroDialog = (props: SelectMenuProps): JSX.Element => {
+const IntroDialog = (props: SelectMenuProps): React.JSX.Element => {
   const [open, setOpen] = React.useState(true);
 
   if (props.show) {
@@ -32,7 +32,7 @@ const IntroDialog = (props: SelectMenuProps): JSX.Element => {
           >
             Tan&apos;s theorem states that, at particular points, the Mandelbrot set and
             the corresponding Julia set are almost{' '}
-            <Box fontWeight="fontWeightBold" m={0} display="inline">
+            <Box component="span" sx={{ fontWeight: 700, margin: 0, display: 'inline' }}>
               indistinguishable
             </Box>
             .

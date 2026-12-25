@@ -1,4 +1,5 @@
-import { Button, Card, Grid, TextField } from '@material-ui/core';
+import Grid from '../custom/Grid';
+import { Button, Card, TextField } from '@mui/material';
 import React, { useState } from 'react';
 import { ChangeCoordinatesCardProps } from '../../common/info';
 import { warpToPoint } from '../../common/utils';
@@ -7,7 +8,7 @@ import { defaultMandelbrotStart } from '../../common/values';
 const ChangeCoordinatesCard = ({
   precision,
   ...props
-}: ChangeCoordinatesCardProps): JSX.Element => {
+}: ChangeCoordinatesCardProps): React.JSX.Element => {
   const [xy, setXY] = useState(defaultMandelbrotStart.xy);
   const [x, y] = xy;
   const [zoom, setZoom] = useState(defaultMandelbrotStart.z);
@@ -33,7 +34,7 @@ const ChangeCoordinatesCard = ({
           onChange={(e) => setXY(([x, y]) => [Number(e.target.value), y])}
           type="number"
           defaultValue={x}
-          inputProps={{ step: 0.01 }}
+          slotProps={{ htmlInput: { step: 0.01 } }}
           label="x"
         />
         <TextField
@@ -42,17 +43,17 @@ const ChangeCoordinatesCard = ({
           onChange={(e) => setXY(([x, y]) => [x, Number(e.target.value)])}
           type="number"
           defaultValue={y}
-          inputProps={{ step: 0.01 }}
+          slotProps={{ htmlInput: { step: 0.01 } }}
           label="y"
         />
-        <Grid container direction="row" justify="space-around">
+        <Grid container direction="row" justifyContent="space-around">
           <TextField
             size="small"
             style={{ width: '5ch' }}
             onChange={(e) => setZoom(Number(e.target.value))}
             type="number"
             defaultValue={zoom}
-            inputProps={{ min: 0 }}
+            slotProps={{ htmlInput: { min: 0 } }}
             label="zoom"
           />
           <TextField
@@ -61,7 +62,7 @@ const ChangeCoordinatesCard = ({
             onChange={(e) => setTheta(Number(e.target.value))}
             type="number"
             defaultValue={theta}
-            inputProps={{ step: 0.1 }}
+            slotProps={{ htmlInput: { step: 0.1 } }}
             label="theta"
           />
         </Grid>

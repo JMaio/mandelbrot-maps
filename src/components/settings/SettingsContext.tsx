@@ -18,7 +18,7 @@ export const SettingsContext = createContext<SettingsContextType>({
 
 // export const useSettings = (): SettingsContextType => useContext(SettingsContext);
 
-export const SettingsProvider = ({ children }: { children: ReactNode }): JSX.Element => {
+export const SettingsProvider = ({ children }: { children: ReactNode }): React.JSX.Element => {
   // https://reactjs.org/docs/context.html#updating-context-from-a-nested-component
   // no grouping: all settings are accessible
   const [settings, setSettings] = useState<settingsDefinitionsType>(defaultSettings);

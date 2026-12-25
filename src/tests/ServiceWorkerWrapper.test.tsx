@@ -1,6 +1,5 @@
-import React from 'react';
-import ReactDOM from 'react-dom';
-import { act } from 'react-dom/test-utils';
+import React, { act } from 'react';
+import { createRoot, Root } from 'react-dom/client';
 import { vi } from 'vitest';
 import ServiceWorkerWrapper from '../components/ServiceWorkerWrapper';
 
@@ -18,12 +17,12 @@ vi.mock('virtual:pwa-register/react', () => ({
   }),
 }));
 
+let root: Root;
 function renderWrapper(): HTMLDivElement {
   const div = document.createElement('div');
   document.body.appendChild(div);
-  act(() => {
-    ReactDOM.render(<ServiceWorkerWrapper />, div);
-  });
+  root = createRoot(div);
+  act(() => root.render(<ServiceWorkerWrapper />));
   return div;
 }
 
@@ -31,7 +30,7 @@ it('PWA: no update prompt when no new version is waiting', () => {
   pwaState.needRefresh = false;
   const div = renderWrapper();
   expect(div.textContent).not.toContain('A new version is available!');
-  ReactDOM.unmountComponentAtNode(div);
+  act(() => root.unmount());
 });
 
 it('PWA: update prompt shows and Update triggers the service worker update', () => {
@@ -48,5 +47,5 @@ it('PWA: update prompt shows and Update triggers the service worker update', () 
     button?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
   });
   expect(pwaState.updateServiceWorker).toHaveBeenCalledWith(true);
-  ReactDOM.unmountComponentAtNode(div);
+  act(() => root.unmount());
 });

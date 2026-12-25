@@ -1,4 +1,4 @@
-import { Grid } from '@material-ui/core';
+import Grid from './components/custom/Grid';
 import React, {
   RefObject,
   useCallback,
@@ -7,7 +7,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { useSpring } from 'react-spring';
+import { useSpring } from '@react-spring/web';
 import './App.css';
 import {
   currentLocation,
@@ -71,7 +71,7 @@ const normaliseZoom = (z: number, point: PreperiodicPoint) => {
 };
 
 function useInterval(callback: () => void, delay: number | null) {
-  const savedCallback = useRef<() => void | null>();
+  const savedCallback = useRef<(() => void) | null>(null);
 
   // Remember the latest callback.
   useEffect(() => {
@@ -82,7 +82,7 @@ function useInterval(callback: () => void, delay: number | null) {
   useEffect(() => {
     function tick() {
       if (typeof savedCallback?.current !== 'undefined') {
-        savedCallback?.current();
+        savedCallback.current?.();
       }
     }
 
@@ -93,7 +93,7 @@ function useInterval(callback: () => void, delay: number | null) {
   }, [delay]);
 }
 
-function App({ settings }: { settings: settingsDefinitionsType }): JSX.Element {
+function App({ settings }: { settings: settingsDefinitionsType }): React.JSX.Element {
   const size = useWindowSize();
   const vertical = size.w < size.h;
 
@@ -281,7 +281,7 @@ function App({ settings }: { settings: settingsDefinitionsType }): JSX.Element {
   const [focusedPointJulia, setFocusedPointJulia] = useState(juliaPoints[0]);
 
   const [aspectRatio, setAspectRatio] = useState(1);
-  const rendererRef: RefObject<HTMLDivElement> = useRef<HTMLDivElement>(null);
+  const rendererRef: RefObject<HTMLDivElement | null> = useRef<HTMLDivElement>(null);
 
   const align = (z: number) => {
     setMagnification(z);
@@ -372,7 +372,7 @@ function App({ settings }: { settings: settingsDefinitionsType }): JSX.Element {
           container
           direction={vertical ? 'column-reverse' : 'row'}
           alignItems={vertical ? 'flex-end' : 'flex-start'}
-          justify="center"
+          justifyContent="center"
           className="fullSize"
           style={{
             position: 'absolute',
@@ -443,7 +443,7 @@ function App({ settings }: { settings: settingsDefinitionsType }): JSX.Element {
               animationState === AnimationStatus.SELECT_MANDELBROT_POINT ? (
                 <NearestMisiurewiczCard
                   onClick={() =>
-                    handleNearest(mandelbrotControls.xyCtrl[0].xy.getValue())
+                    handleNearest(mandelbrotControls.xyCtrl[0].xy.get())
                   }
                 />
               ) : null}

@@ -41,13 +41,13 @@ export const generateMarkers = (
   aspectRatio: number,
   onClick: (x: PreperiodicPoint) => void,
   points: PreperiodicPoint[],
-): JSX.Element[] => {
+): React.JSX.Element[] => {
   const mapMarkers = [];
 
-  const boxCentre = viewerControls.xyCtrl[0].xy.getValue();
-  const boxWidth = 1 / (aspectRatio * viewerControls.zoomCtrl[0].z.getValue());
-  const boxHeight = 1 / viewerControls.zoomCtrl[0].z.getValue();
-  const boxAngle = viewerControls.rotCtrl[0].theta.getValue();
+  const boxCentre = viewerControls.xyCtrl[0].xy.get();
+  const boxWidth = 1 / (aspectRatio * viewerControls.zoomCtrl[0].z.get());
+  const boxHeight = 1 / viewerControls.zoomCtrl[0].z.get();
+  const boxAngle = viewerControls.rotCtrl[0].theta.get();
   if (withinBoundingBox(focusedPoint.point, boxCentre, boxWidth, boxHeight, boxAngle)) {
     mapMarkers.push(
       <ComplexNumberMarker
@@ -82,7 +82,7 @@ export const generateMarkers = (
   return mapMarkers;
 };
 
-const MapMarkerManager = (props: MarkerManagerProps): JSX.Element => {
+const MapMarkerManager = (props: MarkerManagerProps): React.JSX.Element => {
   const [markers, setMarkers] = useState([<div key={0} />]);
 
   useEffect(() => {
