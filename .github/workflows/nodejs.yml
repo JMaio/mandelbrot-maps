@@ -15,6 +15,11 @@ jobs:
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v4
+        with:
+          # Full history + tags so `git describe --tags` can
+          # compute the version string baked into the build
+          fetch-depth: 0
+          fetch-tags: true
 
       - name: Use Node.js ✏️
         uses: actions/setup-node@v4

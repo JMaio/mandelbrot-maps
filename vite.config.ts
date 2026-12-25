@@ -4,12 +4,22 @@ import { defineConfig } from 'vitest/config';
 import { VitePWA } from 'vite-plugin-pwa';
 import svgr from 'vite-plugin-svgr';
 
+// Version shown in the info dialog, e.g. v1.3.1-11-gf8192f9.
+// Fallbacks for CI/Vercel checkouts without tags or history:
+// short SHA from git, then the commit SHA Vercel injects.
 const gitSha = (() => {
-  try {
-    return execSync('git describe --tags').toString().trim();
-  } catch {
-    return 'unknown';
+  for (const cmd of ['git describe --tags', 'git rev-parse --short HEAD']) {
+    try {
+      const out = execSync(cmd, { stdio: ['ignore', 'pipe', 'ignore'] })
+        .toString()
+        .trim();
+      if (out) return out;
+    } catch {
+      // try next fallback
+    }
   }
+  const vercelSha = process.env.VERCEL_GIT_COMMIT_SHA;
+  return vercelSha ? vercelSha.slice(0, 7) : 'unknown';
 })();
 
 export default defineConfig({
