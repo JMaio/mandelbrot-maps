@@ -1,6 +1,6 @@
 import react from '@vitejs/plugin-react';
 import { execSync } from 'child_process';
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 import { VitePWA } from 'vite-plugin-pwa';
 import svgr from 'vite-plugin-svgr';
 
@@ -15,6 +15,11 @@ const gitSha = (() => {
 export default defineConfig({
   // Relative base: works on GitHub Pages (/mandelbrot-maps/) and Vercel (/)
   base: './',
+  test: {
+    globals: true,
+    environment: 'jsdom',
+    setupFiles: ['./src/setupTests.js'],
+  },
   define: {
     __GIT_SHA__: JSON.stringify(gitSha),
     __BUILD_DATE__: JSON.stringify(new Date().toISOString()),
