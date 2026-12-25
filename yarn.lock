@@ -1128,30 +1128,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/runtime@npm:7.0.0":
-  version: 7.0.0
-  resolution: "@babel/runtime@npm:7.0.0"
-  dependencies:
-    regenerator-runtime: "npm:^0.12.0"
-  checksum: 10/7dbeb4bfa5762b80b4137f21009d2b754dd1adba0390d909d53397c510c1e708677302774d69386f936a26fb898f055c32a0c668e2d908d78d36f76d0c3d04dd
-  languageName: node
-  linkType: hard
-
 "@babel/runtime@npm:^7.11.2, @babel/runtime@npm:^7.3.1, @babel/runtime@npm:^7.4.4, @babel/runtime@npm:^7.5.5, @babel/runtime@npm:^7.8.3, @babel/runtime@npm:^7.8.7":
   version: 7.12.5
   resolution: "@babel/runtime@npm:7.12.5"
   dependencies:
     regenerator-runtime: "npm:^0.13.4"
   checksum: 10/72bc865a539d40eabb84b5e2f894c2341301e62bc50e359b53b4027c2bc9e0840cdb0e1fff46488e44df5a531aa0e85901aa9a014897dae99dd383388d677220
-  languageName: node
-  linkType: hard
-
-"@babel/runtime@npm:^7.2.0":
-  version: 7.12.13
-  resolution: "@babel/runtime@npm:7.12.13"
-  dependencies:
-    regenerator-runtime: "npm:^0.13.4"
-  checksum: 10/a99834fea8b1b69e95d56a1dc01e93b5d21066c325581d8c926f5c4043aebe5de83feffe8172e2966ad38d006af15b171ecc7da453814b6cf70190a8634aba2b
   languageName: node
   linkType: hard
 
@@ -1564,15 +1546,6 @@ __metadata:
     "@types/react":
       optional: true
   checksum: 10/e1f7eb411e6b4ae44bf1f16af483acda98ca00c65f84bfe645015fa19660c1ea05ec2932f05e94f17ca2caca1bddd54b26a81637ff5bf3c4b927b337f86dd866
-  languageName: node
-  linkType: hard
-
-"@material-ui/types@npm:^4.0.0":
-  version: 4.1.1
-  resolution: "@material-ui/types@npm:4.1.1"
-  dependencies:
-    "@types/react": "npm:*"
-  checksum: 10/0a3a84e9013d7a75b28b3ac3a13a024165bc27452baa3d92cad153e6c500db21a9e214cd9f370d32f783ef2e43831dcfc4379a35ca21270b2d75e1c03ebb2f75
   languageName: node
   linkType: hard
 
@@ -2317,35 +2290,6 @@ __metadata:
   peerDependencies:
     "@types/react": ^18.0.0
   checksum: 10/317569219366d487a3103ba1e5e47154e95a002915fdcf73a44162c48fe49c3a57fcf7f57fc6979e70d447112681e6b13c6c3c1df289db8b544df4aab2d318f3
-  languageName: node
-  linkType: hard
-
-"@types/react-swipeable-views-core@npm:^0":
-  version: 0.13.0
-  resolution: "@types/react-swipeable-views-core@npm:0.13.0"
-  dependencies:
-    "@types/react-swipeable-views": "npm:*"
-  checksum: 10/fba79cc12fde5a5212c154a39bb11db13a26df8b942254044d960196266e69ab7607d1f7b2ffc7060d5d5500ed0967971db0295184b8df813308fcd501e540cd
-  languageName: node
-  linkType: hard
-
-"@types/react-swipeable-views-utils@npm:^0":
-  version: 0.13.2
-  resolution: "@types/react-swipeable-views-utils@npm:0.13.2"
-  dependencies:
-    "@material-ui/types": "npm:^4.0.0"
-    "@types/react": "npm:*"
-    "@types/react-swipeable-views": "npm:*"
-  checksum: 10/1f3b7b5ee8b917244f044826d17ae8524444d04f1870e3bb2b5398072a83bfc905ed59f5eb4fb6d584889573133febb0801172718ed856ee12fb27b89bff1d66
-  languageName: node
-  linkType: hard
-
-"@types/react-swipeable-views@npm:*, @types/react-swipeable-views@npm:^0":
-  version: 0.13.0
-  resolution: "@types/react-swipeable-views@npm:0.13.0"
-  dependencies:
-    "@types/react": "npm:*"
-  checksum: 10/05439f7b53c5d3cab786e82157ec5a208b22fce97a125d50076c98c1c2574f562e513a93e0de988c14ea580c06574e810cb8b0062e82cf18647781ba5383577a
   languageName: node
   linkType: hard
 
@@ -6627,13 +6571,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"keycode@npm:^2.1.7":
-  version: 2.2.0
-  resolution: "keycode@npm:2.2.0"
-  checksum: 10/fd2c723141d335c605d800c49322fd339589af32a803dd171a25e5ff74b9e7c8532d4ea819d9250f0407ed10a1bdbeb2458b2d58606339ad96ab718414417b5c
-  languageName: node
-  linkType: hard
-
 "kind-of@npm:^6.0.3":
   version: 6.0.3
   resolution: "kind-of@npm:6.0.3"
@@ -6949,7 +6886,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"loose-envify@npm:^1.0.0, loose-envify@npm:^1.1.0, loose-envify@npm:^1.4.0":
+"loose-envify@npm:^1.1.0, loose-envify@npm:^1.4.0":
   version: 1.4.0
   resolution: "loose-envify@npm:1.4.0"
   dependencies:
@@ -7055,9 +6992,6 @@ __metadata:
     "@types/node": "npm:^26"
     "@types/react": "npm:^18"
     "@types/react-dom": "npm:^18"
-    "@types/react-swipeable-views": "npm:^0"
-    "@types/react-swipeable-views-core": "npm:^0"
-    "@types/react-swipeable-views-utils": "npm:^0"
     "@typescript-eslint/eslint-plugin": "npm:4.9.0"
     "@typescript-eslint/parser": "npm:4.9.0"
     "@use-gesture/react": "npm:^10.3.1"
@@ -7081,9 +7015,6 @@ __metadata:
     react-colorful: "npm:^5.9.0"
     react-dom: "npm:^18"
     react-refresh: "npm:^0.9.0"
-    react-swipeable-views: "npm:^0.13.9"
-    react-swipeable-views-core: "npm:^0.14.0-alpha.0"
-    react-swipeable-views-utils: "npm:^0.14.0-alpha.0"
     serve: "npm:^11.3.2"
     standard-version: "npm:^9.0.0"
     twgl.js: "npm:^4.17.0"
@@ -8179,7 +8110,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prop-types@npm:^15.5.4, prop-types@npm:^15.6.0, prop-types@npm:^15.6.2, prop-types@npm:^15.7.2":
+"prop-types@npm:^15.6.2, prop-types@npm:^15.7.2":
   version: 15.7.2
   resolution: "prop-types@npm:15.7.2"
   dependencies:
@@ -8306,19 +8237,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-event-listener@npm:^0.6.0":
-  version: 0.6.6
-  resolution: "react-event-listener@npm:0.6.6"
-  dependencies:
-    "@babel/runtime": "npm:^7.2.0"
-    prop-types: "npm:^15.6.0"
-    warning: "npm:^4.0.1"
-  peerDependencies:
-    react: ^16.3.0
-  checksum: 10/8161986ef98aa59c7fbfc6cd56913f26578cee7c2073be01e36cd87e2c321efa4f6f518764bb810764f380dc08f81f73faa8d8dffbe86767c0f7dd28c303bb05
-  languageName: node
-  linkType: hard
-
 "react-is@npm:^16.7.0, react-is@npm:^16.8.1":
   version: 16.13.1
   resolution: "react-is@npm:16.13.1"
@@ -8337,69 +8255,6 @@ __metadata:
   version: 0.9.0
   resolution: "react-refresh@npm:0.9.0"
   checksum: 10/618612e6e7165e0551ac7a78dd86d5bf12eaf04f5b95aba667476460f206609c6031925706d1d8663da68642cec6d63e229fb77588b86a4102e13d4226569e62
-  languageName: node
-  linkType: hard
-
-"react-swipeable-views-core@npm:^0.13.7":
-  version: 0.13.7
-  resolution: "react-swipeable-views-core@npm:0.13.7"
-  dependencies:
-    "@babel/runtime": "npm:7.0.0"
-    warning: "npm:^4.0.1"
-  checksum: 10/0565493c9000d7ed92b70754c17ade9b960c7374cccb70811f3cc6894e1e224de519afca6a19fb19357b3a4191d493855a50f6359952b7e08327d477fbf07617
-  languageName: node
-  linkType: hard
-
-"react-swipeable-views-core@npm:^0.14.0-alpha.0":
-  version: 0.14.0-alpha.0
-  resolution: "react-swipeable-views-core@npm:0.14.0-alpha.0"
-  dependencies:
-    "@babel/runtime": "npm:7.0.0"
-    warning: "npm:^4.0.1"
-  checksum: 10/cd4e20f4e8014bc5aaa41c2aa63a33ab34dd8763c6b89a229fed97a599cc9f2a65a040b0a9047203f6cc583ed252090f698494d7f4c22193037ffd0b2d18dff0
-  languageName: node
-  linkType: hard
-
-"react-swipeable-views-utils@npm:^0.13.9":
-  version: 0.13.9
-  resolution: "react-swipeable-views-utils@npm:0.13.9"
-  dependencies:
-    "@babel/runtime": "npm:7.0.0"
-    keycode: "npm:^2.1.7"
-    prop-types: "npm:^15.6.0"
-    react-event-listener: "npm:^0.6.0"
-    react-swipeable-views-core: "npm:^0.13.7"
-    shallow-equal: "npm:^1.2.1"
-  checksum: 10/4a722e74d9f054ac20d4bb8249d87f95b5f6ad3fca7eb2142aa53f790aa061a266fc8bcd01fb0ff7f9f23273b40033ddf8e760b3de34cc34cf779dcc001eb6b9
-  languageName: node
-  linkType: hard
-
-"react-swipeable-views-utils@npm:^0.14.0-alpha.0":
-  version: 0.14.0-alpha.0
-  resolution: "react-swipeable-views-utils@npm:0.14.0-alpha.0"
-  dependencies:
-    "@babel/runtime": "npm:7.0.0"
-    keycode: "npm:^2.1.7"
-    prop-types: "npm:^15.6.0"
-    react-event-listener: "npm:^0.6.0"
-    react-swipeable-views-core: "npm:^0.14.0-alpha.0"
-    shallow-equal: "npm:^1.2.1"
-  checksum: 10/334095be800cd69a5d6e06c227224a3fe566709ad744ad99ee1b5e028c1a6d1c792596aa8f2eb3d4349f52606b72b263c7f2ee0c4369406091077737475b4a6b
-  languageName: node
-  linkType: hard
-
-"react-swipeable-views@npm:^0.13.9":
-  version: 0.13.9
-  resolution: "react-swipeable-views@npm:0.13.9"
-  dependencies:
-    "@babel/runtime": "npm:7.0.0"
-    prop-types: "npm:^15.5.4"
-    react-swipeable-views-core: "npm:^0.13.7"
-    react-swipeable-views-utils: "npm:^0.13.9"
-    warning: "npm:^4.0.1"
-  peerDependencies:
-    react: ^15.3.0 || ^16.0.0
-  checksum: 10/545fb3b6410e2f03ce84cb10ddd47a276946136c87677ebfd254d60b74515df0413a543331476b5e214f464b71706a3abbcac60c52025e3a528e87d38913a17b
   languageName: node
   linkType: hard
 
@@ -8598,13 +8453,6 @@ __metadata:
   version: 1.5.0
   resolution: "regenerate@npm:1.5.0"
   checksum: 10/f868568154ded35f005d64da3305e145ad479daa8eb3fad581c08ff0c367fd2b53413938cfdb42e86e89e9f8266dfbc867a8578a4fe15aa140a2f1a0d74eea51
-  languageName: node
-  linkType: hard
-
-"regenerator-runtime@npm:^0.12.0":
-  version: 0.12.1
-  resolution: "regenerator-runtime@npm:0.12.1"
-  checksum: 10/ebfa47e523745d5930bd507a2a4fb130faafb37e3ee2ae401b5e7d86049c9097d48bc6cd047a8eeb2d3f54b0f7013b50a491215114a9328662c4507aa3050240
   languageName: node
   linkType: hard
 
@@ -9241,13 +9089,6 @@ __metadata:
     es-errors: "npm:^1.3.0"
     es-object-atoms: "npm:^1.0.0"
   checksum: 10/b87f8187bca595ddc3c0721ece4635015fd9d7cb294e6dd2e394ce5186a71bbfa4dc8a35010958c65e43ad83cde09642660e61a952883c24fd6b45ead15f045c
-  languageName: node
-  linkType: hard
-
-"shallow-equal@npm:^1.2.1":
-  version: 1.2.1
-  resolution: "shallow-equal@npm:1.2.1"
-  checksum: 10/4f1645cc516e7754c4438db687e1da439a5f29a7dba2ba90c5f88e5708aeb17bc4355ba45cad805b0e95dc898e37d8bf6d77d854919c7512f89939986cff8cd1
   languageName: node
   linkType: hard
 
@@ -10629,15 +10470,6 @@ __metadata:
   dependencies:
     xml-name-validator: "npm:^5.0.0"
   checksum: 10/0a61cfbfc2b042a5422f4e3f853973ce9019cee88a18d13ad4d8522ce928b474aee9c682f30e2d1004aa117f36e66ae7d97861f39b1745aa0084420b72c91505
-  languageName: node
-  linkType: hard
-
-"warning@npm:^4.0.1":
-  version: 4.0.3
-  resolution: "warning@npm:4.0.3"
-  dependencies:
-    loose-envify: "npm:^1.0.0"
-  checksum: 10/e7842aff036e2e07ce7a6cc3225e707775b969fe3d0577ad64bd24660e3a9ce3017f0b8c22a136566dcd3a151f37b8ed1ccee103b3bd82bd8a571bf80b247bc4
   languageName: node
   linkType: hard
 

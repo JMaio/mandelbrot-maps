@@ -1,7 +1,8 @@
 import { Dialog, Fade, IconButton, MobileStepper } from '@material-ui/core';
 import { HelpOutline, KeyboardArrowLeft, KeyboardArrowRight } from '@material-ui/icons';
 import React, { useEffect, useRef, useState } from 'react';
-import { mod } from 'react-swipeable-views-core';
+// Euclidean modulo (was react-swipeable-views-core)
+const mod = (n: number, m: number): number => ((n % m) + m) % m;
 import { FirstTimeInfoProps } from '../../common/settings';
 import { DialogActions, DialogContent, DialogTitle } from '../custom/DialogComponents';
 import helptext from './helptext/helptext';
