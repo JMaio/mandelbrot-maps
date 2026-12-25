@@ -3,6 +3,21 @@ import { execSync } from 'child_process';
 import { defineConfig } from 'vitest/config';
 import { VitePWA } from 'vite-plugin-pwa';
 import svgr from 'vite-plugin-svgr';
+import { checkShaders } from './scripts/check-shaders.mjs';
+
+// Compile-check GLSL shaders on build and dev-server start,
+// and whenever a .glsl file changes in dev.
+const checkShadersPlugin = () => ({
+  name: 'check-shaders',
+  buildStart() {
+    if (checkShaders()) throw new Error('GLSL shader check failed');
+  },
+  handleHotUpdate({ file }: { file: string }) {
+    if (file.endsWith('.glsl') && checkShaders()) {
+      throw new Error('GLSL shader check failed');
+    }
+  },
+});
 
 // Version shown in the info dialog, e.g. v1.3.1-11-gf8192f9.
 // Fallbacks for CI/Vercel checkouts without tags or history:
@@ -35,6 +50,7 @@ export default defineConfig({
     __BUILD_DATE__: JSON.stringify(new Date().toISOString()),
   },
   plugins: [
+    checkShadersPlugin(),
     react(),
     svgr(), 
     VitePWA({

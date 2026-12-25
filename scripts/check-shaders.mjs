@@ -22,7 +22,12 @@ const preprocess = (source) => {
       stack.push(defines.has(trimmed.split(/\s+/)[1]));
     } else if (trimmed.startsWith('#if')) {
       const expr = trimmed.slice(3).trim().replace(/\b(\w+)\b/g, (m) => defines.get(m) ?? m);
-      stack.push(active && Boolean(eval(expr)));
+      // only forms our shaders use: `N > M`, `true`, `false`, `N`
+      const cmp = expr.match(/^(-?\d+(?:\.\d+)?)\s*(>=|<=|>|<|==|!=)\s*(-?\d+(?:\.\d+)?)$/);
+      const value = cmp
+        ? { '>': +cmp[1] > +cmp[3], '<': +cmp[1] < +cmp[3], '>=': +cmp[1] >= +cmp[3], '<=': +cmp[1] <= +cmp[3], '==': +cmp[1] === +cmp[3], '!=': +cmp[1] !== +cmp[3] }[cmp[2]]
+        : expr !== 'false' && expr !== '0';
+      stack.push(active && value);
     } else if (trimmed.startsWith('#else')) {
       stack[stack.length - 1] = !stack[stack.length - 1];
     } else if (trimmed.startsWith('#endif')) {
@@ -56,6 +61,7 @@ const fragDefaults = {
   CROSS_RADIUS: '100.0',
 };
 
+export const checkShaders = () => {
 const cases = [];
 for (const name of ['mandelbrot.frag', 'julia.frag']) {
   const src = readFileSync(`src/shaders/${name}.glsl`, 'utf8');
@@ -83,4 +89,9 @@ for (const { label, stage, source } of cases) {
     console.error(`FAIL ${label}: ${e.message ?? e}`);
   }
 }
-process.exit(failed ? 1 : 0);
+return failed;
+};
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  process.exit(checkShaders() ? 1 : 0);
+}
