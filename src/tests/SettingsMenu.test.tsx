@@ -55,5 +55,33 @@ describe('SettingsMenu iteration slider', () => {
 
     press('ArrowLeft');
     expect(slider.value).toBe('256');
+
+    // minimum, then step up from it
+    press('Home');
+    expect(slider.value).toBe('16');
+    press('ArrowRight');
+    expect(slider.value).toBe('32');
+    press('ArrowLeft');
+    expect(slider.value).toBe('16');
+
+    // maximum, then step down from it
+    press('End');
+    expect(slider.value).toBe('1024');
+    press('ArrowLeft');
+    expect(slider.value).toBe('1008');
+    press('ArrowRight');
+    expect(slider.value).toBe('1024');
+
+    // page keys jump by 10 units (MUI default, off the 16-step grid)
+    press('PageDown');
+    expect(slider.value).toBe('1014');
+    press('PageUp');
+    expect(slider.value).toBe('1024');
+
+    // back to the default region, never zero
+    press('Home');
+    for (let i = 0; i < 15; i++) press('ArrowRight');
+    expect(slider.value).toBe('256');
+    expect(slider.value).not.toBe('0');
   });
 });
