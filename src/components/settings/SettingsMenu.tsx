@@ -192,41 +192,52 @@ export default function SettingsMenu(props: SettingsMenuProps): React.JSX.Elemen
                     <GroupDivider />
                     <GroupTitle icon={g.icon} title={g.name} />
                     <FormGroup>
-                      {Object.entries(g.widgets).map(([k, widgetUnchecked], j) => {
+                      {Object.entries(g.widgets).map(([k, widgetUnchecked]) => {
                         const {
                           helptext,
+                          control,
+                          value,
                           ...widget
                         } = widgetUnchecked as settingsWidgetType;
+
+                        // Wire onChange (and value, for the slider) onto the
+                        // control itself. FormControlLabel's onChange only
+                        // receives the event, so the slider's numeric value
+                        // was lost and maxI became the event object (-> 0).
+                        const handleChange = (...e: unknown[]) => {
+                          if (helpOpen) {
+                            /** help is open - do nothing, otherwise there may
+                             * be an infinite update loop in the iteration or
+                             * colour selectors
+                             */
+                            return;
+                          }
+                          const [first, second] = e;
+                          const val =
+                            second !== undefined
+                              ? second // Switch/Slider: (event, value)
+                              : (first as { target?: { type?: string; checked?: boolean } })
+                                    ?.target?.type === 'checkbox'
+                                ? (first as { target: { checked: boolean } }).target.checked
+                                : first; // colour picker: (color)
+                          console.debug(`${k} ->`, val);
+                          setSettings((prevState) => ({
+                            ...prevState,
+                            [k]: val,
+                          }));
+                        };
 
                         return (
                           <FormControlLabel
                             key={`${k}-control`}
                             {...widget}
-                            // ...e catches all event arguments
-                            onChange={
-                              helpOpen
-                                ? (...e) => {
-                                    /** help is open - do nothing, otherwise there may
-                                     * be an infinite update loop in the iteration or
-                                     * colour selectors
-                                     */
-                                  }
-                                : (...e) => {
-                                    // the value is the last element of the "e" array
-                                    // https://stackoverflow.com/a/12099341/9184658
-                                    // > using destructuring is nice too:
-                                    // > const [lastItem] = arr.slice(-1)
-                                    // > – diachedelic Mar 11 '19 at 6:30
-                                    const [val] = e.slice(-1);
-                                    console.debug(`${k} ->`, val);
-                                    // TODO: updating state like this seems to be very slow
-                                    // either have individual useState pairs, or use a Map?
-                                    setSettings((prevState) => ({
-                                      ...prevState,
-                                      [k]: val,
-                                    }));
-                                  }
-                            }
+                            control={React.cloneElement(
+                              control as React.ReactElement<Record<string, unknown>>,
+                              {
+                                ...(k === 'maxI' ? { value } : {}),
+                                onChange: handleChange,
+                              },
+                            )}
                           />
                         );
                       })}
