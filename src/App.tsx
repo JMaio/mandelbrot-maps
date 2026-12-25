@@ -35,7 +35,7 @@ import {
   springsConfigs,
   viewerOrigin,
 } from './common/values';
-import { AnimationStatus } from './components/tans_theorem/AnimationFinalCard';
+import { AnimationStatus } from './common/tans';
 import JuliaRenderer from './components/render/JuliaRenderer';
 // import 'typeface-roboto';
 import MandelbrotRenderer from './components/render/MandelbrotRenderer';
