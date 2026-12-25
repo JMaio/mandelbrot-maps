@@ -15,6 +15,7 @@ const flush = async () => {
   });
 };
 
+let roots: Array<{ unmount: () => void }> = [];
 async function renderApp() {
   const div = document.createElement('div');
   document.body.appendChild(div);
@@ -27,6 +28,7 @@ async function renderApp() {
     );
   });
   await flush();
+  roots.push(root);
   return { div, root };
 }
 
@@ -47,7 +49,11 @@ async function openSettings() {
 }
 
 describe('base interactions', () => {
-  afterEach(() => {
+  afterEach(async () => {
+    await act(async () => {
+      roots.forEach((r) => r.unmount());
+    });
+    roots = [];
     document.body.innerHTML = '';
   });
 
