@@ -42,6 +42,7 @@
     "eslint-plugin-react": "^7.21.1",
     "eslint-plugin-react-hooks": "^4.1.2",
     "gh-pages": "^5.0.0",
+    "glslx": "^0.4.5",
     "husky": "^4.3.6",
     "jsdom": "^31.3.0",
     "jshint": "^2.10.2",
@@ -68,7 +69,8 @@
     "lint": "eslint \"./src/**.{js,jsx,ts,tsx}\"",
     "lint:fix": "eslint \"./src/**/*.{js,jsx,ts,tsx}\" --fix",
     "release": "standard-version",
-    "release:patch": "yarn release --release-as patch"
+    "release:patch": "yarn release --release-as patch",
+    "check:shaders": "node scripts/check-shaders.mjs"
   },
   "eslintConfig": {
     "extends": "react-app"
