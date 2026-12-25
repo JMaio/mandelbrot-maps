@@ -140,12 +140,16 @@ function App({ settings }: { settings: settingsDefinitionsType }): React.JSX.Ele
   // The 'updateM' function makes the dependencies of useEffect Hook (at line 127) change on
   // every render. To fix this, wrap the definition of 'updateM' in its own useCallback() Hook
   // callbacks for springs to update url when animation stops
-  const updateM = useCallback((v: Partial<ViewerLocation>) => updateHash('m', v), [
-    updateHash,
-  ]);
-  const updateJ = useCallback((v: Partial<ViewerLocation>) => updateHash('j', v), [
-    updateHash,
-  ]);
+  // @react-spring/web onRest receives an AnimationResult, values in .value
+  // (react-spring 8 passed the values directly)
+  const updateM = useCallback(
+    (result: { value: Partial<ViewerLocation> }) => updateHash('m', result.value),
+    [updateHash],
+  );
+  const updateJ = useCallback(
+    (result: { value: Partial<ViewerLocation> }) => updateHash('j', result.value),
+    [updateHash],
+  );
 
   const mandelbrotControls: ViewerControlSprings = {
     xyCtrl: useSpring<ViewerXYControl>(() => ({
