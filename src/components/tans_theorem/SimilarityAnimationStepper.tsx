@@ -15,7 +15,7 @@ import {
   round,
 } from './tansTheoremUtils';
 import { SimilarityAnimationProps } from '../../common/tans';
-import { AnimationStatus } from './AnimationFinalCard';
+import { AnimationStatus } from '../../common/tans';
 import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
 import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
 import { DialogContent, DialogDivider, DialogTitle } from '../custom/DialogComponents';

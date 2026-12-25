@@ -10,7 +10,7 @@ import {
 } from '../../common/utils';
 import newSmoothJuliaShader from '../../shaders/newSmoothJuliaShader';
 import { SettingsContext } from '../settings/SettingsContext';
-import { AnimationStatus } from '../tans_theorem/AnimationFinalCard';
+import { AnimationStatus } from '../../common/tans';
 import MinimapViewer from './MinimapViewer';
 import WebGLCanvas from './WebGLCanvas';
 

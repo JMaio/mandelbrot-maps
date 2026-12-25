@@ -17,7 +17,7 @@ import FPSCard from '../info/FPSCard';
 import { SettingsContext } from '../settings/SettingsContext';
 import MinimapViewer from './MinimapViewer';
 import WebGLCanvas from './WebGLCanvas';
-import { AnimationStatus } from '../tans_theorem/AnimationFinalCard';
+import { AnimationStatus } from '../../common/tans';
 
 export default function MandelbrotRenderer({
   precision,

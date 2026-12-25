@@ -1,7 +1,7 @@
 import { Button } from '@mui/material';
 import React from 'react';
 import { ZoomCardProps } from '../../common/tans';
-import { AnimationStatus } from './AnimationFinalCard';
+import { AnimationStatus } from '../../common/tans';
 import { KeyboardArrowLeft } from '@mui/icons-material';
 import { KeyboardArrowRight } from '@mui/icons-material';
 import { ZoomType, ThetaType } from '../../common/types';

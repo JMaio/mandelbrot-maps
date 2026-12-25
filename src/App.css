@@ -22,3 +22,4 @@
   height: 100%;
   /* z-index: 1; */
 }
+.fade-in{animation:fadein .4s ease both}@keyframes fadein{from{opacity:0}to{opacity:1}}
