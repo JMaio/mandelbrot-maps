@@ -31,7 +31,6 @@ uniform vec2  u_xy;
 uniform float u_zoom;
 uniform vec3  u_colour;
 uniform float u_theta;
-vec2 sincosT = vec2(sin(u_theta), cos(u_theta));
 
 bool crosshair( float x, float y ) {
   float abs_x = abs(2.0*x - resolution.x);
@@ -92,9 +91,9 @@ result calculator(vec2 AAfloat) {
   // float u = u_xy.x + AAfloat.x, v = u_xy.y + AAfloat.y;
   
   // float u = 0., v = 0.;
-  float zz, time, temp, du = 0., dv = 0.;
-  float stripe, s1, s2, s3;
-  vec2 z, dz, O, dO;
+  float zz = 0., time = 0., temp = 0., du = 0., dv = 0.;
+  float stripe = 0., s1 = 0., s2 = 0., s3 = 0.;
+  vec2 z = vec2(0.), dz = vec2(0.), O = vec2(0.), dO = vec2(0.);
 
   for (int i = 0; i < MAXI; i++) {
     /*  Recall global coordinates: Z = O + W, Z' = O' + W'  */
@@ -138,6 +137,7 @@ result calculator(vec2 AAfloat) {
 }
 
 void main() {
+  vec2 sincosT = vec2(sin(u_theta), cos(u_theta));
   /*  Get result  */
   result R = calculator(vec2(0));
 
