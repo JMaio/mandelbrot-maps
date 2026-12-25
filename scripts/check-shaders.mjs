@@ -21,7 +21,7 @@ const preprocess = (source) => {
     } else if (trimmed.startsWith('#ifdef')) {
       stack.push(defines.has(trimmed.split(/\s+/)[1]));
     } else if (trimmed.startsWith('#if')) {
-      const expr = trimmed.slice(3).trim().replace(/\b(\w+)\b/g, (m) => defines.get(m) ?? m);
+      const expr = trimmed.slice(3).trim().replace(/[()]/g, '').replace(/\b(\w+)\b/g, (m) => defines.get(m) ?? m);
       // only forms our shaders use: `N > M`, `true`, `false`, `N`
       const cmp = expr.match(/^(-?\d+(?:\.\d+)?)\s*(>=|<=|>|<|==|!=)\s*(-?\d+(?:\.\d+)?)$/);
       const value = cmp
@@ -63,7 +63,7 @@ const fragDefaults = {
 
 export const checkShaders = () => {
 const cases = [];
-for (const name of ['mandelbrot.frag', 'julia.frag']) {
+for (const name of ['mandelbrot.frag', 'julia.frag', 'mandelbrot-deep.frag']) {
   const src = readFileSync(`src/shaders/${name}.glsl`, 'utf8');
   for (const AA of [1, 2]) {
     cases.push({
@@ -73,6 +73,11 @@ for (const name of ['mandelbrot.frag', 'julia.frag']) {
     });
   }
 }
+cases.push({
+  label: 'mandelbrot-deep.vert',
+  stage: 'vertex',
+  source: readFileSync('src/shaders/mandelbrot-deep.vert.glsl', 'utf8'),
+});
 cases.push({
   label: 'fullscreen.vert',
   stage: 'vertex',
