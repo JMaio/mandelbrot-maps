@@ -22,6 +22,7 @@
     "react": "^19",
     "react-colorful": "^5.9.0",
     "react-dom": "^19",
+    "stats.js": "^0.17.0",
     "twgl.js": "^4.17.0",
     "vec-la-fp": "^1.9.0"
   },
@@ -31,6 +32,7 @@
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/stats.js": "^0.17.4",
     "@typescript-eslint/eslint-plugin": "4.9.0",
     "@typescript-eslint/parser": "4.9.0",
     "@vitejs/plugin-react": "^6.4.0",
