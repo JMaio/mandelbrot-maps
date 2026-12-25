@@ -1,1 +1,0 @@
-import"./rolldown-runtime-BLXQ4ufn.js";import{t}from"./Card-OkuS5uNs.js";import{y as e}from"./index-DJ-fkJ0m.js";import{i,r}from"./react-B17gnrd_.js";i();var n=r(),a=i=>n.jsx(t,{children:n.jsx(e,{color:`primary`,onClick:i.onClick,style:{width:`100%`},children:`Press me to find a nearby Misiurewicz point`})});export{a as default};
