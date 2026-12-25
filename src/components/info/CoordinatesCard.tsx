@@ -11,7 +11,7 @@ const CoordinatesCard = ({
   return (
     <Card
       style={{
-        width: 'auto',
+        width: 180,
         zIndex: 1300,
         position: 'relative',
         padding: '6px 12px',
@@ -54,7 +54,7 @@ export default CoordinatesCard;
 
 // <Card
 //   style={{
-//     width: 'auto',
+//     width: 180,
 //     position: 'absolute',
 //     zIndex: 2,
 //     right: 0,
