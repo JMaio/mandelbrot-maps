@@ -26,16 +26,19 @@ jobs:
         with:
           node-version-file: .nvmrc
 
-      # The runner ships Yarn v1, which ignores .yarnrc.yml/yarnPath,
-      # so invoke the repo-pinned Yarn release directly.
+      # Corepack resolves plain `yarn` to the packageManager pin
+      # (yarn@4.19.0). Node 26 no longer bundles Corepack.
+      - name: Enable Corepack 🧶
+        run: npm install -g --force corepack && corepack enable
+
       - name: Install 💿
-        run: node .yarn/releases/yarn-4.19.0.cjs install --immutable
+        run: yarn install --immutable
 
       - name: Typecheck 🔎
-        run: node .yarn/releases/yarn-4.19.0.cjs tsc --noEmit
+        run: yarn tsc --noEmit
 
       - name: Build 📐
-        run: node .yarn/releases/yarn-4.19.0.cjs build
+        run: yarn build
 
       - name: Test 🧪
-        run: node .yarn/releases/yarn-4.19.0.cjs test
+        run: yarn test

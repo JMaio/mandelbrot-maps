@@ -1,6 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "node .yarn/releases/yarn-4.19.0.cjs install --immutable",
-  "buildCommand": "node .yarn/releases/yarn-4.19.0.cjs build",
+  "framework": "vite",
   "outputDirectory": "dist"
 }
