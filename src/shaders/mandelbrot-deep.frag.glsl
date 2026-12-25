@@ -65,7 +65,7 @@ uniform sampler2D exteriortex;
 // this is a way to index into the "texture" matrix containing iteration data
 vec4 unpackOrbit(int i) {
   float fi = float(i);
-  vec2 texcoord = vec2(mod(fi, texsize), floor(fi / texsize)) / texsize;
+  vec2 texcoord = (vec2(mod(fi, texsize), floor(fi / texsize)) + 0.5) / texsize;
   return texture2D(orbittex, texcoord);
 }
 
