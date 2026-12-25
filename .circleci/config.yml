@@ -18,18 +18,21 @@ jobs:
           keys:
             - v2-dependencies-{{ checksum "yarn.lock" }}
             - v2-dependencies-
-      # The image ships Yarn v1, which ignores .yarnrc.yml/yarnPath,
-      # so invoke the repo-pinned Yarn release directly.
+      # Corepack resolves plain `yarn` to the packageManager pin.
+      # Node 26 no longer bundles Corepack.
+      - run:
+          name: Enable Corepack
+          command: npm install -g corepack && corepack enable
       - run:
           name: Install dependencies
-          command: node .yarn/releases/yarn-4.19.0.cjs install --immutable
+          command: yarn install --immutable
       - save_cache:
           paths:
             - ~/.yarn/berry/cache
           key: v2-dependencies-{{ checksum "yarn.lock" }}
       - run:
           name: Run tests
-          command: node .yarn/releases/yarn-4.19.0.cjs test
+          command: yarn test
 workflows:
   build:
     jobs:

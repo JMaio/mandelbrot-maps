@@ -5,6 +5,7 @@
   "engines": {
     "node": "26.x"
   },
+  "packageManager": "yarn@4.19.0",
   "homepage": "https://jmaio.github.io/mandelbrot-maps/",
   "dependencies": {
     "@material-ui/core": "^4.11.2",
