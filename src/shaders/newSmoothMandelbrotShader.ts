@@ -26,11 +26,11 @@ const newSmoothMandelbrotShader = (
   },
 ): string =>
   mandelbrotFrag
-    .replace('__AA__', String(AA))
-    .replace('__MAXI__', String(maxI))
-    .replace('__B__', B.toFixed(1))
-    .replace('__SHOW_CROSSHAIR__', String(showCrosshair))
-    .replace('__CROSS_STROKE__', crosshairShape.stroke.toFixed(1))
-    .replace('__CROSS_RADIUS__', crosshairShape.radius.toFixed(1));
+    .replaceAll('__AA__', String(AA))
+    .replaceAll('__MAXI__', String(maxI))
+    .replaceAll('__B__', B.toFixed(1))
+    .replaceAll('__SHOW_CROSSHAIR__', String(showCrosshair))
+    .replaceAll('__CROSS_STROKE__', crosshairShape.stroke.toFixed(1))
+    .replaceAll('__CROSS_RADIUS__', crosshairShape.radius.toFixed(1));
 
 export default newSmoothMandelbrotShader;

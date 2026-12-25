@@ -7,8 +7,8 @@ const newSmoothJuliaShader = ({
   B = 64,
 }: RendererRenderValues): string =>
   juliaFrag
-    .replace('__AA__', String(AA))
-    .replace('__MAXI__', String(maxI))
-    .replace('__B__', B.toFixed(1));
+    .replaceAll('__AA__', String(AA))
+    .replaceAll('__MAXI__', String(maxI))
+    .replaceAll('__B__', B.toFixed(1));
 
 export default newSmoothJuliaShader;
