@@ -1,5 +1,5 @@
-import { Button, Snackbar } from '@material-ui/core';
-import Alert from '@material-ui/lab/Alert';
+import { Button, Snackbar } from '@mui/material';
+import Alert from '@mui/material/Alert';
 import React, { FC } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 

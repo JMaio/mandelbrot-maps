@@ -1,5 +1,5 @@
-import { Dialog, Fade, IconButton, MobileStepper } from '@material-ui/core';
-import { HelpOutline, KeyboardArrowLeft, KeyboardArrowRight } from '@material-ui/icons';
+import { Dialog, Fade, IconButton, MobileStepper } from '@mui/material';
+import { HelpOutlined, KeyboardArrowLeft, KeyboardArrowRight } from '@mui/icons-material';
 import React, { useEffect, useRef, useState } from 'react';
 // Euclidean modulo (was react-swipeable-views-core)
 const mod = (n: number, m: number): number => ((n % m) + m) % m;
@@ -69,7 +69,7 @@ export default function FirstTimeInfo({
   return (
     <Dialog onClose={handleClose} open={open}>
       <DialogTitle onClose={handleClose}>
-        <HelpOutline style={{ marginRight: 8 }} />
+        <HelpOutlined style={{ marginRight: 8 }} />
         Help
       </DialogTitle>
       <DialogContent dividers ref={contentRef}>
@@ -131,7 +131,7 @@ export default function FirstTimeInfo({
             // <Button variant="text" onClick={handleNext} endIcon={<KeyboardArrowRight />}>
             //   Next
             // </Button>
-            <IconButton color="primary" onClick={handleNext}>
+            <IconButton color="primary" onClick={handleNext} size="large">
               <KeyboardArrowRight />
             </IconButton>
           }
@@ -139,7 +139,7 @@ export default function FirstTimeInfo({
             // <Button variant="text" onClick={handleBack} startIcon={<KeyboardArrowLeft />}>
             //   Back
             // </Button>
-            <IconButton color="primary" onClick={handleBack}>
+            <IconButton color="primary" onClick={handleBack} size="large">
               <KeyboardArrowLeft />
             </IconButton>
           }

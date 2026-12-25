@@ -1,24 +1,23 @@
+import Grid from '../custom/Grid';
 import {
   Backdrop,
   Divider,
   Fab,
   FormControlLabel,
   FormGroup,
-  Grid,
-  makeStyles,
   Popover,
   Typography,
-} from '@material-ui/core';
-import Button from '@material-ui/core/Button';
+} from '@mui/material';
+import Button from '@mui/material/Button';
 import {
-  HelpOutline,
+  HelpOutlined,
   InfoOutlined,
   MyLocationOutlined,
   SettingsOutlined,
   SvgIconComponent,
-} from '@material-ui/icons';
-import SettingsIcon from '@material-ui/icons/Settings';
-import CompareIcon from '@material-ui/icons/Compare';
+} from '@mui/icons-material';
+import SettingsIcon from '@mui/icons-material/Settings';
+import CompareIcon from '@mui/icons-material/Compare';
 import React, { useState } from 'react';
 import { SettingsMenuProps, settingsWidgetType } from '../../common/settings';
 // react-colorful requires style imports
@@ -28,29 +27,6 @@ import { contrastBoxShadow } from '../../theme/theme';
 import { SettingsContext } from './SettingsContext';
 import { getSettingsWidgetsGrouping } from './SettingsDefinitions';
 
-const useStyles = makeStyles((theme) => ({
-  root: {
-    position: 'absolute',
-    bottom: theme.spacing(2),
-    right: theme.spacing(2),
-    display: 'flex',
-    flexDirection: 'column',
-    zIndex: 2,
-  },
-  settingsButton: {
-    boxShadow: contrastBoxShadow,
-  },
-  popoverCardGrid: {
-    paddingTop: 18,
-    paddingBottom: 18,
-    paddingRight: 22,
-    paddingLeft: 22,
-  },
-  sliderControl: {
-    width: 30,
-  },
-}));
-
 export const GroupDivider = (): JSX.Element => (
   <Divider style={{ marginTop: 6, marginBottom: 8 }} />
 );
@@ -58,7 +34,7 @@ export const GroupTitle = (props: {
   title: string;
   icon: SvgIconComponent;
 }): JSX.Element => (
-  <Grid container alignItems="center" justify="center" spacing={1}>
+  <Grid container alignItems="center" justifyContent="center" spacing={1}>
     {/* remove margin to center based only on text and not icon (not ideal) */}
     <Grid item style={{ marginLeft: -24 }}>
       <props.icon color="primary" fontSize="small" />
@@ -78,7 +54,6 @@ export const SettingsMenuButton = ({
   onClick: (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
   displayOnly?: boolean;
 }): JSX.Element => {
-  const classes = useStyles();
 
   return (
     <Fab
@@ -87,7 +62,7 @@ export const SettingsMenuButton = ({
       aria-label="settings"
       size="small"
       onClick={onClick}
-      className={classes.settingsButton}
+      sx={{ boxShadow: contrastBoxShadow }}
     >
       <SettingsIcon className="rotate-center" />
     </Fab>
@@ -99,14 +74,13 @@ export const SettingsHelpButton = ({
 }: {
   onClick: (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
 }): JSX.Element => (
-  <Button size="small" color="primary" startIcon={<HelpOutline />} onClick={onClick}>
+  <Button size="small" color="primary" startIcon={<HelpOutlined />} onClick={onClick}>
     Help
   </Button>
 );
 
 export default function SettingsMenu(props: SettingsMenuProps): JSX.Element {
   const [helpOpen, setHelpOpen] = props.helpState;
-  const classes = useStyles();
 
   const [anchorEl, setAnchorEl] = useState<EventTarget & HTMLButtonElement>();
 
@@ -155,7 +129,16 @@ export default function SettingsMenu(props: SettingsMenuProps): JSX.Element {
   );
 
   return (
-    <div className={classes.root}>
+    <div
+      style={{
+        position: 'absolute',
+        bottom: 16,
+        right: 16,
+        display: 'flex',
+        flexDirection: 'column',
+        zIndex: 2,
+      }}
+    >
       <SettingsMenuButton onClick={(e) => setAnchorEl(e.currentTarget)} />
 
       <Backdrop open={Boolean(anchorEl)}>
@@ -175,13 +158,13 @@ export default function SettingsMenu(props: SettingsMenuProps): JSX.Element {
           }}
           style={{ userSelect: 'none' }}
         >
-          <Grid container direction="column" className={classes.popoverCardGrid}>
+          <Grid container direction="column" style={{ padding: '18px 22px' }}>
             <Grid
               item
               container
               direction="row"
               alignItems="center"
-              justify="space-between"
+              justifyContent="space-between"
               style={{ padding: '2px 0' }}
             >
               {/* https://stackoverflow.com/a/51970114/9184658 */}
@@ -258,11 +241,11 @@ export default function SettingsMenu(props: SettingsMenuProps): JSX.Element {
             <Grid
               container
               direction="column"
-              justify="space-between"
+              justifyContent="space-between"
               // alignItems="stretch"
               spacing={1}
             >
-              <Grid item container direction="row" justify="space-around">
+              <Grid item container direction="row" justifyContent="space-around">
                 <Grid item>
                   <ResetButton />
                 </Grid>
@@ -270,7 +253,7 @@ export default function SettingsMenu(props: SettingsMenuProps): JSX.Element {
                   <AboutButton />
                 </Grid>
               </Grid>
-              <Grid item container direction="row" justify="space-around">
+              <Grid item container direction="row" justifyContent="space-around">
                 <Grid item>
                   <TanButton />
                 </Grid>

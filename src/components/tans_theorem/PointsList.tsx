@@ -1,9 +1,9 @@
-import { Select } from '@material-ui/core';
+import { Select, SelectChangeEvent } from '@mui/material';
 import React from 'react';
 import { PointsListProps } from '../../common/tans';
 
 const PointsList = (props: PointsListProps): JSX.Element => {
-  const handleSimilarPointSelection = (event: React.ChangeEvent<{ value: unknown }>) => {
+  const handleSimilarPointSelection = (event: SelectChangeEvent<number>) => {
     const identifier = event.target.value as number;
 
     props.handleSelection(props.points[identifier]);

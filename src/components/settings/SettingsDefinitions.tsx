@@ -1,7 +1,7 @@
-import { Slider, Switch } from '@material-ui/core';
-import ExtensionIcon from '@material-ui/icons/Extension';
-import PhotoIcon from '@material-ui/icons/Photo';
-import CompareIcon from '@material-ui/icons/Compare';
+import { Slider, Switch } from '@mui/material';
+import ExtensionIcon from '@mui/icons-material/Extension';
+import PhotoIcon from '@mui/icons-material/Photo';
+import CompareIcon from '@mui/icons-material/Compare';
 import React from 'react';
 import { RgbColorPicker } from 'react-colorful';
 import {

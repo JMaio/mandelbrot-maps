@@ -1,4 +1,4 @@
-import { Card, Slider } from '@material-ui/core';
+import { Card, Slider } from '@mui/material';
 import React from 'react';
 import { SelfSimilaritySliderProps } from '../../common/tans';
 

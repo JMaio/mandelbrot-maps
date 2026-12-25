@@ -1,4 +1,4 @@
-import { Box, ButtonBase, Grow, makeStyles } from '@material-ui/core';
+import { Box, ButtonBase, Grow } from '@mui/material';
 import React from 'react';
 import { MinimapViewerProps } from '../../common/render';
 import { simpleBoxShadow } from '../../theme/theme';
@@ -6,19 +6,12 @@ import RotationCompass from './RotationCompass';
 import WebGLCanvas from './WebGLCanvas';
 
 const miniSize = 100;
-const useStyles = makeStyles((theme) => ({
-  root: {
-    borderRadius: theme.shape.borderRadius,
-  },
-}));
-
 const MinimapViewer = ({
   canvasRef,
   show,
   controls,
   ...props
 }: MinimapViewerProps): JSX.Element => {
-  const classes = useStyles();
   const {
     zoomCtrl: [, setZoom],
     rotCtrl: [theta, setTheta],
@@ -52,7 +45,7 @@ const MinimapViewer = ({
             // display: zoom.interpolate((z) => (_.clamp(z - 1, 0, 1) === 0 ? 'none' : 'block')),
           }}
           onClick={() => setZoom({ z: 1 })}
-          className={classes.root}
+          sx={{ borderRadius: '12px' }}
         >
           <WebGLCanvas
             mini={true}

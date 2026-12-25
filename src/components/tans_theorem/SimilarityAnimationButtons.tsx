@@ -1,9 +1,9 @@
-import { Button } from '@material-ui/core';
+import { Button } from '@mui/material';
 import React from 'react';
 import { ZoomCardProps } from '../../common/tans';
 import { AnimationStatus } from './AnimationFinalCard';
-import { KeyboardArrowLeft } from '@material-ui/icons';
-import { KeyboardArrowRight } from '@material-ui/icons';
+import { KeyboardArrowLeft } from '@mui/icons-material';
+import { KeyboardArrowRight } from '@mui/icons-material';
 import { ZoomType, ThetaType } from '../../common/types';
 import { warpToPoint } from '../../common/utils';
 

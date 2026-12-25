@@ -1,6 +1,6 @@
+import Grid from '../custom/Grid';
 import {
   Box,
-  Grid,
   Paper,
   Snackbar,
   Table,
@@ -9,14 +9,14 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-} from '@material-ui/core';
-import Button from '@material-ui/core/Button';
-import Dialog from '@material-ui/core/Dialog';
-import Typography from '@material-ui/core/Typography';
-import { InfoOutlined } from '@material-ui/icons';
-import FileCopyIcon from '@material-ui/icons/FileCopy';
-import GitHubIcon from '@material-ui/icons/GitHub';
-import LaunchIcon from '@material-ui/icons/Launch';
+} from '@mui/material';
+import Button from '@mui/material/Button';
+import Dialog from '@mui/material/Dialog';
+import Typography from '@mui/material/Typography';
+import { InfoOutlined } from '@mui/icons-material';
+import FileCopyIcon from '@mui/icons-material/FileCopy';
+import GitHubIcon from '@mui/icons-material/GitHub';
+import LaunchIcon from '@mui/icons-material/Launch';
 import React, { useMemo, useState } from 'react';
 import { InfoDialogProps } from '../../common/info';
 import clientDetect from '../../dist/clientDetect';
@@ -64,7 +64,7 @@ export default function InfoDialog({
       <DialogContent dividers>
         <Grid
           container
-          justify="center"
+          justifyContent="center"
           style={{
             marginBottom: 16,
           }}

@@ -6,7 +6,7 @@ import {
   IconButton,
   Dialog,
   Typography,
-} from '@material-ui/core';
+} from '@mui/material';
 import React, { useState } from 'react';
 import {
   formatAngle,
@@ -16,11 +16,11 @@ import {
 } from './tansTheoremUtils';
 import { SimilarityAnimationProps } from '../../common/tans';
 import { AnimationStatus } from './AnimationFinalCard';
-import KeyboardArrowLeftIcon from '@material-ui/icons/KeyboardArrowLeft';
-import KeyboardArrowRightIcon from '@material-ui/icons/KeyboardArrowRight';
+import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
+import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
 import { DialogContent, DialogDivider, DialogTitle } from '../custom/DialogComponents';
-import ZoomInIcon from '@material-ui/icons/ZoomIn';
-import RotateRightIcon from '@material-ui/icons/RotateRight';
+import ZoomInIcon from '@mui/icons-material/ZoomIn';
+import RotateRightIcon from '@mui/icons-material/RotateRight';
 import PointsList from './PointsList';
 
 interface SimpleDialogProps {
@@ -236,7 +236,7 @@ const SimilarityAnimationStepper = (props: SimilarityAnimationProps): JSX.Elemen
       <IconButton
         style={{ position: 'absolute', right: 0 }}
         onClick={() => setExpanded(!expanded)}
-      >
+        size="large">
         {expanded ? <KeyboardArrowLeftIcon /> : <KeyboardArrowRightIcon />}
       </IconButton>
       {expanded ? (

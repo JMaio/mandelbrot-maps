@@ -1,4 +1,4 @@
-import { CardProps } from '@material-ui/core';
+import { CardProps } from '@mui/material';
 import { SpringValue } from '@react-spring/web';
 import {
   precisionFormatterInterface,

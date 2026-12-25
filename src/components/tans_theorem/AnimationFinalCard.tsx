@@ -1,7 +1,7 @@
 import React from 'react';
 import { AnimationFinalCardProps } from '../../common/tans';
-import { Card, Button, Typography, Box } from '@material-ui/core';
-import { KeyboardArrowLeft } from '@material-ui/icons';
+import { Card, Button, Typography, Box } from '@mui/material';
+import { KeyboardArrowLeft } from '@mui/icons-material';
 import SelfSimilaritySlider from './SelfSimilaritySlider';
 
 export enum AnimationStatus {
@@ -44,7 +44,7 @@ const AnimationFinalCard = (props: AnimationFinalCardProps): JSX.Element => {
                 You are now free to continue magnifying.
               </Typography>
               <Typography gutterBottom>
-                <Box fontWeight="fontWeightBold" m={0} textAlign="left">
+                <Box sx={{ fontWeight: 700, margin: 0, textAlign: 'left' }}>
                   higher magnification &#8594; stronger similarity
                 </Box>
               </Typography>

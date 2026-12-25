@@ -1,4 +1,4 @@
-import { ThemeProvider } from '@material-ui/core';
+import { StyledEngineProvider, ThemeProvider } from '@mui/material';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
@@ -7,18 +7,22 @@ import SettingsProvider, { SettingsContext } from './components/settings/Setting
 import './index.css';
 import theme from './theme/theme';
 
+
+
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Missing #root element');
 
 createRoot(rootElement).render(
   <React.StrictMode>
-    <ThemeProvider theme={theme}>
-      <ServiceWorkerWrapper />
-      <SettingsProvider>
-        <SettingsContext.Consumer>
-          {({ settings }) => <App settings={settings} />}
-        </SettingsContext.Consumer>
-      </SettingsProvider>
-    </ThemeProvider>
+    <StyledEngineProvider injectFirst>
+      <ThemeProvider theme={theme}>
+        <ServiceWorkerWrapper />
+        <SettingsProvider>
+          <SettingsContext.Consumer>
+            {({ settings }) => <App settings={settings} />}
+          </SettingsContext.Consumer>
+        </SettingsProvider>
+      </ThemeProvider>
+    </StyledEngineProvider>
   </React.StrictMode>,
 );
