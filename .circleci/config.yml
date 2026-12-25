@@ -22,7 +22,7 @@ jobs:
       # Node 26 no longer bundles Corepack.
       - run:
           name: Enable Corepack
-          command: npm install -g corepack && corepack enable
+          command: npm install -g --force corepack && corepack enable
       - run:
           name: Install dependencies
           command: yarn install --immutable

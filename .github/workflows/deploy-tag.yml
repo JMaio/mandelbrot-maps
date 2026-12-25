@@ -27,7 +27,7 @@ jobs:
 
       # Corepack resolves plain `yarn` to the packageManager pin.
       - name: Enable Corepack 🧶
-        run: npm install -g corepack && corepack enable
+        run: npm install -g --force corepack && corepack enable
 
       - name: Install 💿
         run: yarn install --immutable
