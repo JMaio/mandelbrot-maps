@@ -165,81 +165,46 @@ export function genericTouchBind({
       // onWheelStart: ({ event }: FullGestureState<'wheel'>) =>
       //   event?.preventDefault(),
 
+      // Pinch: two-pointer zoom + rotate + pan.
+      // FIXME(known issues, fix in follow-up):
+      // - Zoom formula below is ad-hoc: near-flat at low z, explosive
+      //   at high z, asymmetric in/out. Should be memo.z * distanceRatio.
+      // - Zoom/rotate anchor at canvas centre, not pinch midpoint:
+      //   point under fingers drifts, worse further from centre.
+      // - Pan uses canvas backing height (DPR-scaled) against client
+      //   px origin: unit mismatch when DPR != 1.
       onPinch: ({
-        event,
-        da: [d, a],
-        down,
-        movement: [md, ma],
-        delta: [dd, da],
-        first,
-        // initial, // initial [d, a]
-        origin,
+        event, // raw event; preventDefault stops browser pinch-zoom
+        da: [d, a], // [pointer distance px, angle deg] now (unused)
+        down, // any pointer down; selects spring config
+        movement: [md, ma], // [distance change px, angle change deg] since start
+        delta: [dd, da], // change since last event (unused)
+        first, // first event of gesture
+        origin, // pinch midpoint, client px
+        // View captured at gesture start, reused all gesture:
         memo = {
-          xy: xy.get(),
-          z: z.get(),
-          t: theta.get(),
-          a: 0,
-          o: [0, 0] as Vector2,
+          xy: xy.get(), // fractal centre
+          z: z.get(), // zoom
+          t: theta.get(), // rotation rad
+          a: 0, // unused (was start angle)
+          o: [0, 0] as Vector2, // start midpoint, set on first
         },
-      }: FullGestureState<'pinch'>) => {
-        // disable native browser events
+      }: FullGestureState<"pinch">) => {
         event && event.preventDefault();
-
-        if (first) {
-          // remember the angle, location at which the pinch gesture starts
-          // memo.a = a;
-          memo.o = origin;
-        }
-
-        // new zoom is the product of initial zoom and a function of the delta since the pinch
-        //   (initial zoom) exponentially changed by md, with linear and exponential multipliers
-        //     linear multiplier:
-        //     exponential multiplier: scale faster as pinch becomes more distant
-        //     if decreasing, scale must decrease more slowly
-        // const em = 1.33;
-        // const newZ =
-        //   memo.z * (1 + Math.sign(md) * 1e-2 * Math.abs(md) ** (md <= 0 ? 1 / em : em)); //(1 - zdelta * Math.abs(zdelta));
+        if (first) memo.o = origin; // remember start midpoint for pan
+        // Ad-hoc zoom: (z + md/100) ^ (1 + md/1000). See FIXME above.
         const newZ =
-          clamp(memo.z + md * 1e-2, 0.5, maxZoom.get()) ** (1 + md * 1e-3); //(1 - zdelta * Math.abs(zdelta));
-        // console.log(Math.abs(md * 1e-2));
-        // console.log(
-        //   md.toFixed(2) + ' => ' + 1e-2 * Math.abs(md) ** (md <= 0 ? 0.8 : 1.1),
-        // );
-        // console.log(newZ);
+          clamp(memo.z + md * 1e-2, 0.5, maxZoom.get()) ** (1 + md * 1e-3);
         const newZclamp = clamp(newZ, minZoom.get(), maxZoom.get());
-
-        const realZoom = getRealZoom(newZclamp);
-
-        // get movement of pointer origin for panning
+        const realZoom = getRealZoom(newZclamp); // canvas height * z
+        // Pan: midpoint movement px -> fractal units, negated, y flipped.
         const [px, py]: Vector2 = vScale(-2 / realZoom, subV(origin, memo.o));
         const relMove: Vector2 = [px, -py];
-
-        // setControlXY({
-        //   //
-        //   xy: addV(memo.xy, vRotate(theta.get(), relMove)),
-        //   immediate: false,
-        // });
-        // updateZ({});
-        updateXY({
-          xy: memo.xy,
-          theta: theta.get(),
-          relMove: relMove,
-          down: down,
-        });
-
-        // setControlZoom({
-        //   z: newZclamp,
-        //   immediate: false,
-        //   config: down ? springsConfigs.user.zoom : springsConfigs.default.zoom,
-        // });
-        updateZ({ z: newZclamp, down: down });
-
-        updateT({
-          t: memo.t + degToRad(ma),
-          down: down,
-        });
-
-        return memo;
+        // Apply xy (updateXY rotates by theta, scales by DPR).
+        updateXY({ xy: memo.xy, theta: theta.get(), relMove, down });
+        updateZ({ z: newZclamp, down }); // apply zoom
+        updateT({ t: memo.t + degToRad(ma), down }); // apply rotation
+        return memo; // persist for next event
       },
 
       onWheel: ({
