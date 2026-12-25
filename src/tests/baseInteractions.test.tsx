@@ -1,6 +1,7 @@
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { vi } from 'vitest';
+import { screen, waitFor } from '@testing-library/dom';
 import App from '../App';
 import { defaultSettings } from '../common/settings';
 import SettingsProvider from '../components/settings/SettingsContext';
