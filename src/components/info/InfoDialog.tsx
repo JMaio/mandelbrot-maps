@@ -28,10 +28,10 @@ import {
   DialogTitle,
 } from '../custom/DialogComponents';
 import survey from '../surveyLink.json';
-import infoTextMarkdown from './info.md?url';
+import infoTextMarkdown from './info.md?raw';
 import { MarkdownFromFile } from './MarkdownOverrides';
 
-const dateTimeStamp = new Date(__BUILD_DATE__);
+const dateTimeStamp = __BUILD_DATE__;
 const GITSHA = __GIT_SHA__;
 
 export default function InfoDialog({

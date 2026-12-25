@@ -290,27 +290,13 @@ export const MarkdownFromFile = ({
   f,
   style,
 }: {
+  // Raw markdown text, imported with Vite's ?raw suffix
   f: string;
   style?: React.CSSProperties;
 }): JSX.Element => {
-  const [infoMdText, setInfoMdText] = useState('');
-
-  // https://github.com/facebook/create-react-app/issues/2961#issuecomment-322916352
-  useEffect(() => {
-    console.log(`loaded md: ${f}`);
-    fetch(f)
-      .then((response) => response.text())
-      .then((text) => {
-        // Logs a string of Markdown content.
-        // Now you could use e.g. <rexxars/react-markdown> to render it.
-        // console.log(text);
-        setInfoMdText(text);
-      });
-  }, [f]);
-
   return (
     <Markdown options={{ wrapper: React.Fragment, overrides: mdOverrides }} {...style}>
-      {infoMdText}
+      {f}
     </Markdown>
   );
 };
