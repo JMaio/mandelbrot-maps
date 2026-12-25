@@ -1,0 +1,39 @@
+# Auto-version on every merge/push to main.
+#
+# Semantic bump from conventional-commit types since the latest
+# tag: breaking -> major, feat -> minor, anything else -> patch.
+# Tag-only; no build/deploy here. Note: tags pushed with
+# GITHUB_TOKEN do not trigger other workflows, so deploy-tag.yml
+# will not fire for these tags.
+
+name: Release 🏷️
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    name: Tag
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Bump version and push tag 🏷️
+        uses: mathieudutour/github-tag-action@v6.2
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          default_bump: patch
+          tag_prefix: v
