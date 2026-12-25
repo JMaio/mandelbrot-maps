@@ -5,11 +5,6 @@ jobs:
       # Keep in sync with .nvmrc
       - image: cimg/node:22.22.0
     working_directory: ~/repo
-    environment:
-      # CRA 4 / webpack 4 on Node 22: md4 hashing needs the legacy
-      # OpenSSL provider, and global fetch breaks the old source-map
-      # package ("lib/mappings.wasm" error).
-      NODE_OPTIONS: "--openssl-legacy-provider --no-experimental-fetch"
     steps:
       # HTTPS clone instead of the default SSH checkout: the CircleCI
       # project's SSH key is not authorised on GitHub (publickey

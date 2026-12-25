@@ -23,21 +23,14 @@ jobs:
 
       # The runner ships Yarn v1, which ignores .yarnrc.yml/yarnPath,
       # so invoke the repo-pinned Yarn release directly.
-      # NODE_OPTIONS is scoped to these steps only: job-level env would
-      # also apply to the actions' own Node 24 runtime, which rejects
-      # --no-experimental-fetch. CRA 4 / webpack 4 on Node 22 needs
-      # both flags (md4 hashing; source-map vs global fetch).
       - name: Install 💿
         run: node .yarn/releases/yarn-4.19.0.cjs install --immutable
-        env:
-          NODE_OPTIONS: "--openssl-legacy-provider --no-experimental-fetch"
+
+      - name: Typecheck 🔎
+        run: node .yarn/releases/yarn-4.19.0.cjs tsc --noEmit
 
       - name: Build 📐
         run: node .yarn/releases/yarn-4.19.0.cjs build
-        env:
-          NODE_OPTIONS: "--openssl-legacy-provider --no-experimental-fetch"
 
       - name: Test 🧪
         run: node .yarn/releases/yarn-4.19.0.cjs test
-        env:
-          NODE_OPTIONS: "--openssl-legacy-provider --no-experimental-fetch"

@@ -17,8 +17,6 @@ import { InfoOutlined } from '@material-ui/icons';
 import FileCopyIcon from '@material-ui/icons/FileCopy';
 import GitHubIcon from '@material-ui/icons/GitHub';
 import LaunchIcon from '@material-ui/icons/Launch';
-// for evaluating build time
-import preval from 'preval.macro';
 import React, { useMemo, useState } from 'react';
 import { InfoDialogProps } from '../../common/info';
 import clientDetect from '../../dist/clientDetect';
@@ -30,11 +28,11 @@ import {
   DialogTitle,
 } from '../custom/DialogComponents';
 import survey from '../surveyLink.json';
-import infoTextMarkdown from './info.md';
+import infoTextMarkdown from './info.md?raw';
 import { MarkdownFromFile } from './MarkdownOverrides';
 
-const dateTimeStamp = preval`module.exports = new Date();`;
-const GITSHA = process.env.REACT_APP_GIT_SHA;
+const dateTimeStamp = __BUILD_DATE__;
+const GITSHA = __GIT_SHA__;
 
 export default function InfoDialog({
   ctrl: [open, setOpen],
