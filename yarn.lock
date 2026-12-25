@@ -5616,6 +5616,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"glslx@npm:^0.4.5":
+  version: 0.4.5
+  resolution: "glslx@npm:0.4.5"
+  bin:
+    glslx: glslx
+  checksum: 10/f16736f15a7bd6c98e6f3ec9680424288ceacc0dc0d41612b9e56adcb82a67051fe2d029bab5cc9c4adfdee3a9ca6e7ce0936bd64a4f2281eea92762bd36fc89
+  languageName: node
+  linkType: hard
+
 "gopd@npm:^1.0.1, gopd@npm:^1.2.0":
   version: 1.2.0
   resolution: "gopd@npm:1.2.0"
@@ -7097,6 +7106,7 @@ __metadata:
     eslint-plugin-react-hooks: "npm:^4.1.2"
     gh-pages: "npm:^5.0.0"
     gl-matrix: "npm:^3.1.0"
+    glslx: "npm:^0.4.5"
     husky: "npm:^4.3.6"
     jsdom: "npm:^31.3.0"
     jshint: "npm:^2.10.2"

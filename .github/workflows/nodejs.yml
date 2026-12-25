@@ -37,6 +37,9 @@ jobs:
       - name: Typecheck 🔎
         run: yarn tsc --noEmit
 
+      - name: Check shaders 🎨
+        run: yarn check:shaders
+
       - name: Build 📐
         run: yarn build
 
