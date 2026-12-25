@@ -134,7 +134,11 @@ export function genericTouchBind({
   const updateZ = ({ z, down }: { z: number; down: boolean }) => {
     setControlZoom({
       z: z,
-      config: down ? conf.user.zoomCtrl : conf.default.zoomCtrl,
+      config: {
+        ...(down ? conf.user.zoomCtrl : conf.default.zoomCtrl),
+        // settle relative to zoom level: same feel at z=4 and z=1e12
+        precision: Math.max(z * 1e-4, 1e-12),
+      },
       // reset immediate value from warp function
       immediate: false,
     });
@@ -260,7 +264,7 @@ export function genericTouchBind({
           // set different multipliers based on zoom direction
           // mouse movement negative = move up the page = zoom in
           //                                   zoom        in           out
-          const newZ = memo.zoom * (1 - my * (my < 0 ? zoomMult.in : zoomMult.out));
+          const newZ = memo.zoom * Math.exp(-my * zoomMult.in);
 
           // setControlZoom({
           //   z: clamp(newZ, minZoom.get(), maxZoom.get()),
@@ -433,7 +437,7 @@ export function synchronisedZoomTouchBind({
           // set different multipliers based on zoom direction
           // mouse movement negative = move up the page = zoom in
           //                                   zoom        in           out
-          const newZ = memo.zoom * (1 - my * (my < 0 ? zoomMult.in : zoomMult.out));
+          const newZ = memo.zoom * Math.exp(-my * zoomMult.in);
 
           updateZ({
             z: clamp(newZ, minZoom.get(), maxZoom.get()),
