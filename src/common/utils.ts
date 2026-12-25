@@ -343,10 +343,23 @@ export function genericTouchBind({
         //   // },
         // });
 
+        // Residual velocity, MapLibre/Mapbox defaults (Google values
+        // unpublished): linearity 0.3, maxSpeed 1400px/s,
+        // deceleration 2500px/s^2. duration=speed/(decel*linearity),
+        // offset=velocity*duration/2.
+        let fling: Vector = [0, 0];
+        const speed = Math.hypot(velocity[0], velocity[1]) * 1000; // px/s
+        if (last && speed > 50) {
+          const capped = Math.min(speed * 0.3, 1400);
+          const duration = capped / (2500 * 0.3); // seconds
+          const dist = (capped * duration) / 2; // px
+          const v = vScale((-2 / realZoom) * (dist / speed), [velocity[0] * dx * 1000, velocity[1] * dy * 1000]);
+          fling = [v[0], -v[1]];
+        }
         updateXY({
           xy: memo.xy,
           theta: theta.get(),
-          relMove: relMove,
+          relMove: [relMove[0] + fling[0], relMove[1] + fling[1]],
           down: down,
         });
 
