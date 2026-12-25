@@ -1,7 +1,7 @@
 import { CanvasHTMLAttributes } from 'react';
 import { RgbColor } from 'react-colorful';
 import { SpringValue } from '@react-spring/web';
-import { AnimationStatus } from '../components/tans_theorem/AnimationFinalCard';
+import { AnimationStatus } from './tans';
 import {
   MandelbrotMapsWebGLUniforms,
   precisionSpecifier,

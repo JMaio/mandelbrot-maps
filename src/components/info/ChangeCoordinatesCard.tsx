@@ -17,20 +17,19 @@ const ChangeCoordinatesCard = ({
   return (
     <Card
       style={{
-        width: 'auto',
+        width: 180,
         zIndex: 1300,
         position: 'relative',
-        padding: 8,
+        padding: 16,
         display: 'flex',
         flexDirection: 'column',
         flexShrink: 1,
         // borderRadius: 100,
       }}
     >
-      <Grid container direction="column" alignItems="center">
+      <Grid container direction="column" spacing={2}>
         <TextField
-          size="small"
-          style={{ width: '12ch' }}
+          size="small" variant="standard" fullWidth
           onChange={(e) => setXY(([x, y]) => [Number(e.target.value), y])}
           type="number"
           defaultValue={x}
@@ -38,33 +37,34 @@ const ChangeCoordinatesCard = ({
           label="x"
         />
         <TextField
-          size="small"
-          style={{ width: '12ch' }}
+          size="small" variant="standard" fullWidth
           onChange={(e) => setXY(([x, y]) => [x, Number(e.target.value)])}
           type="number"
           defaultValue={y}
           slotProps={{ htmlInput: { step: 0.01 } }}
           label="y"
         />
-        <Grid container direction="row" justifyContent="space-around">
+        <Grid container direction="row" spacing={2}>
+          <Grid item xs>
           <TextField
-            size="small"
-            style={{ width: '5ch' }}
+            size="small" variant="standard" fullWidth
             onChange={(e) => setZoom(Number(e.target.value))}
             type="number"
             defaultValue={zoom}
             slotProps={{ htmlInput: { min: 0 } }}
             label="zoom"
           />
+          </Grid>
+          <Grid item xs>
           <TextField
-            size="small"
-            style={{ width: '5ch' }}
+            size="small" variant="standard" fullWidth
             onChange={(e) => setTheta(Number(e.target.value))}
             type="number"
             defaultValue={theta}
             slotProps={{ htmlInput: { step: 0.1 } }}
             label="theta"
           />
+          </Grid>
         </Grid>
         <Button
           style={{ marginTop: 12 }}

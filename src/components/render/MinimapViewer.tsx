@@ -1,5 +1,5 @@
 import { Box, ButtonBase, Grow } from '@mui/material';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { MinimapViewerProps } from '../../common/render';
 import { simpleBoxShadow } from '../../theme/theme';
 import RotationCompass from './RotationCompass';
@@ -17,8 +17,11 @@ const MinimapViewer = ({
     rotCtrl: [theta, setTheta],
   } = controls;
 
+  // stage 2 of load order: fade in after fractals + settings button
+  const [ready, setReady] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setReady(true), 350); return () => clearTimeout(t); }, []);
   return (
-    <Grow in={show}>
+    <Grow in={show && ready}>
       <Box
         style={{
           position: 'absolute',
