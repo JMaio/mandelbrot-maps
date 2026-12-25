@@ -40,6 +40,23 @@ const gitSha = (() => {
 export default defineConfig({
   // Relative base: works on GitHub Pages (/mandelbrot-maps/) and Vercel (/)
   base: './',
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'mui', test: /node_modules\/@mui\// },
+            { name: 'react', test: /node_modules\/(react|react-dom|scheduler)\// },
+            {
+              name: 'spring',
+              test: /node_modules\/(@react-spring|@use-gesture)\//,
+            },
+            { name: 'vendor', test: /node_modules\// },
+          ],
+        },
+      },
+    },
+  },
   test: {
     globals: true,
     environment: 'jsdom',
