@@ -2244,12 +2244,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react-dom@npm:^17.0.0":
-  version: 17.0.0
-  resolution: "@types/react-dom@npm:17.0.0"
-  dependencies:
-    "@types/react": "npm:*"
-  checksum: 10/d300c87f436954d6a3f804a9b534c9ee38a87b888417710b8fcbef856206b19e4c6f36b039a165751a4049390373a0cbd5bb68f66b41e5c05a23cd3dfa7ed079
+"@types/react-dom@npm:^18":
+  version: 18.3.7
+  resolution: "@types/react-dom@npm:18.3.7"
+  peerDependencies:
+    "@types/react": ^18.0.0
+  checksum: 10/317569219366d487a3103ba1e5e47154e95a002915fdcf73a44162c48fe49c3a57fcf7f57fc6979e70d447112681e6b13c6c3c1df289db8b544df4aab2d318f3
   languageName: node
   linkType: hard
 
@@ -2301,13 +2301,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react@npm:^17.0.0":
-  version: 17.0.0
-  resolution: "@types/react@npm:17.0.0"
+"@types/react@npm:^18":
+  version: 18.3.33
+  resolution: "@types/react@npm:18.3.33"
   dependencies:
     "@types/prop-types": "npm:*"
-    csstype: "npm:^3.0.2"
-  checksum: 10/051c2ab7c604f6b7b3f24b2ef4827bd3242856395e5e060695d3078e6e64404daaad54913c6db4a990e6556c0000f1d18b15d33cb4e105231722bd48cffb5815
+    csstype: "npm:^3.2.2"
+  checksum: 10/de0171e89385d0ce9cae5fed2e8b6b923745ee2a0c776c00b41731f9410a0436d6ffcda3a32f5127488432c99ec5d7c418240e5c834f1e9c072156bc943df701
   languageName: node
   linkType: hard
 
@@ -3801,6 +3801,13 @@ __metadata:
   version: 3.0.4
   resolution: "csstype@npm:3.0.4"
   checksum: 10/44650bdc16f2a966a6ebe5c298c155889bdbaa4e174b90ae3d32cd61855e3b1e5c37eec23ca5af75b09317566c4977d6e6df59b2369f4dcfe30b1371ea6627bc
+  languageName: node
+  linkType: hard
+
+"csstype@npm:^3.2.2":
+  version: 3.2.4
+  resolution: "csstype@npm:3.2.4"
+  checksum: 10/e4d214eacb6607738c2e3f7bb5298358be5c06e2a8370c939c0287103ad8f649f40711c02011d8bcf9ff5512c1af10ccaa32bd87b68f4ff281e2b0429248bda7
   languageName: node
   linkType: hard
 
@@ -6960,8 +6967,8 @@ __metadata:
     "@material-ui/lab": "npm:^4.0.0-alpha.57"
     "@mdi/js": "npm:^5.6.55"
     "@types/node": "npm:^26"
-    "@types/react": "npm:^17.0.0"
-    "@types/react-dom": "npm:^17.0.0"
+    "@types/react": "npm:^18"
+    "@types/react-dom": "npm:^18"
     "@types/react-swipeable-views": "npm:^0"
     "@types/react-swipeable-views-core": "npm:^0"
     "@types/react-swipeable-views-utils": "npm:^0"
@@ -6983,9 +6990,9 @@ __metadata:
     markdown-to-jsx: "npm:^9.12.0"
     prettier: "npm:^2.2.1"
     pretty-quick: "npm:^3.0.2"
-    react: "npm:^17.0.1"
+    react: "npm:^18"
     react-colorful: "npm:^5.9.0"
-    react-dom: "npm:^17.0.1"
+    react-dom: "npm:^18"
     react-refresh: "npm:^0.9.0"
     react-spring: "npm:^8.0.27"
     react-swipeable-views: "npm:^0.13.9"
@@ -8202,16 +8209,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-dom@npm:^17.0.1":
-  version: 17.0.1
-  resolution: "react-dom@npm:17.0.1"
+"react-dom@npm:^18":
+  version: 18.3.1
+  resolution: "react-dom@npm:18.3.1"
   dependencies:
     loose-envify: "npm:^1.1.0"
-    object-assign: "npm:^4.1.1"
-    scheduler: "npm:^0.20.1"
+    scheduler: "npm:^0.23.2"
   peerDependencies:
-    react: 17.0.1
-  checksum: 10/baaeb735ad3eb74e9c5e9fb0493520d7e3539f510ec1aee2fbe2407f6a040784fb5e454511ac338e89e6faa60610ff62f2b67ad16a222089b47dbf82b9d7ff6f
+    react: ^18.3.1
+  checksum: 10/3f4b73a3aa083091173b29812b10394dd06f4ac06aff410b74702cfb3aa29d7b0ced208aab92d5272919b612e5cda21aeb1d54191848cf6e46e9e354f3541f81
   languageName: node
   linkType: hard
 
@@ -8349,13 +8355,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react@npm:^17.0.1":
-  version: 17.0.1
-  resolution: "react@npm:17.0.1"
+"react@npm:^18":
+  version: 18.3.1
+  resolution: "react@npm:18.3.1"
   dependencies:
     loose-envify: "npm:^1.1.0"
-    object-assign: "npm:^4.1.1"
-  checksum: 10/23ada2f8fe9a73460cb849b71ee5bf7ae4d1f856ebf4c3c322546de06a58db9ad69306539ae3ea07056d9408697ff683066cabcea55ecdcbeacbf4bf46a90ad2
+  checksum: 10/261137d3f3993eaa2368a83110466fc0e558bc2c7f7ae7ca52d94f03aac945f45146bd85e5f481044db1758a1dbb57879e2fcdd33924e2dde1bdc550ce73f7bf
   languageName: node
   linkType: hard
 
@@ -9020,13 +9025,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"scheduler@npm:^0.20.1":
-  version: 0.20.1
-  resolution: "scheduler@npm:0.20.1"
+"scheduler@npm:^0.23.2":
+  version: 0.23.2
+  resolution: "scheduler@npm:0.23.2"
   dependencies:
     loose-envify: "npm:^1.1.0"
-    object-assign: "npm:^4.1.1"
-  checksum: 10/6c3ddf7bff7d27868fd4c0b1933ce6c0962d1f4f475342cdbda1b61704fc95dd7f35bd15de6e2f472ce38e89d8d4cdcb776f4c168634ff4d9345ab124d66e514
+  checksum: 10/e8d68b89d18d5b028223edf090092846868a765a591944760942b77ea1f69b17235f7e956696efbb62c8130ab90af7e0949bfb8eba7896335507317236966bc9
   languageName: node
   linkType: hard
 

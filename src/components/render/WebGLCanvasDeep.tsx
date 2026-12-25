@@ -215,7 +215,7 @@ const WebGLCanvasDeep = React.forwardRef<HTMLCanvasElement, WebGLCanvasProps>(
 
     // the main render function for WebGL
     const render = useCallback(
-      (time) => {
+      (time: number) => {
         const ctx = gl.current as WebGLRenderingContext;
         const prog = programInfo.current as twgl.ProgramInfo;
         const buff = bufferInfo.current as twgl.BufferInfo;
